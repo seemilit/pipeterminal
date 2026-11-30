@@ -1,10 +1,12 @@
 """Application settings and the public license-activation entry point."""
 
-from PySide6.QtCore import QSignalBlocker
-from PySide6.QtWidgets import QHBoxLayout, QMessageBox, QVBoxLayout, QWidget
+from PySide6.QtCore import QSignalBlocker, Qt
+from PySide6.QtWidgets import QButtonGroup, QFrame, QHBoxLayout, QMessageBox, QScrollArea, QStackedWidget, QVBoxLayout, QWidget
 
-from common.i18n import tr
-from common.i18n.widgets import QCheckBox, QDialog, QGroupBox, QLabel, QLineEdit, QPushButton
+from basic.theme.dialog import ThemeDialog
+from common.i18n import LANGUAGES, current_language, tr
+from common.i18n.manager import get_manager as get_language_manager
+from common.i18n.widgets import QCheckBox, QComboBox, QDialog, QGroupBox, QLabel, QLineEdit, QPushButton
 from common.licensing.model import LicenseError
 
 from common.i18n.errors import error_message
@@ -21,20 +23,67 @@ class SettingsDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("设置"))
         self.setObjectName("settingsDialog")
-        self.resize(680, 560)
+        self.resize(840, 620)
+        self.setMinimumSize(600, 420)
         self._authorization = None
         self._connection_preferences = None
         self._log_service = None
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(16)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+        body = QHBoxLayout()
+        body.setContentsMargins(0, 0, 0, 0)
+        body.setSpacing(0)
+        layout.addLayout(body, 1)
+        navigation = QFrame()
+        navigation.setObjectName("settingsNavigation")
+        navigation.setMinimumWidth(172)
+        self._navigation = QVBoxLayout(navigation)
+        self._navigation.setContentsMargins(10, 16, 10, 16)
+        self._navigation.setSpacing(4)
+        self._navigation.addStretch(1)
+        body.addWidget(navigation)
+        self._pages = QStackedWidget()
+        self._pages.setObjectName("settingsPages")
+        body.addWidget(self._pages, 1)
+        self._section_buttons = QButtonGroup(self)
+        self._section_buttons.idClicked.connect(self._select_section)
+        general, general_button = self._add_section("常规")
+        language_group = QGroupBox(tr("语言"))
+        language_row = QHBoxLayout(language_group)
+        language_label = QLabel(tr("语言："))
+        self._languages = QComboBox()
+        for code, name in LANGUAGES.items():
+            self._languages.addItem(name, code)
+        language_label.setBuddy(self._languages)
+        language_row.addWidget(language_label)
+        language_row.addStretch(1)
+        language_row.addWidget(self._languages)
+        self._refresh_language()
+        self._languages.activated.connect(self._save_language)
+        get_language_manager().language_changed.connect(self._refresh_language)
+        general.addWidget(language_group)
+        appearance_page, _ = self._add_section("外观")
+        self._theme_editor = ThemeDialog(self, embedded=True)
+        appearance_page.addWidget(self._theme_editor)
+        self._plus_settings = QWidget()
+        plus_layout = QVBoxLayout(self._plus_settings)
+        plus_layout.setContentsMargins(0, 0, 0, 0)
+        # The appearance provider inserts its controls before this anchor.
+        self._plus_settings.help_group = QWidget()
+        self._plus_settings.help_group.hide()
+        plus_layout.addWidget(self._plus_settings.help_group)
+        appearance_page.addWidget(self._plus_settings)
+        self._plus_settings.hide()
+        privacy_page, self._privacy_button = self._add_section("隐私")
         self.login_group = QGroupBox(tr("登录信息"))
         login_layout = QVBoxLayout(self.login_group)
         self.hide_username = QCheckBox(tr("隐藏登录账号"))
         self.hide_username.toggled.connect(self._save_username_visibility)
         login_layout.addWidget(self.hide_username)
         self.login_group.hide()
-        layout.addWidget(self.login_group)
+        privacy_page.addWidget(self.login_group)
+        authorization_page, self._authorization_button = self._add_section("授权")
         group = QGroupBox(tr("授权"))
         self.authorization_group = group
         self.authorization_group.hide()
@@ -63,13 +112,14 @@ class SettingsDialog(QDialog):
         actions.addWidget(self.activate_button)
         actions.addWidget(self.remove_button)
         content.addLayout(actions)
-        layout.addWidget(group)
+        authorization_page.addWidget(group)
+        help_page, _ = self._add_section("帮助与诊断")
         self.help_group = QGroupBox(tr("帮助"))
         help_layout = QHBoxLayout(self.help_group)
         self.about_button = QPushButton(tr("关于 PipeTerminal"))
         help_layout.addWidget(self.about_button)
         help_layout.addStretch(1)
-        layout.addWidget(self.help_group)
+        help_page.addWidget(self.help_group)
         self.help_group.hide()
         self.diagnostics_group = QGroupBox(tr("诊断"))
         diagnostics_layout = QHBoxLayout(self.diagnostics_group)
@@ -78,9 +128,55 @@ class SettingsDialog(QDialog):
         diagnostics_layout.addWidget(diagnostics)
         diagnostics_layout.addStretch(1)
         self.diagnostics_group.hide()
-        layout.addWidget(self.diagnostics_group)
-        layout.addStretch(1)
+        help_page.addWidget(self.diagnostics_group)
+        self._privacy_button.hide()
+        self._authorization_button.hide()
+        general_button.setChecked(True)
         self._refresh()
+
+    def _add_section(self, title):
+        page = QWidget()
+        content = QVBoxLayout(page)
+        content.setContentsMargins(24, 20, 24, 24)
+        content.setSpacing(16)
+        heading = QLabel(tr(title))
+        heading.setObjectName("settingsSectionTitle")
+        content.addWidget(heading)
+        content.setAlignment(Qt.AlignmentFlag.AlignTop)
+        scroll = QScrollArea()
+        scroll.setObjectName("settingsScroll")
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(page)
+        index = self._pages.addWidget(scroll)
+        button = QPushButton(tr(title))
+        button.setObjectName("settingsNavButton")
+        button.setCheckable(True)
+        button.setAutoDefault(False)
+        self._section_buttons.addButton(button, index)
+        self._navigation.insertWidget(self._navigation.count() - 1, button)
+        return content, button
+
+    def _select_section(self, index):
+        if index != self._pages.currentIndex() and self._theme_editor.isVisible():
+            self._theme_editor.restore_preview()
+        self._pages.setCurrentIndex(index)
+
+    def done(self, result):
+        if self._theme_editor.isVisible():
+            self._theme_editor.restore_preview()
+        super().done(result)
+
+    def _refresh_language(self, _language=None):
+        with QSignalBlocker(self._languages):
+            self._languages.setCurrentIndex(self._languages.findData(current_language()))
+
+    def _save_language(self, _index):
+        try:
+            get_language_manager().set_language(self._languages.currentData())
+        except OSError as error:
+            self._refresh_language()
+            QMessageBox.critical(self, tr("保存失败"), tr("无法保存语言设置") + f"\n{error_message(error)}")
 
     def bind_registry(self, registry) -> None:
         self._connection_preferences = registry.get_service("connection")
@@ -90,14 +186,18 @@ class SettingsDialog(QDialog):
             with QSignalBlocker(self.hide_username):
                 self.hide_username.setChecked(self._connection_preferences.read_username_hidden())
             self.login_group.show()
+            self._privacy_button.show()
         show_about = registry.get_service("show_about")
         if show_about is not None:
             self.about_button.clicked.connect(lambda: show_about(self))
+            self.help_group.show()
         appearance = registry.get_service("window_appearance")
         if appearance is not None:
-            appearance.attach_settings(self, has_help=show_about is not None)
+            appearance.attach_settings(self._plus_settings, has_help=False)
+            self._plus_settings.show()
         self._authorization = registry.get_service("authorization") if registry.has_paid_features else None
         self.authorization_group.setVisible(self._authorization is not None)
+        self._authorization_button.setVisible(self._authorization is not None)
         if self._authorization is not None:
             self._authorization.changed.connect(self._refresh)
         self._refresh()

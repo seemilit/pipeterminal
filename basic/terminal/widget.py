@@ -169,17 +169,21 @@ class NativeTerminalWidget(QAbstractScrollArea):
         if self._selection is not None and any(screen.index_of(point[0]) is None for point in self._selection):
             self._selection = None
         self._updating_scroll = True
+        old_top_id = self._top_id
         try:
             bar = self.verticalScrollBar()
             bar.setPageStep(screen.rows)
             bar.setRange(0, len(screen.history))
-            index = screen.index_of(self._top_id) if self._top_id is not None else 0
-            bar.setValue(bar.maximum() if following else min(bar.maximum(), index or 0))
+            if following:
+                bar.setValue(bar.maximum())
+            else:
+                index = screen.index_of(old_top_id) if old_top_id is not None else 0
+                bar.setValue(min(bar.maximum(), index or 0))
             self._top_id = screen.row_at(bar.value()).id
         finally:
             self._updating_scroll = False
         damage = screen.take_damage()
-        if damage.full:
+        if damage.full or self._top_id != old_top_id:
             self.viewport().update()
         else:
             first = self.verticalScrollBar().value()

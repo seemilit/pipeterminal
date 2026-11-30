@@ -88,7 +88,7 @@ class GitMergePush:
         remote = remote[0]
         if not remote or remote.startswith("-"):
             raise GitMergeError(tr("origin 推送地址无效"))
-        # Resolve local remotes relative to the configured project, not the temporary repo.
+        # Resolve relative push URLs from the target repository.
         if ":" not in remote and not remote.startswith("/"):
             remote = str((target / remote).resolve())
         self.log(tr("准备合并：{0} → {1}", source_branch, branch))
@@ -103,6 +103,12 @@ class GitMergePush:
         current = self._run(target, "symbolic-ref", "--quiet", "HEAD", check=False)
         if current.stdout.strip() != reference:
             self._run(target, "switch", "--no-guess", "--no-overwrite-ignore", branch)
+
+        self.log(tr("拉取远程目标分支：{0}", branch))
+        pull = ("-c", "commit.gpgsign=false", "-c", "merge.conflictStyle=diff3",
+                "pull", "--no-rebase", "--ff", "--no-autostash", "--no-edit", "origin", reference)
+        self._run_merge_command(target, pull, properties, branch, tr("远程分支"), in_place=True)
+        self.log(tr("拉取完成"))
 
         if self._run(target, "cat-file", "-e", f"{source_commit}^{{commit}}", check=False).returncode:
             self.log(tr("从本地源目录导入提交"))

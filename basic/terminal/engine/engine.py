@@ -103,15 +103,16 @@ class TerminalEngine:
     def draw(self, char: str) -> None:
         if self._charset:
             char = dict(zip("jklmnqtuvwx", "┘┐┌└┼─├┤┴┬│")).get(char, char)
-        width = wcwidth(char)
+        width = 1 if " " <= char <= "~" else wcwidth(char)
         if self._last_printed is not None:
             line, col = self._last_printed
             previous = line.cells[col]
-            regional = 0x1F1E6 <= ord(char) <= 0x1F1FF
-            previous_regional = len(previous.text) == 1 and 0x1F1E6 <= ord(previous.text) <= 0x1F1FF
-            if width == 0 or previous.text.endswith("\u200d") or (regional and previous_regional) or 0x1F3FB <= ord(char) <= 0x1F3FF:
+            codepoint = ord(char)
+            regional = 0x1F1E6 <= codepoint <= 0x1F1FF
+            regional_pair = regional and len(previous.text) == 1 and 0x1F1E6 <= ord(previous.text) <= 0x1F1FF
+            if width == 0 or previous.text.endswith("\u200d") or regional_pair or 0x1F3FB <= codepoint <= 0x1F3FF:
                 text = previous.text + char
-                new_width = 2 if regional and previous_regional else max(1, min(2, wcswidth(text)))
+                new_width = 2 if regional_pair else max(1, min(2, wcswidth(text)))
                 if new_width == 2 and col + 1 >= len(line.cells):
                     new_width = previous.width
                 if new_width > previous.width:

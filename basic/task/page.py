@@ -5,12 +5,12 @@ from copy import deepcopy
 from uuid import uuid4
 
 from PySide6.QtCore import QEvent, QSignalBlocker, QTimer, Qt
-from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QInputDialog, QMenu, QMessageBox, QPlainTextEdit, QScrollArea, QSplitter, QStackedLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QInputDialog, QMenu, QMessageBox, QScrollArea, QSplitter, QStackedLayout, QVBoxLayout, QWidget
 
 from common.i18n import tr
 from common.i18n.errors import error_message
 from common.licensing.prompt import prompt_activation
-from common.i18n.widgets import QAction, QDialog, QLabel, QLineEdit, QPushButton, QTabWidget, QTreeWidget, QTreeWidgetItem
+from common.i18n.widgets import QAction, QDialog, QLabel, QLineEdit, QPushButton, QTreeWidget, QTreeWidgetItem
 from common.qt.document_history import open_document_history
 from common.qt.module_page import ModulePage
 from common.settings.store import SettingsStore
@@ -28,7 +28,7 @@ from .schema import STEP_LABELS, node_display_name
 from .run_manager import TaskRunManager
 from .run_page import TaskExecutionPage, TaskRunPage
 from .views import ModuleLibrary, TaskFlowView, parameter_summary
-from .parameters import TaskParameterEditor
+from .parameters import TaskParameterInspector
 from .schema import CATEGORIES
 from .execution.schema import STEP_LABELS as EXECUTION_LABELS, effective_kind
 from .execution.connections import ExecutionServices
@@ -138,9 +138,10 @@ class TaskPage(ModulePage):
         for button in (self.flow_button, self.parameter_button):
             button.setCheckable(True)
             button.setMinimumWidth(72)
-            button.setChecked(True)
-            button.toggled.connect(self._sync_views)
             bar.addWidget(button)
+        self.flow_button.setChecked(True)
+        self.flow_button.toggled.connect(self._sync_views)
+        self.parameter_button.clicked.connect(self._sync_views)
         layout.addWidget(bar_widget)
         self.undo_notice = QLabel(tr("流程内容超过撤销内存上限，部分操作将无法撤销或重做。"))
         self.undo_notice.setWordWrap(True)
@@ -173,7 +174,7 @@ class TaskPage(ModulePage):
         self.flow.undo_requested.connect(self._restore_edit)
         self.flow.redo_requested.connect(lambda: self._restore_edit(True))
         self._refresh_flow_tooltip()
-        self.parameters = TaskParameterEditor(services=self.execution_services)
+        self.parameters = TaskParameterInspector(services=self.execution_services)
         self.parameters.changed.connect(self._parameters_changed)
         self.parameters.name_changed.connect(self._node_name_changed)
         self.library = ModuleLibrary()
@@ -184,35 +185,12 @@ class TaskPage(ModulePage):
         self.library_search.textChanged.connect(self.library.filter_modules)
         self.library_panel.layout().insertWidget(1, self.library_search)
         self.flow_panel = self._view_panel(tr("流程视图"), self.flow)
-        self.parameter_preview = QPlainTextEdit()
-        self.parameter_preview.setObjectName("taskParameterPreview")
-        self.parameter_preview.setReadOnly(True)
-        self.parameter_tabs = QTabWidget()
-        self.parameter_tabs.setObjectName("taskParameterTabs")
-        self.parameter_tabs.addTab(self.parameters, tr("编辑参数"))
-        self.parameter_tabs.addTab(self.parameter_preview, tr("流程参数"))
-        self.parameter_panel = QFrame()
-        self.parameter_panel.setObjectName("taskPanel")
-        self.parameter_panel.setFrameShape(QFrame.Shape.StyledPanel)
-        inspector_layout = QVBoxLayout(self.parameter_panel)
-        inspector_layout.setContentsMargins(12, 10, 12, 12)
-        inspector_layout.setSpacing(10)
-        self.inspector_title = QLabel(tr("任务"))
-        self.inspector_title.setTextFormat(Qt.TextFormat.PlainText)
-        self.inspector_title.setObjectName("panelHeading")
-        self.inspector_title.setWordWrap(True)
-        inspector_layout.addWidget(self.inspector_title)
-        self.task_overview = QLabel()
-        self.task_overview.setWordWrap(True)
-        self.task_overview.setAlignment(Qt.AlignmentFlag.AlignTop)
-        inspector_layout.addWidget(self.task_overview)
-        inspector_layout.addWidget(self.parameter_tabs, 1)
         self.editor_splitter = QSplitter(Qt.Orientation.Horizontal)
         self.editor_splitter.setChildrenCollapsible(False)
         self.editor_splitter.setHandleWidth(8)
         self.editor_splitter.addWidget(self.library_panel)
         self.editor_splitter.addWidget(self.flow_panel)
-        self.editor_splitter.addWidget(self.parameter_panel)
+        self.editor_splitter.addWidget(self.parameters)
         self.editor_splitter.setStretchFactor(0, 0)
         self.editor_splitter.setStretchFactor(1, 2)
         self.editor_splitter.setStretchFactor(2, 0)
@@ -527,18 +505,15 @@ class TaskPage(ModulePage):
         self.add_step.setEnabled(editable)
         self.flow.set_editable(editable)
         self.flow.parallel_enabled = editable and self._parallel_scheduler() is not None
-        self.parameters.form_widget.setEnabled(editable)
-        self.parameters.execution.setEnabled(editable)
-        self.parameters.upload.setEnabled(editable)
-        self.parameters.wait.setEnabled(editable)
-        self.parameters.health.setEnabled(editable)
-        self.parameters.shell_panel.setEnabled(editable)
+        self.parameters.setEnabled(editable)
         self.arrange_button.setEnabled(editable)
         self._update_step_actions()
         entries = self._document["steps"] if self._document is not None else []
         item = self.steps.currentItem()
         index = item.data(0, Qt.ItemDataRole.UserRole) if item is not None else None
-        self._refresh_parameter_preview(entries, index)
+        step = entries[index] if index is not None and 0 <= index < len(entries) else None
+        self.parameters.refresh_step(step, index)
+        self._sync_views()
         self.directory_changed.emit()
         self.actions_changed.emit()
 
@@ -568,14 +543,18 @@ class TaskPage(ModulePage):
     def _sync_views(self, *_args):
         if not self._views_ready:
             return
-        selected = self.steps.currentItem() is not None
-        show_parameters = selected and self.parameter_button.isChecked()
+        has_task = self._document is not None
+        if not has_task:
+            self.parameter_button.setChecked(False)
+        show_parameters = has_task and self.parameter_button.isChecked()
+        if show_parameters and self.steps.currentItem() is None:
+            self.parameters.show_overview(self._document["steps"])
         if not self.flow_button.isChecked() and not show_parameters:
             with QSignalBlocker(self.flow_button):
                 self.flow_button.setChecked(True)
         self.flow_panel.setVisible(self.flow_button.isChecked())
-        self.parameter_button.setEnabled(selected)
-        self.parameter_panel.setVisible(show_parameters)
+        self.parameter_button.setEnabled(has_task)
+        self.parameters.setVisible(show_parameters)
 
     def _view_panel(self, title, view):
         panel = QFrame()
@@ -611,10 +590,7 @@ class TaskPage(ModulePage):
         if sync_flow:
             self.flow.select_step(index)
         entries = self._document["steps"] if self._document is not None else []
-        self.parameters.upload.artifact_options = self._preceding_artifacts(index)
-        self.parameters.upload.artifact_results = self._artifacts
-        self.parameters.display_step(entries[index] if index is not None and 0 <= index < len(entries) else None, True)
-        self._refresh_parameter_preview(entries, index)
+        self._display_selected_parameters(entries, index)
 
     def _refresh_views(self):
         if not self._views_ready:
@@ -623,27 +599,13 @@ class TaskPage(ModulePage):
         item = self.steps.currentItem()
         index = item.data(0, Qt.ItemDataRole.UserRole) if item is not None else None
         self.flow.display_steps(entries, index, graph=self._document)
-        self.parameters.upload.artifact_options = self._preceding_artifacts(index)
-        self.parameters.upload.artifact_results = self._artifacts
-        self.parameters.display_step(entries[index] if index is not None and 0 <= index < len(entries) else None, True)
-        self._refresh_parameter_preview(entries, index)
+        self._display_selected_parameters(entries, index)
 
-    def _refresh_parameter_preview(self, entries, index):
-        selected = index is not None and 0 <= index < len(entries)
-        if selected:
-            step = entries[index]
-            self.inspector_title.setText(tr("{0}. {1}", index + 1, node_display_name(step)))
-        else:
-            self.inspector_title.setText(self.current_name or tr("任务"))
-            self.task_overview.setText(tr("步骤数量：{0}", len(entries)) if self._document is not None else tr("暂无任务"))
-        data = parameter_summary(entries, index) if selected else ""
-        if self.parameter_preview.toPlainText() != data:
-            self.parameter_preview.setPlainText(data)
-        self.parameter_tabs.setTabVisible(0, selected)
-        self.parameter_tabs.setTabVisible(1, not selected)
-        self.parameter_tabs.setCurrentWidget(self.parameters if selected else self.parameter_preview)
-        self.parameter_tabs.setVisible(bool(entries))
-        self.task_overview.setVisible(not selected)
+    def _display_selected_parameters(self, entries, index):
+        step = entries[index] if index is not None and 0 <= index < len(entries) else None
+        self.parameters.display_step(
+            step, index, artifact_options=self._preceding_artifacts(index), artifact_results=self._artifacts,
+        )
         self._sync_views()
 
     def _refresh_flow_tooltip(self):
@@ -760,7 +722,7 @@ class TaskPage(ModulePage):
         if self._document is None or self.steps.currentItem() is None:
             return
         self.parameter_button.setChecked(True)
-        self.parameter_tabs.setCurrentWidget(self.parameters)
+        self._sync_views()
 
     def _add_step(self, *, step_type, source_index=None, direction="bottom", position=None, replace_link=None):
         if self._document is None or step_type not in STEP_LABELS:
@@ -968,7 +930,6 @@ class TaskPage(ModulePage):
         self._dirty = True
         self.flow.clear_states()
         self.flow.update_step_text(index, step)
-        self._refresh_parameter_preview(self._document["steps"], index)
         self._schedule_autosave()
         self._update_state()
 
@@ -1191,8 +1152,7 @@ class TaskPage(ModulePage):
         identifier = self._selected_runs.get(self.current_name)
         run = self._runs.get(identifier)
         self._artifacts = run.artifacts if run is not None else {}
-        self.parameters.upload.artifact_results = self._artifacts
-        self.parameters.upload.refresh_jars()
+        self.parameters.refresh_artifacts(self._artifacts)
 
     def _choose_run_to_stop(self):
         running = [run for run in self._runs.values() if run.active and not run.runner.stop.is_set()]

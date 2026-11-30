@@ -23,16 +23,21 @@ _CUSTOM_THEME_OPTION = "new-custom-theme"
 
 
 class ThemeDialog(QDialog):
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(self, parent: QWidget | None = None, *, embedded: bool = False) -> None:
         super().__init__(parent)
+        self._embedded = embedded
         self._manager = get_manager()
         self._original_theme = self._manager.theme_id
         self._original_shell_theme = self._manager.shell_theme_id
         self.setWindowTitle(tr("主题"))
         self.resize(600, 540)
-        self.setMinimumWidth(520)
+        if embedded:
+            self.setWindowFlags(Qt.WindowType.Widget)
+        else:
+            self.setMinimumWidth(520)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(22, 18, 22, 18)
+        margins = (0, 0, 0, 0) if embedded else (22, 18, 22, 18)
+        layout.setContentsMargins(*margins)
         layout.setSpacing(18)
         main_section = QFrame()
         main_section.setObjectName("themeSection")
@@ -85,7 +90,8 @@ class ThemeDialog(QDialog):
         self._shell_preview.setFont(font)
         self._shell_preview.setMinimumHeight(82)
         shell_layout.addWidget(self._shell_preview)
-        layout.addStretch(1)
+        if not embedded:
+            layout.addStretch(1)
         self.buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
         )
@@ -108,10 +114,13 @@ class ThemeDialog(QDialog):
     def showEvent(self, event: QEvent) -> None:
         self._original_theme = self._manager.theme_id
         self._original_shell_theme = self._manager.shell_theme_id
+        self._load_choices()
+        super().showEvent(event)
+
+    def _load_choices(self) -> None:
         self._populate_themes(self._original_theme)
         self._populate_shell_themes(self._original_shell_theme)
         self._preview_theme()
-        super().showEvent(event)
 
     def _refresh_theme_names(self, _language: str = "") -> None:
         self._populate_themes(self.choices.currentData())
@@ -216,9 +225,16 @@ class ThemeDialog(QDialog):
             return
         self._original_theme = self._manager.theme_id
         self._original_shell_theme = self._manager.shell_theme_id
-        self.accept()
+        if not self._embedded:
+            self.accept()
 
-    def reject(self) -> None:
+    def restore_preview(self) -> None:
         self._manager.apply_shell_theme(self._original_shell_theme)
         self._manager.apply_theme(self._original_theme)
-        super().reject()
+
+    def reject(self) -> None:
+        self.restore_preview()
+        if self._embedded:
+            self._load_choices()
+        else:
+            super().reject()

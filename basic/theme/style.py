@@ -114,7 +114,21 @@ QLabel#taskRunStatus[runState="running"] {{ color: {theme.accent}; }}
 QLabel#taskRunStatus[runState="failed"] {{ color: {"#fca5a5" if theme.dark else "#b42318"}; }}
 QLabel#taskRunStatus[runState="success"] {{ color: {"#86efac" if theme.dark else "#18794e"}; }}
 QPlainTextEdit#taskParameterPreview {{ border: 0; padding: 8px; }}
-QTabWidget#taskParameterTabs::pane {{ border: 0; border-top: 1px solid {theme.border}; }}
+QFrame#taskInspectorHeader {{
+    background: {theme.background}; border-bottom: 1px solid {theme.border};
+    border-top-left-radius: 7px; border-top-right-radius: 7px;
+}}
+QLabel#taskInspectorTitle {{ font-size: 16px; font-weight: 600; }}
+QLabel#taskInspectorContext {{ color: {theme.muted}; }}
+QScrollArea#taskInspectorScroll, QScrollArea#taskInspectorScroll > QWidget#qt_scrollarea_viewport,
+QFrame#taskInspectorForm {{ background: transparent; border: 0; }}
+QLabel#taskInspectorWarning {{
+    color: {"#fbd38d" if theme.dark else "#86520e"};
+    background: {"#332714" if theme.dark else "#fff6e5"};
+    border: 1px solid {"#684917" if theme.dark else "#f1d498"};
+    border-radius: 6px; padding: 8px 10px;
+}}
+QFrame#taskInspectorCode {{ border: 1px solid {theme.border}; border-radius: 6px; }}
 QFrame#themeSection {{ background: {theme.surface}; border: 1px solid {theme.border}; border-radius: 8px; }}
 QTreeWidget#taskModuleLibrary {{ background: palette(base); border: none; }}
 QLabel#configurationSectionHeading {{ font-weight: 600; font-size: 14px; }}
@@ -226,6 +240,18 @@ QSpinBox, QDoubleSpinBox {{
     border-radius: 5px; padding: 4px 8px; min-height: 22px;
 }}
 QSpinBox:focus, QDoubleSpinBox:focus {{ border-color: {theme.accent}; }}
+QFrame#settingsNavigation {{ background: {theme.surface}; border-right: 1px solid {theme.border}; }}
+QStackedWidget#settingsPages, QScrollArea#settingsScroll {{ background: {theme.background}; }}
+QLabel#settingsSectionTitle {{ font-size: 20px; font-weight: 600; padding-bottom: 2px; }}
+QPushButton#settingsNavButton {{
+    text-align: left; background: transparent; border: 1px solid transparent;
+    border-radius: 6px; min-height: 30px; padding: 5px 12px;
+}}
+QPushButton#settingsNavButton:hover {{ background: {theme.hover}; }}
+QPushButton#settingsNavButton:checked {{
+    background: {theme.selection}; color: {theme.selection_text}; font-weight: 600;
+}}
+QPushButton#settingsNavButton:focus {{ border-color: {theme.accent}; }}
 QDialog#settingsDialog QGroupBox {{
     background: {theme.surface}; border: 1px solid {theme.border}; border-radius: 8px;
     margin-top: 12px; padding: 20px 12px 12px;
@@ -279,8 +305,7 @@ QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
 #applicationShell QWidget#directoryHeader, #applicationShell QWidget#moduleNavigation,
 #applicationShell QFrame#bottomPanel, #applicationShell QStackedWidget#mainPages,
 #applicationShell QWidget#serverConfigurationPage, #applicationShell QWidget#taskEditor,
-#applicationShell QTabWidget#bottomPanelTabs::pane,
-#applicationShell QTabWidget#taskParameterTabs::pane {{
+#applicationShell QTabWidget#bottomPanelTabs::pane {{
     background: transparent;
 }}
 #applicationShell QFrame#taskPanel, #applicationShell QFrame#serverConnectionCard,

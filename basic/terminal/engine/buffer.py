@@ -63,8 +63,11 @@ class ScreenBuffer:
         if line.input_start is not None and col < line.input_start:
             line.prompt_path = line.input_start = None
             line.prompt_directory = ""
-        for position in range(col, min(self.cols, col + cell.width)):
-            self.clear_cluster(line, position, cell)
+        previous = line.cells[col]
+        # Replacing one ordinary cell leaves no neighboring cells to clear.
+        if cell.width != 1 or previous.width != 1:
+            for position in range(col, min(self.cols, col + cell.width)):
+                self.clear_cluster(line, position, cell)
         line.cells[col] = cell
         if cell.width == 2 and col + 1 < self.cols:
             line.cells[col + 1] = replace(cell, text="", width=0)

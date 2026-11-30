@@ -267,6 +267,24 @@ class GitCancellationTests(unittest.TestCase):
             self.assertEqual(git(target, "rev-parse", "HEAD"), git(bare, "rev-parse", "main"))
             self.assertEqual((target/"file.txt").read_text(), "source\n")
 
+            # Retrying after a push rejection must retain local and remote work.
+            (target/"local-update.txt").write_text("local\n", encoding="utf-8")
+            git(target, "add", "local-update.txt")
+            git(target, "commit", "-m", "Unpushed local work")
+            local_commit = git(target, "rev-parse", "HEAD")
+            git(source, "fetch", "origin", "main")
+            git(source, "switch", "-c", "remote-update", "FETCH_HEAD")
+            (source/"remote-update.txt").write_text("remote\n", encoding="utf-8")
+            git(source, "add", "remote-update.txt")
+            git(source, "commit", "-m", "Concurrent remote update")
+            remote_commit = git(source, "rev-parse", "HEAD")
+            git(source, "push", "origin", "HEAD:refs/heads/main")
+            with patch.dict(os.environ, environment, clear=True):
+                GitMergePush(lambda message: None).execute({**properties, "CONFLICT_POLICY": "rollback"})
+            self.assertEqual(git(target, "rev-parse", "HEAD"), git(bare, "rev-parse", "main"))
+            git(target, "merge-base", "--is-ancestor", local_commit, "HEAD")
+            git(target, "merge-base", "--is-ancestor", remote_commit, "HEAD")
+
 
 if __name__ == "__main__":
     unittest.main()

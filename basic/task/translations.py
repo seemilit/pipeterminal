@@ -175,6 +175,7 @@ ROWS = (
     ("推送失败：核实远程是否收到提交；无法确认时提示人工检查，不强制回退远程。", "On push failure: check whether the remote received the commit. If uncertain, request manual verification without forcing a remote rollback.", "推送失敗：核實遠端是否收到提交；無法確認時提示人工檢查，不強制回退遠端。", "プッシュ失敗時：リモートの受信状況を確認します。不明な場合は手動確認を案内し、強制的に巻き戻しません。", "푸시 실패 시 원격의 커밋 수신 여부를 확인합니다. 불확실하면 수동 확인을 안내하며 원격을 강제 롤백하지 않습니다.", "Si falla el envío, comprueba si el remoto recibió el commit. Si no se puede confirmar, solicita una revisión manual sin forzar una reversión remota."),
     ("流程视图", "Workflow", "流程視圖", "ワークフロー", "워크플로", "Flujo de trabajo"),
     ("流程参数", "Step parameters", "流程參數", "ステップのパラメーター", "단계 매개변수", "Parámetros del paso"),
+    ("流程概览", "Workflow overview", "流程概覽", "ワークフローの概要", "워크플로 개요", "Resumen del flujo"),
     ("暂无流程，请先添加流程", "No steps yet. Add a step to get started.", "暫無流程，請先新增流程", "ステップがありません。追加して開始してください", "단계가 없습니다. 먼저 단계를 추가하세요", "No hay pasos. Añada uno para empezar."),
     ("选中流程可查看参数，双击流程可修改", "Select a step to view its parameters. Double-click to edit.", "選取流程可檢視參數，按兩下流程可修改", "ステップを選択するとパラメーターを表示し、ダブルクリックで編集できます", "단계를 선택하면 매개변수가 표시됩니다. 두 번 클릭하여 수정하세요", "Seleccione un paso para ver sus parámetros. Haga doble clic para editarlo."),
     ("视图窗", "Flow view", "視圖窗", "フロー表示", "흐름 보기", "Vista del flujo"),
@@ -253,7 +254,7 @@ ROWS += (
 )
 
 ROWS += (
-    ('合并并推送', 'Merge and push', '合併並推送', 'マージしてプッシュ', '병합 및 푸시', 'Fusionar y enviar'),
+    ('更新、合并并推送', 'Update, merge and push', '更新、合併並推送', '更新・マージ・プッシュ', '업데이트·병합·푸시', 'Actualizar, fusionar y enviar'),
     ('更新、提交并推送', 'Update, commit and push', '更新、提交並推送', '更新・コミット・プッシュ', '업데이트·커밋·푸시', 'Actualizar, confirmar y enviar'),
     ('拉取代码', 'Pull code', '拉取程式碼', 'コードを取得', '코드 가져오기', 'Obtener código'),
     ('项目目录', 'Project directory', '專案目錄', 'プロジェクトディレクトリ', '프로젝트 디렉터리', 'Directorio del proyecto'),
@@ -261,7 +262,8 @@ ROWS += (
     ('冲突处理', 'Conflict handling', '衝突處理', '競合の処理', '충돌 처리', 'Gestión de conflictos'),
     ('回退', 'Roll back', '回退', '元に戻す', '되돌리기', 'Revertir'),
     ('手动合并', 'Manual merge', '手動合併', '手動マージ', '수동 병합', 'Fusión manual'),
-    ('在目标仓库合并本地源提交并推送。需要更新远程代码时，请先执行拉取节点。', 'Merge the local source commit in the target repository and push. Run a Pull step first to retrieve remote changes.', '在目標儲存庫合併本機來源提交並推送。需要更新遠端程式碼時，請先執行拉取節點。', '対象リポジトリでローカルのソースコミットをマージしてプッシュします。リモートを同期するには先にプルを実行してください。', '대상 저장소에서 로컬 원본 커밋을 병합하고 푸시합니다. 원격 변경을 가져오려면 먼저 풀 단계를 실행하세요.', 'Fusiona el commit local de origen en el repositorio de destino y envíalo. Para traer cambios remotos, ejecuta antes el paso de descarga.'),
+    ('先拉取目标分支，再合并本地源提交并推送。', 'Pull the target branch, then merge the local source commit and push.', '先拉取目標分支，再合併本機來源提交並推送。', '対象ブランチをプルしてから、ローカルのソースコミットをマージしてプッシュします。', '대상 브랜치를 풀한 다음 로컬 원본 커밋을 병합하고 푸시합니다.', 'Trae la rama de destino, fusiona el commit local de origen y envía los cambios.'),
+    ('拉取远程目标分支：{0}', 'Pulling remote target branch: {0}', '拉取遠端目標分支：{0}', 'リモートの対象ブランチをプル中：{0}', '원격 대상 브랜치 가져오는 중: {0}', 'Trayendo la rama remota de destino: {0}'),
     ('源分支本地提交：{0}', 'Local source branch commit: {0}', '來源分支本機提交：{0}', 'ソースブランチのローカルコミット：{0}', '원본 브랜치의 로컬 커밋: {0}', 'Commit local de la rama de origen: {0}'),
     ('目标工作区当前提交：{0}', 'Current target worktree commit: {0}', '目標工作區目前提交：{0}', '対象作業ツリーの現在のコミット：{0}', '대상 작업 트리의 현재 커밋: {0}', 'Commit actual del árbol de destino: {0}'),
     ('目标 Git 工作区有本地改动，请处理后再合并：{0}', 'The target Git worktree has local changes. Resolve them before merging: {0}', '目標 Git 工作區有本機變更，請處理後再合併：{0}', '対象の Git 作業ツリーにローカルの変更があります。マージの前に処理してください：{0}', '대상 Git 작업 트리에 로컬 변경이 있습니다. 병합 전에 처리하세요: {0}', 'El árbol de trabajo de Git de destino tiene cambios locales. Resuélvelos antes de fusionar: {0}'),

@@ -3,7 +3,7 @@ from pathlib import Path
 from copy import deepcopy
 from threading import Event, Thread
 from PySide6.QtCore import QObject, Qt, Signal
-from PySide6.QtWidgets import QFormLayout, QHBoxLayout, QMessageBox, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFormLayout, QFrame, QHBoxLayout, QMessageBox, QSpinBox, QVBoxLayout, QWidget
 from basic.log.viewer import LogViewer
 from common.qt.file_dialog import choose_directory
 from common.i18n import tr
@@ -105,7 +105,7 @@ class ProbeDialog(QDialog):
 class ExecutionParameterEditor(QWidget):
     changed = Signal(object)
 
-    def __init__(self, services=None, parent=None, *, side_padding=0):
+    def __init__(self, services=None, parent=None, *, side_padding=0, stacked=False):
         super().__init__(parent)
         self.services = services
         self.kind = None
@@ -116,7 +116,11 @@ class ExecutionParameterEditor(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         self.form = QFormLayout()
         self.form.setContentsMargins(side_padding, 0, side_padding, 0)
-        self.form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.DontWrapRows)
+        if stacked:
+            self.form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapAllRows)
+            self.form.setVerticalSpacing(10)
+        else:
+            self.form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.DontWrapRows)
         self.fields, self.rows = {}, {}
         for key, label in FIELD_LABELS.items():
             if key in {"EXECUTION_MODE", "COMMAND", "SCRIPT_CONTENT", "ARGUMENTS", "TIMEOUT"}:
@@ -139,14 +143,19 @@ class ExecutionParameterEditor(QWidget):
                 timeout.setFixedWidth(92)
                 timeout.valueChanged.connect(self._changed)
                 self.fields["TIMEOUT"] = timeout
-                row.addWidget(QLabel(tr(FIELD_LABELS["TIMEOUT"])))
-                row.addWidget(timeout)
+                if not stacked:
+                    row.addWidget(QLabel(tr(FIELD_LABELS["TIMEOUT"])))
+                    row.addWidget(timeout)
             if key == "WORKING_DIRECTORY":
                 self.choose_directory = QPushButton(tr("选择"))
                 self.choose_directory.clicked.connect(self._browse_directory)
                 row.addWidget(self.choose_directory)
             self.form.addRow(caption, container)
             self.rows[key] = (caption, container)
+        if stacked:
+            timeout_label = QLabel(tr(FIELD_LABELS["TIMEOUT"]))
+            timeout_label.setBuddy(self.fields["TIMEOUT"])
+            self.form.addRow(timeout_label, self.fields["TIMEOUT"])
         layout.addLayout(self.form)
         editor_header = QHBoxLayout()
         editor_header.setContentsMargins(side_padding, 0, side_padding, 0)
@@ -158,9 +167,17 @@ class ExecutionParameterEditor(QWidget):
         editor_header.addWidget(button)
         layout.addLayout(editor_header)
         self.code_editor = CodeEditor()
-        self.code_editor.setMinimumHeight(150)
+        self.code_editor.setMinimumHeight(210 if stacked else 150)
         self.code_editor.textChanged.connect(self._changed)
-        layout.addWidget(self.code_editor, 1)
+        if stacked:
+            code_frame = QFrame()
+            code_frame.setObjectName("taskInspectorCode")
+            code_layout = QVBoxLayout(code_frame)
+            code_layout.setContentsMargins(1, 1, 1, 1)
+            code_layout.addWidget(self.code_editor)
+            layout.addWidget(code_frame, 1)
+        else:
+            layout.addWidget(self.code_editor, 1)
         self.cursor_position = QLabel()
         self.cursor_position.setAlignment(Qt.AlignmentFlag.AlignRight)
         self.cursor_position.setContentsMargins(side_padding, 0, side_padding, 0)
