@@ -235,7 +235,7 @@ class TaskRunPage(ModulePage):
         self.flow.add_execution_actions(header, execute)
         header.addWidget(self.execute_button)
         if back is not None:
-            back_button = QPushButton(tr("返回任务编辑"))
+            back_button = QPushButton(tr("返回流程编辑"))
             back_button.clicked.connect(back)
             header.addWidget(back_button)
         self.show_output_button = QPushButton(tr("显示执行输出"))
@@ -257,7 +257,7 @@ class TaskRunPage(ModulePage):
         self.viewer.text.setMaximumBlockCount(10000)
         self.filter = QComboBox()
         self.filter.addItem(tr("全部步骤"), None)
-        for index in run.states:
+        for index in sorted(run.states):
             self.filter.addItem(tr("第 {0} 步：{1}", index + 1, node_display_name(run.document["steps"][index])), index)
         self.filter.currentIndexChanged.connect(self._filter_output)
         output_header.insertWidget(1, self.filter)
@@ -356,7 +356,7 @@ class TaskRunPage(ModulePage):
         if not self.run.active:
             return True
         dialog = QMessageBox(self)
-        dialog.setWindowTitle(tr("任务正在执行"))
+        dialog.setWindowTitle(tr("流程正在执行"))
         dialog.setText(tr("选择关闭执行标签后的操作"))
         background = dialog.addButton(tr("后台继续"), QMessageBox.ButtonRole.AcceptRole)
         stop = dialog.addButton(tr("停止并关闭"), QMessageBox.ButtonRole.DestructiveRole)

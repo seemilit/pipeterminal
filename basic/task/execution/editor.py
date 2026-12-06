@@ -241,7 +241,7 @@ class ExecutionParameterEditor(QWidget):
         self._script_drafts.clear()
         self._loading = False
         self._visibility()
-        self.result.setText(tr("旧任务请粘贴脚本内容后保存，原配置尚未修改") if legacy_error else tr("尚未试运行"))
+        self.result.setText(tr("旧流程请粘贴脚本内容后保存，原配置尚未修改") if legacy_error else tr("尚未试运行"))
 
     def _code_key(self):
         return "SCRIPT_CONTENT" if self.kind.endswith("SCRIPT") else "COMMAND"
@@ -324,14 +324,14 @@ class ExecutionParameterEditor(QWidget):
         try:
             values = validate(self.kind, self.values())
         except ValueError as error:
-            QMessageBox.warning(self, tr("任务"), str(error))
+            QMessageBox.warning(self, tr("流程"), str(error))
             return
         if QMessageBox.question(self, tr("试运行当前步骤"), tr("这会真实执行当前命令或脚本，可能修改文件或服务，是否继续？"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
             return
         try:
             dialog = ProbeDialog(self.services, self.kind, values, self)
         except (OSError, ValueError) as error:
-            QMessageBox.warning(self, tr("任务"), str(error))
+            QMessageBox.warning(self, tr("流程"), str(error))
             return
         dialog.exec()
         self.result.setText(tr("试运行成功") if getattr(dialog, "success", False) else tr("试运行失败，请查看日志"))
@@ -372,6 +372,6 @@ class ExecutionStepDialog(QDialog):
         try:
             validate(self.editor.kind, self.properties())
         except ValueError as error:
-            QMessageBox.warning(self, tr("任务"), str(error))
+            QMessageBox.warning(self, tr("流程"), str(error))
         else:
             self.accept()

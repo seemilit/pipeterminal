@@ -99,7 +99,7 @@ def prepare_workflow(document, server_store=None, *, indexes=None, check_connect
     issues, groups = [], {}
     selected = set(range(len(steps)) if indexes is None else indexes)
     if not selected or not selected.issubset(range(len(steps))):
-        return steps, [(-1, str(tr("任务为空或包含尚未支持的流程")))]
+        return steps, [(-1, str(tr("流程为空或包含尚未支持的步骤")))]
     partial = len(selected) != len(steps)
     selected_builds = {
         steps[index].get("properties", {}).get("ARTIFACT_NAME", "artifact").strip()
@@ -119,7 +119,7 @@ def prepare_workflow(document, server_store=None, *, indexes=None, check_connect
             kind = step["type"]
             properties = step.get("properties", {})
             if kind not in STEP_LABELS:
-                raise ValueError(tr("任务为空或包含尚未支持的流程"))
+                raise ValueError(tr("流程为空或包含尚未支持的步骤"))
             if check_connections and index + 1 in selected and step.get("connection_disabled", False):
                 issues.append((index, str(tr("此节点与下一步之间的连线已断开"))))
             missing = missing_parameters_message(step)

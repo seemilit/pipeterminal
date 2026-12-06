@@ -71,7 +71,7 @@ class TaskRunManager(QObject):
     def start(self, name, document, run_indexes, *, indexes=None, start_at=None,
               check_connections=True, scheduler=None, artifacts=None):
         if any(run.active for run in self.runs.values()) and self.registry.get_service("workflow_parallel") is None:
-            raise WorkflowUpgradeRequired(tr("同时执行多个任务需要付费授权"))
+            raise WorkflowUpgradeRequired(tr("同时执行多个流程需要付费授权"))
         document = deepcopy(document)
         service = self.registry.get_service("log")
         if service:
@@ -115,7 +115,7 @@ class TaskRunManager(QObject):
             runner.start(deepcopy(document), indexes=indexes, start_at=start_at, check_connections=check_connections,
                          scheduler=scheduler, artifacts=dict(artifacts or {}))
         except Exception as error:
-            self._finished(run, False, tr("任务失败：{0}", error_message(error)))
+            self._finished(run, False, tr("流程失败：{0}", error_message(error)))
         return run
 
     def _save(self, run):

@@ -8,7 +8,7 @@ from pathlib import Path
 from PySide6.QtCore import QObject, Signal
 from PySide6.QtWidgets import QApplication
 
-from .store import LogStore
+from .store import LogStore, server_log_title
 from .writer import LogWriter
 
 
@@ -60,9 +60,10 @@ class LogService(QObject):
     def open_viewer(self, path: Path, parent=None) -> None:
         """GUI-thread entry point for one pinned, automatically refreshed log."""
         from PySide6.QtCore import Qt
-        from PySide6.QtWidgets import QDialogButtonBox, QVBoxLayout
+        from PySide6.QtGui import QKeySequence, QShortcut
+        from PySide6.QtWidgets import QVBoxLayout
         from common.i18n import tr
-        from common.i18n.widgets import QDialog
+        from common.i18n.widgets import QDialog, QPushButton
         from .page import LogPage
 
         identifier = path.resolve().relative_to(self.store.directory).as_posix()
@@ -70,16 +71,38 @@ class LogService(QObject):
         dialog = self._viewers.get(identifier)
         if dialog is None:
             dialog = QDialog(parent)
-            dialog.setWindowTitle(tr("会话日志：{0}", path.stem))
+            dialog.setWindowTitle(tr("会话日志：{0}", server_log_title(identifier)))
+            dialog.setWindowFlag(Qt.WindowType.MSWindowsFixedSizeDialogHint, False)
+            dialog.setWindowFlag(Qt.WindowType.WindowMaximizeButtonHint)
+            dialog.setSizeGripEnabled(True)
             dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-            dialog.resize(760, 460)
+            available = dialog.screen().availableGeometry()
+            dialog.resize(min(1280, available.width() * 9 // 10), min(820, available.height() * 9 // 10))
             layout = QVBoxLayout(dialog)
-            viewer = LogPage(identifier)
+            layout.setContentsMargins(0, 0, 0, 0)
+            viewer = LogPage(identifier, format_title=server_log_title, reading_controls=True)
             viewer.bind_service(self)
             layout.addWidget(viewer, 1)
-            buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
-            buttons.rejected.connect(dialog.close)
-            layout.addWidget(buttons)
+            fullscreen = QPushButton(tr("全屏"))
+            fullscreen.setAutoDefault(False)
+            viewer.toolbar.addWidget(fullscreen)
+            restore_maximized = False
+
+            def toggle_fullscreen():
+                nonlocal restore_maximized
+                if dialog.isFullScreen():
+                    if restore_maximized:
+                        dialog.showMaximized()
+                    else:
+                        dialog.showNormal()
+                else:
+                    restore_maximized = dialog.isMaximized()
+                    dialog.showFullScreen()
+                fullscreen.setText(tr("退出全屏" if dialog.isFullScreen() else "全屏"))
+
+            fullscreen.clicked.connect(toggle_fullscreen)
+            shortcut = QShortcut(QKeySequence("F11"), dialog)
+            shortcut.activated.connect(toggle_fullscreen)
             dialog.finished.connect(lambda _result: viewer._timer.stop())
             dialog.destroyed.connect(lambda: self._viewers.pop(identifier, None))
             self._viewers[identifier] = dialog

@@ -52,6 +52,14 @@ for language, placeholder, shortcut, no_match in (
 
 
 for row in (
+    ("日志字号", "Log font size", "日誌字型大小", "ログの文字サイズ", "로그 글꼴 크기", "Tamaño de letra del registro"),
+    ("上一个错误", "Previous error", "上一個錯誤", "前のエラー", "이전 오류", "Error anterior"),
+    ("下一个错误", "Next error", "下一個錯誤", "次のエラー", "다음 오류", "Error siguiente"),
+    ("没有更多错误", "No more errors", "沒有更多錯誤", "これ以上エラーはありません", "더 이상 오류가 없습니다", "No hay más errores"),
+    ("自动换行", "Word wrap", "自動換行", "折り返し", "자동 줄 바꿈", "Ajustar líneas"),
+    ("全屏", "Full screen", "全螢幕", "全画面", "전체 화면", "Pantalla completa"),
+    ("退出全屏", "Exit full screen", "退出全螢幕", "全画面を終了", "전체 화면 종료", "Salir de pantalla completa"),
+    ("搜索日志列表", "Search log list", "搜尋日誌清單", "ログ一覧を検索", "로그 목록 검색", "Buscar en la lista de registros"),
     ("服务器日志", "Server logs", "伺服器日誌", "サーバーログ", "서버 로그", "Registros del servidor"),
     ("全部日志", "All logs", "全部日誌", "すべてのログ", "모든 로그", "Todos los registros"),
     ("连接记录", "Connections", "連線記錄", "接続履歴", "연결 기록", "Conexiones"),

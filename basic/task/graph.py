@@ -35,18 +35,18 @@ def ensure_graph(document):
 def graph_structure(document):
     ids = [step.get("node_id") for step in document["steps"]]
     if any(not isinstance(node, str) or not node or node == START for node in ids) or len(set(ids)) != len(ids):
-        raise ValueError(tr("任务文件格式无效"))
+        raise ValueError(tr("流程文件格式无效"))
     outgoing = {node: [] for node in (START, *ids)}
     incoming = {node: [] for node in ids}
     links = document["links"]
     if not isinstance(links, list):
-        raise ValueError(tr("任务文件格式无效"))
+        raise ValueError(tr("流程文件格式无效"))
     for link in links:
         if not isinstance(link, list) or len(link) != 4 or not all(isinstance(value, str) for value in link):
-            raise ValueError(tr("任务文件格式无效"))
+            raise ValueError(tr("流程文件格式无效"))
         source, target, output, entry = link
         if source not in outgoing or target not in incoming or output not in PORTS or entry not in PORTS or target in outgoing[source]:
-            raise ValueError(tr("任务文件格式无效"))
+            raise ValueError(tr("流程文件格式无效"))
         outgoing[source].append(target)
         incoming[target].append(source)
     return ids, outgoing, incoming

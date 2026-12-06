@@ -12,7 +12,7 @@ ROWS = (
     ("关闭并断开连接：{0}？", "Close and disconnect {0}?", "關閉並中斷連線：{0}？", "{0} を閉じて切断しますか？", "{0} 연결을 끊고 닫을까요?", "¿Cerrar y desconectar {0}?"),
     ("退出", "Quit", "結束", "終了", "종료", "Salir"),
     ("确定退出应用？", "Quit the application?", "確定結束應用程式？", "アプリを終了しますか？", "앱을 종료할까요?", "¿Salir de la aplicación?"),
-    ("停止以下任务、断开连接并退出？\n{0}", "Stop these tasks, disconnect and quit?\n{0}", "停止以下任務、中斷連線並結束？\n{0}", "次のタスクを停止して切断し、終了しますか？\n{0}", "다음 작업을 중지하고 연결을 끊은 뒤 종료할까요?\n{0}", "¿Detener estas tareas, desconectar y salir?\n{0}"),
+    ("停止以下流程、断开连接并退出？\n{0}", "Stop these workflows, disconnect and quit?\n{0}", "停止以下流程、中斷連線並結束？\n{0}", "次のワークフローを停止して切断し、終了しますか？\n{0}", "다음 워크플로를 중지하고 연결을 끊은 뒤 종료할까요?\n{0}", "¿Detener estos flujos de trabajo, desconectar y salir?\n{0}"),
     ("停止", "Stop", "停止", "停止", "중지", "Detener"),
     ("Plus 版", "Plus", "Plus 版", "Plus 版", "Plus 버전", "Edición Plus"),
     ("{0}需要付费授权", "{0} requires a paid license", "{0}需要付費授權", "{0}には有料ライセンスが必要です", "{0}에는 유료 라이선스가 필요합니다", "{0} requiere una licencia de pago"),

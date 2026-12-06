@@ -54,10 +54,10 @@ class GitMergeDialog(QDialog):
             try:
                 validate_build(values)
             except ValueError as error:
-                QMessageBox.warning(self, tr("任务"), str(error))
+                QMessageBox.warning(self, tr("流程"), str(error))
                 return
         required = ("SOURCE_PROJECT_PATH", "TARGET_PROJECT_PATH") if self.step_type == "MERGE_BRANCH" else ("PROJECT_PATH",)
         if any(not values[key] for key in required):
-            QMessageBox.warning(self, tr("任务"), tr("请填写项目目录"))
+            QMessageBox.warning(self, tr("流程"), tr("请填写项目目录"))
             return
         self.accept()

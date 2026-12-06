@@ -69,7 +69,7 @@ class SSHSession(QObject):
             if run.stop.is_set():
                 self._close_run(run)
                 return
-            self._start_io(run)
+            self._start_io(run, startup_command=profile.command)
             self._connection_ready.emit(run)
         except Exception as exc:
             if not run.stop.is_set():
@@ -86,8 +86,8 @@ class SSHSession(QObject):
                 return False
         return request.accepted and not run.stop.is_set()
 
-    def _start_io(self, run: ConnectionRun) -> None:
-        Thread(target=self._reader, args=(run,), name="ssh-reader", daemon=True).start()
+    def _start_io(self, run: ConnectionRun, *, startup_command=None) -> None:
+        Thread(target=self._reader, args=(run, startup_command), name="ssh-reader", daemon=True).start()
         Thread(target=self._writer, args=(run,), name="ssh-writer", daemon=True).start()
 
     def _notify(self, run: ConnectionRun) -> None:
@@ -99,13 +99,30 @@ class SSHSession(QObject):
         except RuntimeError:
             run.stop.set()
 
-    def _reader(self, run: ConnectionRun) -> None:
+    def _reader(self, run: ConnectionRun, startup_command=None) -> None:
+        startup_marker = b"\x1b]777;PipeTerminalStartupReady;" + run.shell_token.encode("ascii") + b"\x07"
+        startup_tail = b""
+        marker_overlap = len(startup_marker) - 1
         try:
             while not run.stop.is_set():
                 if run.channel.recv_ready():
                     data = run.channel.recv(16384)
                     if not data:
                         break
+                    if startup_command:
+                        startup_output = startup_tail + data
+                        if startup_marker in startup_output:
+                            command = (startup_command.rstrip("\r\n") + "\n").encode("utf-8")
+                            while not run.stop.is_set():
+                                try:
+                                    run.outgoing.put(command, timeout=0.05)
+                                    break
+                                except Full:
+                                    continue
+                            startup_command = None
+                            startup_tail = b""
+                        else:
+                            startup_tail = startup_output[-marker_overlap:]
                     if run.output_observer is not None:
                         run.output_observer(data)
                     while not run.stop.is_set():

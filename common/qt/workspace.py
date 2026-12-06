@@ -280,12 +280,14 @@ class WorkspaceController(QObject):
         for session in self.sessions.values():
             self._set_icon(session)
 
-    def _title(self, session):
-        panel = session.panel
-        title = panel.windowTitle() or tr(session.group_title)
+    def _session_name(self, session):
+        title = session.panel.windowTitle() or tr(session.group_title)
         if session.number is not None:
             title = f"{title} #{session.number}"
-        connection = getattr(panel, "session", None)
+        return title
+
+    def _title(self, session, title):
+        connection = getattr(session.panel, "session", None)
         if connection is None:
             return title, title
         connected = connection.state == "connected"
@@ -295,7 +297,11 @@ class WorkspaceController(QObject):
         session = self.sessions.get(identifier)
         if session is None:
             return
-        title, tooltip = self._title(session)
+        name = self._session_name(session)
+        title, tooltip = self._title(session, name)
+        set_session_title = getattr(session.panel, "set_workspace_session_title", None)
+        if set_session_title is not None:
+            set_session_title(name)
         index = self.shell.tabs.indexOf(session.panel)
         if index >= 0:
             self.shell.tabs.setTabText(index, title)

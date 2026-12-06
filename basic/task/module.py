@@ -39,11 +39,12 @@ def create_page() -> QWidget:
 
 
 def get_module() -> ModuleDescriptor:
+    name = "流程"
     return ModuleDescriptor(
-        id="task", name="任务", icon="log", order=200,
+        id="task", name=name, icon="log", order=200,
         page_factory=create_page, on_startup=register_translations,
         page_kind="home",
         workspace_directory=WorkspaceDirectory(
-            "流程执行", lambda: _store().list_names(), lambda page, name: page.open_execution_page(name), order=-10,
+            name, lambda: _store().list_names(), lambda page, name: page.open_execution_page(name), order=-10,
         ),
     )

@@ -73,10 +73,39 @@ def bash_prompt_setup(token: str, command_names: tuple[str, ...] = (), extension
     return "$previous"
 }}
 {report} "${{{status}}}"'''
-    # Startup files still run normally. This affects only the login Bash's
-    # environment; other shells retain their existing startup behavior.
-    return (
-        'case "${SHELL:-/bin/bash}" in */bash|bash) '
-        f'export PROMPT_COMMAND="${{PROMPT_COMMAND:+${{PROMPT_COMMAND}};}}"{shlex.quote(hook)}; '
-        'esac; '
-    )
+    # Install after login profiles, which can replace inherited PROMPT_COMMAND.
+    # Supply an interactive rc file on a private descriptor, leaving stdin
+    # available for the terminal and any configured startup command.
+    delimiter = "PIPE_TERMINAL_RC_" + token
+    return f'''case "${{SHELL:-/bin/bash}}" in
+    */bash|bash)
+        if [ -r /dev/fd/0 ]; then
+            exec "${{SHELL:-/bin/bash}}" --rcfile /dev/fd/3 -i 3<<'{delimiter}'
+exec 3<&-
+if [[ -r /etc/profile ]]; then
+    builtin source /etc/profile
+fi
+if [[ -r ~/.bash_profile ]]; then
+    builtin source ~/.bash_profile
+elif [[ -r ~/.bash_login ]]; then
+    builtin source ~/.bash_login
+elif [[ -r ~/.profile ]]; then
+    builtin source ~/.profile
+fi
+__pt_setup={shlex.quote(hook)}
+if (( BASH_VERSINFO[0] > 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] >= 1) )) &&
+    [[ $(builtin declare -p PROMPT_COMMAND 2>/dev/null) == "declare -a"* ]]; then
+    PROMPT_COMMAND+=("$__pt_setup")
+else
+    PROMPT_COMMAND="${{PROMPT_COMMAND-}}"$'\\n'"$__pt_setup"
+fi
+unset __pt_setup
+builtin printf '\\033]777;PipeTerminalStartupReady;{token}\\007'
+{delimiter}
+        fi
+        export PROMPT_COMMAND="${{PROMPT_COMMAND-}}
+"{shlex.quote(hook)}
+        ;;
+esac
+printf '\\033]777;PipeTerminalStartupReady;{token}\\007'
+exec "${{SHELL:-/bin/bash}}" -l'''

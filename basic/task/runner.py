@@ -118,9 +118,9 @@ class TaskRunner(QObject):
             if self.stop.is_set():
                 raise RuntimeError(tr("执行已停止"))
         except Exception as exc:
-            self.finished.emit(False, tr("任务失败：{0}", error_message(exc)))
+            self.finished.emit(False, tr("流程失败：{0}", error_message(exc)))
         else:
-            self.finished.emit(True, tr("任务执行完成"))
+            self.finished.emit(True, tr("流程执行完成"))
 
     def _execute_step(self, index, step, artifacts, artifacts_lock, parallel):
         if self.stop.is_set():

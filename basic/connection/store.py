@@ -108,7 +108,7 @@ class ServerConfigStore:
             configuration.validate()
             path = self.path_for(name)
             if path.exists():
-                raise FileExistsError(tr("配置名称已存在：{0}", name))
+                raise FileExistsError(tr("主机名称已存在：{0}", name))
             self.directory.mkdir(parents=True, exist_ok=True)
             content = json.dumps(configuration.to_document(), ensure_ascii=False, indent=2) + "\n"
             write_text(path, content, exclusive=True)
@@ -143,7 +143,7 @@ class ServerConfigStore:
         with self._operation("rename", source, target=target):
             source_path, target_path = self.path_for(source), self.path_for(target)
             if target_path.exists() and target_path != source_path:
-                raise FileExistsError(tr("配置名称已存在：{0}", target))
+                raise FileExistsError(tr("主机名称已存在：{0}", target))
             if self.history_service is not None:
                 self.ensure_history(source)
             source_path.rename(target_path)
@@ -158,7 +158,7 @@ class ServerConfigStore:
         with self._operation("copy", target, source=source):
             source_path, target_path = self.path_for(source), self.path_for(target)
             if target_path.exists():
-                raise FileExistsError(tr("配置名称已存在：{0}", target))
+                raise FileExistsError(tr("主机名称已存在：{0}", target))
             content = read_text(source_path)
             write_text(target_path, content, exclusive=True)
             if self.history_service is not None:

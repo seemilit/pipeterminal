@@ -193,7 +193,7 @@ class ServerConfigurationForm(QScrollArea):
         try:
             self._preferences.save_basic_parameters_visible(self._basic_parameters_visible)
         except (OSError, ValueError) as exc:
-            QMessageBox.warning(self, tr("配置"), tr("保存基本参数显示设置失败：{0}", error_message(exc)))
+            QMessageBox.warning(self, tr("主机"), tr("保存基本参数显示设置失败：{0}", error_message(exc)))
 
     def _apply_basic_parameters_visibility(self) -> None:
         self._connection_fields.setVisible(self._basic_parameters_visible)

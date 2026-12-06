@@ -44,16 +44,10 @@ def open_channel(run, profile, known_hosts, confirm):
     channel.get_pty(term="xterm-256color", width=columns, height=rows)
     startup = f"cd -- {shlex.quote(directory)} || exit; " if directory else ""
     extension = run.prompt_extension(run.shell_token) if run.prompt_extension is not None else ""
-    startup += bash_prompt_setup(run.shell_token, run.command_names, extension)
     # exec preserves this PID for read-only /proc cwd queries on Linux.
-    # Nothing is written to the remote shell's configuration or history.
-    startup += (
-        f"printf '\\033]777;PipeTerminalShell;{run.shell_token};%s\\007' \"$$\"; "
-        'exec "${SHELL:-/bin/bash}" -l'
-    )
+    startup += f"printf '\\033]777;PipeTerminalShell;{run.shell_token};%s\\007' \"$$\"; "
+    startup += bash_prompt_setup(run.shell_token, run.command_names, extension)
     channel.exec_command("exec /bin/sh -c " + shlex.quote(startup))
-    if profile.command and not run.stop.is_set():
-        channel.sendall((profile.command.rstrip("\r\n") + "\n").encode("utf-8"))
     channel.settimeout(0.2)
     run.applied_size = (columns, rows)
     return channel

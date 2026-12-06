@@ -890,10 +890,14 @@ class TaskFlowView(QGraphicsView):
             if self._editable:
                 menu.addSeparator()
                 remove = menu.addAction(str(tr("删除节点")))
-                menu.addSeparator()
-            run_from = menu.addAction(str(tr("从此节点开始执行")))
-            run_one = menu.addAction(str(tr("仅执行此节点")))
-            run_selected = menu.addAction(str(tr("仅执行选中节点"))) if len(selected) > 1 else None
+            run_from = run_one = run_selected = None
+            if self.run_actions_enabled:
+                if self._editable:
+                    menu.addSeparator()
+                run_from = menu.addAction(str(tr("从此节点开始执行")))
+                run_one = menu.addAction(str(tr("仅执行此节点")))
+                if len(selected) > 1:
+                    run_selected = menu.addAction(str(tr("仅执行选中节点")))
             try:
                 action = menu.exec(event.globalPos())
                 if action is None:

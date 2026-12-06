@@ -106,6 +106,23 @@ class ConnectionPage(ModulePage):
         if self.select_item(item_id):
             self.open_shell()
 
+    def workspace_item_actions(self, item_id: str):
+        if self._shell_factory is None:
+            return ()
+        try:
+            configuration = (
+                self.form.configuration() if item_id == self.current_name and self._dirty
+                else self.store.load(item_id)
+            )
+        except (OSError, ValueError):
+            return ()
+        return tuple(
+            (entry.path.replace("&", "&&"),
+             lambda index=index: self.open_workspace_shell(item_id, path_index=index), True)
+            for index, entry in enumerate(configuration.access_paths)
+            if entry.path.strip()
+        )
+
     def is_action_enabled(self, action_id: str) -> bool:
         if action_id == "connect":
             return self._shell_factory is not None
@@ -128,7 +145,7 @@ class ConnectionPage(ModulePage):
         if service is None or name is None:
             return
         from basic.log.browser import LogBrowserDialog
-        from basic.log.store import SERVER_LOG_KINDS
+        from basic.log.store import SERVER_LOG_KINDS, server_log_title
 
         store = service.store
         sources = {
@@ -136,7 +153,10 @@ class ConnectionPage(ModulePage):
                     lambda identifier: store.read_server_log(identifier, name), store.directory)
             for category, label in ((None, "全部日志"), *SERVER_LOG_KINDS.items())
         }
-        dialog = LogBrowserDialog(tr("{0} · {1}", name, tr("服务器日志")), service, sources, self.window())
+        dialog = LogBrowserDialog(
+            tr("{0} · {1}", name, tr("服务器日志")), service, sources, self.window(),
+            format_title=server_log_title,
+        )
         try:
             dialog.exec()
         finally:
@@ -268,7 +288,7 @@ class ConnectionPage(ModulePage):
         if self.current_name is None or not self.can_leave():
             return
         if QMessageBox.question(
-            self, tr("删除"), tr("确定删除配置“{0}”吗？", self.current_name),
+            self, tr("删除"), tr("确定删除主机“{0}”吗？", self.current_name),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
         ) != QMessageBox.StandardButton.Yes:
@@ -394,7 +414,11 @@ class ConnectionPage(ModulePage):
 
     def _open_additional_shell(self, source: ModulePage, name: str | None = None) -> None:
         name = name or self._shell_name(source)
-        if name is None or self._shell_factory is None:
+        if name is not None:
+            self.open_workspace_shell(name)
+
+    def open_workspace_shell(self, name: str, *, path_index: int | None = None) -> None:
+        if self._shell_factory is None:
             return
         if name == self.current_name and self._dirty and not self.save_configuration(show_message=False):
             return
@@ -407,7 +431,7 @@ class ConnectionPage(ModulePage):
         page.set_configuration(name, configuration)
         page.setWindowTitle(name)
         self.bottom_panel_requested.emit(panel_id, page.windowTitle(), page)
-        page.connect_selected()
+        page.connect_selected(path_index)
 
     def _request_shell_connection(self, name: str, page: ModulePage) -> None:
         if name == self.current_name and self._dirty and not self.save_configuration(show_message=False):
@@ -464,7 +488,7 @@ class ConnectionPage(ModulePage):
         return all(not callable(getattr(page, "can_close", None)) or page.can_close() for page in (*pages, *self._retained_shell_pages))
 
     def _ask_name(self, title: str, default: str = "") -> str | None:
-        name, accepted = QInputDialog.getText(self, title, tr("配置名称："), text=default)
+        name, accepted = QInputDialog.getText(self, title, tr("主机名称："), text=default)
         if not accepted:
             return None
         name = name.strip()

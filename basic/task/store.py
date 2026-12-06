@@ -48,7 +48,7 @@ class TaskStore:
             raise ValueError(tr("文件名称包含 Windows 不允许的字符"))
         path = self.directory / f"{name}{TASK_SUFFIX}"
         if path.resolve().parent != self.directory or path.is_symlink():
-            raise ValueError(tr("任务文件必须位于任务目录内"))
+            raise ValueError(tr("流程文件必须位于流程目录内"))
         return path
 
     def list_names(self) -> list[str]:
@@ -64,15 +64,15 @@ class TaskStore:
     def validate(document: dict) -> None:
         if (not isinstance(document, dict) or document.get("version") not in (2, 3)
                 or not isinstance(document.get("steps"), list)):
-            raise ValueError(tr("任务文件格式无效"))
+            raise ValueError(tr("流程文件格式无效"))
         for step in document["steps"]:
             if (not isinstance(step, dict) or not isinstance(step.get("type"), str)
                     or not step["type"].strip() or not isinstance(step.get("properties", {}), dict)):
-                raise ValueError(tr("任务文件格式无效"))
+                raise ValueError(tr("流程文件格式无效"))
 
         if document["version"] == 3 or "links" in document:
             if "links" not in document:
-                raise ValueError(tr("任务文件格式无效"))
+                raise ValueError(tr("流程文件格式无效"))
             graph_structure(document)
         if "start_position" in document:
             position = document["start_position"]
@@ -80,7 +80,7 @@ class TaskStore:
                 type(coordinate) in (int, float) and -1_000_000 <= coordinate <= 1_000_000
                 for coordinate in position
             ):
-                raise ValueError(tr("任务文件格式无效"))
+                raise ValueError(tr("流程文件格式无效"))
 
     def load(self, name: str) -> dict:
         document = json.loads(read_text(self.path_for(name)))
@@ -93,7 +93,7 @@ class TaskStore:
         self.validate(document)
         path = self.path_for(name)
         if path.exists():
-            raise FileExistsError(tr("任务名称已存在：{0}", name))
+            raise FileExistsError(tr("流程名称已存在：{0}", name))
         content = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
         write_text(path, content, exclusive=True)
         self._snapshot(self.history_service(), name, content, reason)
@@ -107,7 +107,7 @@ class TaskStore:
             raise ValueError(tr("历史版本需要付费授权"))
         path = self.path_for(name)
         if not path.is_file():
-            raise FileNotFoundError(tr("任务文件不存在：{0}", name))
+            raise FileNotFoundError(tr("流程文件不存在：{0}", name))
         content = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
         if service is not None:
             previous = read_text(path)
@@ -120,7 +120,7 @@ class TaskStore:
         self.last_history_error = None
         source_path, target_path = self.path_for(source), self.path_for(target)
         if target_path.exists() and target_path != source_path:
-            raise FileExistsError(tr("任务名称已存在：{0}", target))
+            raise FileExistsError(tr("流程名称已存在：{0}", target))
         self.ensure_history(source)
         source_path.rename(target_path)
         service = self.history_service()

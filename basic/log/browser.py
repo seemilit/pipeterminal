@@ -4,11 +4,11 @@ from threading import Thread
 
 from PySide6.QtCore import QSignalBlocker, QUrl, Qt, Signal
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QHBoxLayout, QListWidget, QListWidgetItem, QMessageBox, QSplitter, QVBoxLayout
+from PySide6.QtWidgets import QHBoxLayout, QListWidget, QListWidgetItem, QMessageBox, QSplitter, QVBoxLayout, QWidget
 
 from common.i18n import tr
 from common.i18n.errors import error_message
-from common.i18n.widgets import QComboBox, QDialog, QLabel, QPushButton
+from common.i18n.widgets import QComboBox, QDialog, QLabel, QLineEdit, QPushButton
 
 from .page import LogPage
 
@@ -16,30 +16,49 @@ from .page import LogPage
 class LogBrowserDialog(QDialog):
     catalog_loaded = Signal(int, object, str)
 
-    def __init__(self, title, service, sources, parent=None, *, show_folder=False, deletions=None):
+    def __init__(self, title, service, sources, parent=None, *, show_folder=False, deletions=None, format_title=None):
         super().__init__(parent)
         self.setWindowTitle(title)
         self.resize(980, 620)
         self._sources = sources
         self._deletions = deletions or {}
+        self._format_title = format_title
         self._request = 0
         layout = QVBoxLayout(self)
         toolbar = QHBoxLayout()
         self.category = QComboBox()
         for label in sources:
             self.category.addItem(tr(label), label)
-        toolbar.addWidget(self.category)
+        if format_title is None:
+            toolbar.addWidget(self.category)
         toolbar.addStretch(1)
         if show_folder:
             folder = QPushButton(tr("打开日志目录"))
             folder.clicked.connect(self._open_folder)
             toolbar.addWidget(folder)
-        layout.addLayout(toolbar)
+        if format_title is None or show_folder:
+            layout.addLayout(toolbar)
 
         splitter = QSplitter(Qt.Orientation.Horizontal)
         self.files = QListWidget()
-        splitter.addWidget(self.files)
-        self.viewer = LogPage(external_directory=True)
+        if format_title is None:
+            splitter.addWidget(self.files)
+        else:
+            sidebar_widget = QWidget()
+            sidebar = QVBoxLayout(sidebar_widget)
+            sidebar.setContentsMargins(0, 0, 0, 0)
+            sidebar.addWidget(self.category)
+            self.file_search = QLineEdit()
+            self.file_search.setPlaceholderText(tr("搜索日志列表"))
+            self.file_search.setClearButtonEnabled(True)
+            self.file_search.textChanged.connect(self._filter_files)
+            sidebar.addWidget(self.file_search)
+            sidebar.addWidget(self.files, 1)
+            splitter.addWidget(sidebar_widget)
+        self.viewer = LogPage(
+            external_directory=True,
+            format_title=(lambda key: format_title(key.split("/", 1)[1])) if format_title is not None else None,
+        )
         self.viewer.bind_service(service, read_log=self._read_log)
         self.viewer.refresh_button.clicked.connect(self._refresh_catalog)
         splitter.addWidget(self.viewer)
@@ -98,14 +117,30 @@ class LogBrowserDialog(QDialog):
         with QSignalBlocker(self.files):
             self.files.clear()
             for path, label in rows:
-                item = QListWidgetItem(label)
+                item = QListWidgetItem(self._format_title(path) if self._format_title is not None else label)
+                item.setToolTip(path.rsplit("/", 1)[-1])
                 item.setData(Qt.ItemDataRole.UserRole, path)
                 self.files.addItem(item)
                 if path == identifier:
                     selected = item
             self.files.setCurrentItem(selected if selected is not None else self.files.item(0))
+        if self._format_title is not None:
+            self._filter_files(self.file_search.text())
         self._select(self.files.currentItem())
         self.notice.setText(error or ("" if rows else tr("暂无日志")))
+
+    def _filter_files(self, text):
+        query = text.strip().casefold()
+        first = None
+        for row in range(self.files.count()):
+            item = self.files.item(row)
+            matches = query in item.text().casefold() or query in item.toolTip().casefold()
+            item.setHidden(not matches)
+            if matches and first is None:
+                first = item
+        current = self.files.currentItem()
+        if current is None or current.isHidden():
+            self.files.setCurrentItem(first)
 
     def _select(self, item, _previous=None):
         identifier = item.data(Qt.ItemDataRole.UserRole) if item is not None else None

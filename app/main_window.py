@@ -363,7 +363,7 @@ class MainWindow(QMainWindow):
         if not self._exit_confirmed:
             names = [run.task_name for run in active] + [panel.windowTitle() for panel in sessions]
             message = (
-                tr("停止以下任务、断开连接并退出？\n{0}", "\n".join(names))
+                tr("停止以下流程、断开连接并退出？\n{0}", "\n".join(names))
                 if names else tr("确定退出应用？")
             )
             if not self._confirm_close(tr("退出"), message):

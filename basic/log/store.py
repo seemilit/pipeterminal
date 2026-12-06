@@ -14,6 +14,22 @@ from common.i18n import ROWS, tr
 SERVER_LOG_KINDS = {"shell": "连接记录", "sftp": "文件传输", "configuration": "配置操作"}
 _LEGACY_CONNECTION = next(row for row in ROWS if row[0] == "正在连接：{0}")
 _LEGACY_EVENT = re.compile(r"^\[[^\]\n]+\] \[([^\]\n]+)\] (.*)$")
+_SERVER_LOG_NAME = re.compile(r"^(shell|sftp|configuration)_.+_(\d{12})_[0-9a-f]{8}\.log$")
+
+
+def server_log_title(identifier: str) -> str:
+    day, _, filename = identifier.partition("/")
+    filename = filename.rsplit("/", 1)[-1]
+    match = _SERVER_LOG_NAME.fullmatch(filename)
+    if match is not None:
+        kind, clock = match.groups()
+        try:
+            started = datetime.strptime(day + clock, "%Y%m%d%H%M%S%f")
+        except ValueError:
+            pass
+        else:
+            return f"{started:%Y-%m-%d %H:%M:%S} · {tr(SERVER_LOG_KINDS[kind])}"
+    return filename or day
 
 
 class LogStore:

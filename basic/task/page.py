@@ -5,7 +5,7 @@ from copy import deepcopy
 from uuid import uuid4
 
 from PySide6.QtCore import QEvent, QSignalBlocker, QTimer, Qt
-from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QInputDialog, QMenu, QMessageBox, QScrollArea, QSplitter, QStackedLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QInputDialog, QMenu, QMessageBox, QScrollArea, QSplitter, QVBoxLayout
 
 from common.i18n import tr
 from common.i18n.errors import error_message
@@ -68,28 +68,24 @@ class TaskPage(ModulePage):
         self.file_actions = {
             "new": self.create_task, "rename": self.rename_task,
             "copy": self.copy_task, "delete": self.delete_task, "save": self.save_task,
-            "execute": self.execute_task, "stop": self._choose_run_to_stop, "history": self.open_history,
+            "execute": self._open_current_execution_page, "stop": self._choose_run_to_stop, "history": self.open_history,
             "log": self._open_run_history,
         }
         self.setObjectName("taskEditor")
-        self._editor_run_page = None
-        self._page_stack = QStackedLayout(self)
-        self._editor_view = QWidget()
-        self._page_stack.addWidget(self._editor_view)
-        layout = QVBoxLayout(self._editor_view)
+        layout = QVBoxLayout(self)
         layout.setContentsMargins(24, 20, 24, 24)
         layout.setSpacing(16)
         header = QHBoxLayout()
-        self.title = QLabel(tr("任务"))
+        self.title = QLabel(tr("流程"))
         self.title.setObjectName("taskHeading")
         header.addWidget(self.title)
         header.addStretch()
-        self.notice = QLabel(tr("暂无任务"))
+        self.notice = QLabel(tr("暂无流程"))
         self.notice.setObjectName("taskMetadata")
         header.addWidget(self.notice)
         self.execute_button = QPushButton(tr("执行"))
         self.execute_button.setObjectName("taskExecuteButton")
-        self.execute_button.clicked.connect(lambda: self.execute_task())
+        self.execute_button.clicked.connect(lambda _checked=False: self._open_current_execution_page())
         header.addWidget(self.execute_button)
         layout.addLayout(header)
         bar_widget = QFrame()
@@ -150,12 +146,13 @@ class TaskPage(ModulePage):
         self.steps = QTreeWidget(self)
         self.steps.hide()
         self.steps.setRootIsDecorated(False)
-        self.steps.setHeaderLabels([tr("流程"), tr("目标分支")])
+        self.steps.setHeaderLabels([tr("步骤"), tr("目标分支")])
         self.steps.itemDoubleClicked.connect(lambda _item, _column: self._edit_step())
         self.steps.itemSelectionChanged.connect(self._update_step_actions)
         self.steps.itemSelectionChanged.connect(self._select_step_view)
         self.flow = TaskFlowView(self)
         self.flow.show_missing_parameters = True
+        self.flow.run_actions_enabled = True
         self.flow.accept_empty_module_drop = True
         self.flow.module_unavailable = self._refresh_node_environment
         self.flow.step_selected.connect(self._select_flow_step)
@@ -167,8 +164,8 @@ class TaskPage(ModulePage):
         self.flow.module_add_requested.connect(self._add_from_arrow)
         self.flow.node_copy_requested.connect(lambda index: self._copy_step(index))
         self.flow.node_delete_requested.connect(self._remove_steps)
-        self.flow.run_from_requested.connect(self._execute_from_step)
-        self.flow.run_only_requested.connect(self._execute_selected_steps)
+        self.flow.run_from_requested.connect(lambda index: self._open_current_execution_page(start_at=index))
+        self.flow.run_only_requested.connect(lambda indexes: self._open_current_execution_page(indexes=indexes))
         self.flow.edge_delete_requested.connect(self._disconnect_step)
         self.flow.edge_insert_requested.connect(self._insert_on_edge)
         self.flow.undo_requested.connect(self._restore_edit)
@@ -259,7 +256,11 @@ class TaskPage(ModulePage):
 
         return (("复制", copy, True),)
 
-    def open_execution_page(self, name: str) -> None:
+    def _open_current_execution_page(self, *, indexes=None, start_at=None) -> None:
+        if self.current_name is not None and self.is_action_enabled("execute"):
+            self.open_execution_page(self.current_name, execute_on_open=True, indexes=indexes, start_at=start_at)
+
+    def open_execution_page(self, name: str, *, execute_on_open=False, indexes=None, start_at=None) -> None:
         try:
             document = deepcopy(self._document) if name == self.current_name else self.store.load(name)
             legacy = "links" not in document
@@ -290,6 +291,8 @@ class TaskPage(ModulePage):
         page.new_panel_requested.connect(open_new_tab)
         page.duplicate_panel_requested.connect(open_new_tab)
         self.bottom_panel_requested.emit(panel_id, page.windowTitle(), page)
+        if execute_on_open:
+            execute(indexes=indexes, start_at=start_at)
 
     def current_item_id(self) -> str | None:
         return self.current_name
@@ -304,7 +307,6 @@ class TaskPage(ModulePage):
         except (OSError, ValueError) as exc:
             self._show_error(exc)
             return False
-        self._page_stack.setCurrentWidget(self._editor_view)
         return True
 
     def is_action_enabled(self, action_id: str) -> bool:
@@ -345,7 +347,7 @@ class TaskPage(ModulePage):
         ensure_graph(document)
         steps = document["steps"]
         if not steps:
-            return str(tr("任务为空或包含尚未支持的流程"))
+            return str(tr("流程为空或包含尚未支持的步骤"))
         names = {START: str(tr("开始"))}
         names.update(
             (step["node_id"], str(tr("{0}. {1}", index, node_display_name(step))))
@@ -356,7 +358,7 @@ class TaskPage(ModulePage):
 
     def _show_version_warning(self) -> None:
         if self.store.last_history_error is not None:
-            self.status_changed.emit(tr("任务已保存，但历史版本保存失败：{0}", self.store.last_history_error))
+            self.status_changed.emit(tr("流程已保存，但历史版本保存失败：{0}", self.store.last_history_error))
 
     def create_task(self) -> None:
         if not self.can_leave():
@@ -383,10 +385,10 @@ class TaskPage(ModulePage):
         if self.current_name is None or not self.can_leave():
             return
         if any(run.active and run.task_name == self.current_name for run in self.run_manager.runs.values()):
-            QMessageBox.information(self, tr("任务"), tr("任务正在执行，请等待完成"))
+            QMessageBox.information(self, tr("流程"), tr("流程正在执行，请等待完成"))
             return
         if QMessageBox.question(
-            self, tr("删除"), tr("确定删除任务“{0}”吗？", self.current_name),
+            self, tr("删除"), tr("确定删除流程“{0}”吗？", self.current_name),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
         ) == QMessageBox.StandardButton.Yes:
@@ -411,7 +413,7 @@ class TaskPage(ModulePage):
         self._show_version_warning()
         if show_message:
             message = (
-                tr("任务已保存，但历史版本保存失败：{0}", self.store.last_history_error)
+                tr("流程已保存，但历史版本保存失败：{0}", self.store.last_history_error)
                 if self.store.last_history_error is not None else tr("已保存：{0}", self.current_name)
             )
             QMessageBox.information(self, tr("保存"), message)
@@ -461,7 +463,7 @@ class TaskPage(ModulePage):
             self._show_error(exc)
 
     def _ask_name(self, title: str, default: str = "") -> str | None:
-        name, accepted = QInputDialog.getText(self, title, tr("任务名称："), text=default)
+        name, accepted = QInputDialog.getText(self, title, tr("流程名称："), text=default)
         if not accepted:
             return None
         name = name.strip()
@@ -497,9 +499,9 @@ class TaskPage(ModulePage):
 
     def _update_state(self) -> None:
         self._refresh_artifacts()
-        self.title.setText(self.current_name if self.current_name is not None else tr("任务"))
+        self.title.setText(self.current_name if self.current_name is not None else tr("流程"))
         self.setWindowTitle(self.title.text() + (" *" if self._dirty else ""))
-        self.notice.setText(tr("步骤数量：{0}", len(self._document["steps"])) if self._document is not None else tr("暂无任务"))
+        self.notice.setText(tr("步骤数量：{0}", len(self._document["steps"])) if self._document is not None else tr("暂无流程"))
         self.execute_button.setEnabled(self.is_action_enabled("execute"))
         editable = self._document is not None
         self.add_step.setEnabled(editable)
@@ -1057,7 +1059,7 @@ class TaskPage(ModulePage):
         cards_layout.setSpacing(8)
         first_edit = None
         for index, message in issues:
-            label = tr("任务")
+            label = tr("流程")
             if index >= 0:
                 label = tr("第 {0} 步：{1}", index + 1, node_display_name(self._document["steps"][index]))
             card = QFrame()
@@ -1160,7 +1162,7 @@ class TaskPage(ModulePage):
             self.run_manager.stop(running[0])
         elif running:
             labels = [str(self._run_label(run)) for run in running]
-            label, accepted = QInputDialog.getItem(self.window(), tr("停止任务"), tr("选择要停止的执行批次"), labels, editable=False)
+            label, accepted = QInputDialog.getItem(self.window(), tr("停止流程"), tr("选择要停止的执行批次"), labels, editable=False)
             if accepted:
                 self.run_manager.stop(running[labels.index(label)])
 
@@ -1186,14 +1188,8 @@ class TaskPage(ModulePage):
     def can_close(self) -> bool:
         return self.can_leave()
 
-    def _execute_from_step(self, index):
-        self.execute_task(start_at=index)
-
-    def _execute_selected_steps(self, indexes):
-        self.execute_task(indexes, check_connections=False)
-
     def _execute_named_task(
-        self, name: str, *, preview=None, source=None, indexes=None, start_at=None, legacy=False,
+        self, name: str, *, preview, source=None, indexes=None, start_at=None, legacy=False,
     ) -> None:
         if not self.select_item(name):
             return
@@ -1215,18 +1211,16 @@ class TaskPage(ModulePage):
                 start_at = selected[0]
             else:
                 indexes = selected
-        self.execute_task(indexes, start_at=start_at, check_connections=indexes is None, preview=preview)
+        self.execute_task(indexes, start_at=start_at, preview=preview)
 
-    def execute_task(self, indexes=None, *, start_at=None, check_connections=True, preview=None):
+    def execute_task(self, indexes=None, *, start_at=None, preview):
         if not self.is_action_enabled("execute"):
             return
-        current_page = preview.run_page if preview is not None else self._editor_run_page
+        current_page = preview.run_page
         if current_page is not None and current_page.run.active:
-            if preview is None and current_page.run.task_name == self.current_name:
-                self._page_stack.setCurrentWidget(current_page)
-            else:
-                QMessageBox.information(self, tr("任务"), tr("任务正在执行，请等待完成"))
+            QMessageBox.information(self, tr("流程"), tr("流程正在执行，请等待完成"))
             return
+        check_connections = indexes is None
         run_indexes = self._validate_flow(
             show_success=False, indexes=indexes, start_at=start_at, check_connections=check_connections,
         )
@@ -1246,23 +1240,14 @@ class TaskPage(ModulePage):
         page = TaskRunPage(
             self.run_manager, run,
             execute=lambda **options: self._execute_named_task(
-                preview.workspace_item_id if preview is not None else run.task_name,
+                preview.workspace_item_id,
                 preview=preview, source=run.document, **options,
             ),
-            back=(lambda: self._page_stack.setCurrentWidget(self._editor_view)) if preview is None else None,
         )
         appearance = self.registry.get_service("window_appearance")
         if appearance is not None:
             appearance.decorate_task(page)
-        if preview is not None:
-            preview.show_run(page)
-        else:
-            if self._editor_run_page is not None:
-                self._page_stack.removeWidget(self._editor_run_page)
-                self._editor_run_page.deleteLater()
-            self._editor_run_page = page
-            self._page_stack.addWidget(page)
-            self._page_stack.setCurrentWidget(page)
+        preview.show_run(page)
         self._selected_runs[run.task_name] = run.record["id"]
         self._update_state()
 

@@ -38,6 +38,7 @@ class ShellPage(ModulePage):
         self._last_profile: ShellProfile | None = None
         self._log_service = None
         self._log_writer = None
+        self._integration_events = set()
         self._last_log_writer = None
         self._workspace_focused = False
         self._focus_monitor_visible = False
@@ -85,6 +86,13 @@ class ShellPage(ModulePage):
         header_layout = self._header_layout = QHBoxLayout(header)
         header_layout.setContentsMargins(6, 5, 6, 5)
         header_layout.setSpacing(8)
+        self.session_title = QLabel()
+        self.session_title.setTextFormat(Qt.TextFormat.PlainText)
+        title_font = self.session_title.font()
+        title_font.setBold(True)
+        self.session_title.setFont(title_font)
+        self.session_title.hide()
+        header_layout.addWidget(self.session_title)
         self.target = QLabel()
         header_layout.addWidget(self.target)
         self.connection_status = QWidget()
@@ -202,6 +210,7 @@ class ShellPage(ModulePage):
         self.terminal.textCommitted.connect(lambda text: self._send_terminal_input(text.encode("utf-8")))
         self.terminal.terminalResized.connect(self.session.resize)
         self.session.dataReceived.connect(self.terminal.feed)
+        self.terminal.metadataReceived.connect(self._integration_event)
         self.session.dataEnded.connect(self.terminal.finish)
         self.session.connected.connect(self._connected)
         self.session.disconnected.connect(self._disconnected)
@@ -421,6 +430,10 @@ class ShellPage(ModulePage):
         if self.session.send((command + "\r").encode("utf-8")):
             self.terminal.focus_terminal()
 
+    def set_workspace_session_title(self, title: str) -> None:
+        self.session_title.setText(title)
+        self.session_title.setVisible(bool(title))
+
     def set_panel_focus(self, focused: bool) -> None:
         if focused != self._workspace_focused:
             self._remember_monitor_width(0, 0)
@@ -430,7 +443,7 @@ class ShellPage(ModulePage):
             if focused:
                 self._focus_status_layout.insertWidget(0, self.connection_status)
             else:
-                self._header_layout.insertWidget(1, self.connection_status)
+                self._header_layout.insertWidget(self._header_layout.indexOf(self.target) + 1, self.connection_status)
             self._focus_status_bar.setVisible(focused)
             self.connection_status.show()
             self._set_embedded_file_focus(focused)
@@ -631,6 +644,7 @@ class ShellPage(ModulePage):
             for dialog in self._transfer_popups:
                 dialog.update_profile(profile.name, profile.directory, server_address=profile.configuration.ip_address)
             self.terminal.clear()
+            self._integration_events.clear()
             if self._log_service is not None:
                 self._log_writer = self._log_service.open_session("shell", profile.name, resource=profile.name)
                 self._last_log_writer = self._log_writer
@@ -662,9 +676,32 @@ class ShellPage(ModulePage):
     def _connected(self) -> None:
         if self._log_writer is not None:
             self._log_writer.event("connection", tr("已连接"))
+            token = self.session.shell_token()
+            QTimer.singleShot(5000, self, lambda: self._log_shell_startup(token))
         self.status.setText(tr("已连接"))
         self._update_controls()
         self.terminal.focus_terminal()
+
+    def _integration_event(self, kind, value):
+        if kind != "osc" or self._log_writer is None:
+            return
+        parts = value.split(";", 3)
+        if len(parts) < 3 or parts[0] != "777" or parts[2] != self.session.shell_token():
+            return
+        event = parts[1]
+        if event not in {"PipeTerminalShell", "PipeTerminalCwd", "PipeTerminalReady", "PipeTerminalProbeReady"}:
+            return
+        mode = parts[3] if len(parts) == 4 and parts[3] in {"legacy", "unavailable"} else ""
+        marker = event + (" " + mode if mode else "")
+        if marker not in self._integration_events:
+            self._integration_events.add(marker)
+            self._log_writer.event("shell-init", marker)
+
+    def _log_shell_startup(self, token):
+        if self._log_writer is None or token != self.session.shell_token() or self.session.state != "connected":
+            return
+        if "PipeTerminalCwd" not in self._integration_events:
+            self._log_writer.event("shell-init", "No prompt metadata after 5s")
 
     def _disconnected(self, _message: str) -> None:
         if self._log_writer is not None:

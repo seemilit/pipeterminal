@@ -36,7 +36,7 @@ ROWS = (
     ('此旧节点沿用命令模式。试运行会真实执行。', 'This existing node still runs in command mode. A trial run executes it.', '此舊節點沿用命令模式。試執行會實際執行。', 'この既存ノードは引き続きコマンドモードで実行します。試行でも実際に実行します。', '이 기존 노드는 계속 명령 모드에서 실행됩니다. 시험 실행도 실제로 수행됩니다.', 'Este nodo existente sigue usando el modo de comandos. La prueba lo ejecuta.'),
     ('脚本内容', 'Script contents', '指令碼內容', 'スクリプト内容', '스크립트 내용', 'Contenido del script'),
     ('命令每行一条；脚本按完整内容执行。试运行会真实执行。', 'One command per line; scripts run as complete programs. Trial runs execute for real.', '命令每行一條；指令碼按完整內容執行。試執行會實際執行。', 'コマンドは1行ずつ、スクリプトは全体を実行します。試行でも実際に実行されます。', '명령은 한 줄씩, 스크립트는 전체 내용으로 실행합니다. 시험 실행도 실제 수행됩니다.', 'Un comando por línea; los scripts se ejecutan completos. Las pruebas ejecutan realmente.'),
-    ('旧任务请粘贴脚本内容后保存，原配置尚未修改', 'Paste the old script contents and save; the original configuration has not changed', '舊任務請貼上指令碼內容後儲存，原設定尚未修改', '既存スクリプトの内容を貼り付けて保存してください。元の設定は未変更です', '기존 스크립트 내용을 붙여 넣고 저장하세요. 원래 설정은 변경되지 않았습니다', 'Pegue el contenido del script anterior y guarde; la configuración original no ha cambiado'),
+    ('旧流程请粘贴脚本内容后保存，原配置尚未修改', 'Paste the old script contents and save; the original configuration has not changed', '舊流程請貼上指令碼內容後儲存，原設定尚未修改', '既存スクリプトの内容を貼り付けて保存してください。元の設定は未変更です', '기존 스크립트 내용을 붙여 넣고 저장하세요. 원래 설정은 변경되지 않았습니다', 'Pegue el contenido del script anterior y guarde; la configuración original no ha cambiado'),
 
     ('执行方式', 'Execution mode', '執行方式', '実行方法', '실행 방식', 'Modo de ejecución'),
     ('执行方式无效', 'Invalid execution mode', '執行方式無效', '無効な実行方法', '잘못된 실행 방식', 'Modo de ejecución no válido'),

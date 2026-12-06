@@ -43,13 +43,14 @@ def create_preferences():
 
 
 def get_module() -> ModuleDescriptor:
+    name = "主机"
     return ModuleDescriptor(
-        id="connection", name="配置", icon="connection", order=300,
+        id="connection", name=name, icon="connection", order=300,
         page_factory=create_page,
         service_factory=create_preferences,
         page_kind="home",
         workspace_directory=WorkspaceDirectory(
-            "服务器", lambda: _store().list_names(), lambda page, name: page.open_workflow_shell(name),
+            name, lambda: _store().list_names(), lambda page, name: page.open_workspace_shell(name),
             tab_label="命令终端",
         ),
         on_startup=register_translations,

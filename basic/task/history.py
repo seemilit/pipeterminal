@@ -36,7 +36,7 @@ class RunHistoryStore:
     def save(self, record):
         identifier = record["id"]
         if len(identifier) != 32 or any(char not in "0123456789abcdef" for char in identifier):
-            raise ValueError(tr("任务文件格式无效"))
+            raise ValueError(tr("流程文件格式无效"))
         write_text(self.directory / (identifier + ".run.json"), json.dumps(record, ensure_ascii=False))
 
     @staticmethod
@@ -167,12 +167,12 @@ class RunHistoryDialog(QDialog):
         self.runs = QTreeWidget()
         self.runs.setRootIsDecorated(False)
         columns = [tr("开始时间"), tr("状态"), tr("耗时（秒）")]
-        self.runs.setHeaderLabels([tr("任务"), *columns] if task_name is None else columns)
+        self.runs.setHeaderLabels([tr("流程"), *columns] if task_name is None else columns)
         self.runs.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         splitter.addWidget(self.runs)
         self.steps = QTreeWidget()
         self.steps.setRootIsDecorated(False)
-        self.steps.setHeaderLabels([tr("流程"), tr("状态"), tr("耗时（秒）")])
+        self.steps.setHeaderLabels([tr("步骤"), tr("状态"), tr("耗时（秒）")])
         details.addWidget(self.steps)
         from .run_page import RunFlowView
         self.flow = RunFlowView()

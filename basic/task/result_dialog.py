@@ -17,7 +17,7 @@ class RunResultDialog(QDialog):
         layout.setContentsMargins(24, 20, 24, 20)
         layout.setSpacing(16)
         stopped = record["state"] == "stopped"
-        heading = QLabel(tr("任务已停止") if stopped else tr("执行失败"))
+        heading = QLabel(tr("流程已停止") if stopped else tr("执行失败"))
         font = heading.font()
         font.setPointSize(font.pointSize() + 4)
         font.setBold(True)
