@@ -2,8 +2,61 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-PipeTerminal 把 SSH、SFTP、脚本执行、打包和部署集成到可视化流程编辑器中。
+**在 Windows 上连接 Linux 服务器、传输文件，把重复的发布步骤做成可视化流程。**
 
-## 下载
+- **主机** · 保存 SSH 连接和常用目录，打开终端执行命令，通过 SFTP 上传或下载文件。
+- **流程** · 把 Git 操作、构建、上传、脚本和健康检查连起来。发版时打开同一条流程即可执行，每个节点的输出都能单独查看。
 
-在 [GitHub Releases](https://github.com/seemilit/pipeterminal/releases) 或 [Gitee 发行版](https://gitee.com/seemilit/pipeterminal/releases) 下载 `PipeTerminal-Premium-x64-<版本>.zip`。解压后运行 `PipeTerminal.exe`，默认使用免费功能，输入有效激活码后解锁付费功能。
+[GitHub 下载](https://github.com/seemilit/pipeterminal/releases) · [Gitee 下载](https://gitee.com/seemilit/pipeterminal/releases)
+
+![PipeTerminal 的流程编辑器。画布上的四个节点依次构建 Java 应用、上传 JAR、执行部署脚本和确认服务就绪。](docs/images/pipeterminal-workflow-editor.png)
+
+*图中是 v0.0.31 的流程编辑界面。「发布 Java 服务」示例使用演示配置，箭头表示执行顺序。*
+
+## 下载与安装
+
+在发行页的附件中选一个 Windows x64 包。
+
+| 想怎么用 | 下载哪个文件 |
+| --- | --- |
+| 安装到电脑 | `PipeTerminal-Premium-Setup-x64-<版本>.exe` |
+| 解压后直接用 | `PipeTerminal-Premium-x64-<版本>.zip`，解压后运行 `PipeTerminal.exe` |
+
+GitHub 的 **Source code** 附件是源码压缩包。安装包和便携包启动后都可以免费使用，输入有效激活码即可解锁 Plus 功能。
+
+## 快速上手
+
+**连接服务器** · 打开 **主机**，点击 **＋**，填写服务器地址、SSH 端口、用户名和登录凭据。保存后双击主机打开终端。首次连接时，向服务器管理员核对 SSH 主机指纹。需要传文件时，点击终端右上角的 **文件传输**。详见 [SFTP 使用说明](docs/sftp.md)。
+
+**试跑第一条流程** · 下面的示例在本机运行，只输出一行文字。
+
+1. 打开 **流程**，点击 **＋**，新建 `本机检查`。
+2. 选择 **添加流程 → 命令与脚本 → Win 命令/脚本**。第一个节点会连接到 **开始**。
+3. 在节点参数中选择 **脚本** 和 **PowerShell**，工作目录选本机已有的文件夹，填入以下内容。
+
+   ```powershell
+   Write-Output 'PipeTerminal OK'
+   ```
+
+4. 在编辑页点击 **执行**。PipeTerminal 会打开执行页并启动流程。在 **执行输出** 中看到 `PipeTerminal OK` 即表示运行成功。输出区收起时，可以点击 **显示执行输出**。
+
+## 示例 · 发布 Java 服务
+
+以截图里的流程为例，先准备本机 **JDK 和 Maven**、一台已添加到 **主机** 的 Linux 测试服务器，以及验证过的部署脚本。确认 SSH 账号有权限上传 JAR 和执行部署。
+
+在 **流程** 里新建一个发布流程，从 **开始** 按下表顺序连接四个节点。
+
+| 节点 | 模块 | 配置 |
+| --- | --- | --- |
+| 1. 构建 Java 应用 | **构建 → Maven 打包** | 选择包含 `pom.xml` 的项目目录，填写产物名称，例如 `demo-app`。 |
+| 2. 上传 JAR 到测试机 | **文件上传 → JAR 包** | 选用产物 `demo-app`，选择测试服务器和上传目录，例如 `/tmp/demo-app`。如需自动建目录，勾选 **目录不存在时创建**。 |
+| 3. 执行部署脚本 | **命令与脚本 → Linux 命令/脚本** | 选择同一台服务器，填写部署脚本的工作目录和启动命令。脚本从第 2 步的上传目录读取 JAR。 |
+| 4. 确认服务就绪 | **流程控制 → 健康检查** | 在同一台服务器运行检查命令。退出码为 0 表示通过，可设置检查间隔、最长等待和连续成功次数。 |
+
+如果应用启用了 Spring Boot Actuator，且测试服务器能访问健康接口，可以用 `curl -fsS http://127.0.0.1:8080/actuator/health` 检查。将端口和路径换成实际值。部署脚本退出后，服务可能仍在启动，健康检查可以确认它已经能响应请求。
+
+运行后，点执行页上的节点可查看该节点的输出。回到编辑页，打开 **执行记录** 可以回看过去的运行。要找回之前保存的流程配置，请打开 [历史版本](docs/history.md)。
+
+## 免费版与 Plus
+
+免费版支持 SSH、SFTP 和单线流程。每条流程最多添加 **5 个步骤节点**，「开始」不占名额。上面的 Java 发布示例用了 4 个节点，可以在免费模式运行。更多节点和并行分支需要 Plus 授权。
