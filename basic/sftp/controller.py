@@ -25,6 +25,7 @@ class TransferController(QObject):
     directory_invalidated = Signal(str)
     upload_completed = Signal(object)
     task_changed = Signal(object)
+    clipboard_progress = Signal(object, object, str, str)
     tasks_cleared = Signal(object)
     overwrite_requested = Signal(object)
     _listed = Signal(int, str, object, str)
@@ -57,6 +58,7 @@ class TransferController(QObject):
         self._listed.connect(self._apply_listing, Qt.ConnectionType.QueuedConnection)
         self._progress.connect(self._apply_progress, Qt.ConnectionType.QueuedConnection)
         self._finished.connect(self._apply_finished, Qt.ConnectionType.QueuedConnection)
+        self.clipboard_progress.connect(self._clipboard_progress, Qt.ConnectionType.QueuedConnection)
         QApplication.instance().aboutToQuit.connect(self.shutdown)
 
     @property
@@ -342,6 +344,20 @@ class TransferController(QObject):
             self._finished.emit(task.id, state, detail)
         except RuntimeError:
             pass
+
+    def _clipboard_progress(self, task, current, state, detail) -> None:
+        if self._closed:
+            return
+        if task.id not in self._tasks:
+            if task.cancel.is_set() or task.state != "waiting":
+                return
+            self._tasks[task.id] = task
+        if task.state in {"cancelled", "completed", "failed"}:
+            return
+        task.current = current
+        task.state = "cancelled" if task.cancel.is_set() else state
+        task.detail = detail or "Windows"
+        self.task_changed.emit(task)
 
     def _apply_progress(self, identifier, current, total, filename) -> None:
         task = self._tasks.get(identifier)

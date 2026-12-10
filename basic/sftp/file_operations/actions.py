@@ -203,14 +203,17 @@ class RemoteFileActions(QObject):
             self.workspace.browse_directory(directory)
         elif action == "copy_path":
             QApplication.clipboard().setText("\n".join(paths))
-        elif action == "copy_windows":
-            if self.clipboard.provider is None:
+        elif action in {"copy", "copy_windows"}:
+            export = self.clipboard.provider is not None
+            if action == "copy_windows" and not export:
                 self._prompt_file_bridge()
             else:
-                self.clipboard.set(context.connection, paths, False)
-        elif action in {"copy", "cut"}:
-            self.clipboard.set(context.connection, paths, action == "cut")
-            self._update_cut()
+                self.clipboard.set(
+                    context.connection, paths, False, export_to_windows=export,
+                    transfer_controller=self.workspace.transfer_controller,
+                )
+        elif action == "cut":
+            self.clipboard.set(context.connection, paths, True)
         elif action in {"paste", "paste_into"}:
             self._paste(context, first.path if action == "paste_into" else directory)
         elif action in {"upload", "upload_folder"}:

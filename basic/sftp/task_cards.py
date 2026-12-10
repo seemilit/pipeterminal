@@ -69,7 +69,7 @@ class TransferTaskCards(QWidget):
         folder.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_DirOpenIcon))
         folder.setFixedSize(24, 22)
         folder.setToolTip(tr("打开所在文件夹") + "\n" + task.destination)
-        folder.setVisible(task.direction == "download")
+        folder.setVisible(task.direction == "download" and bool(task.destination))
         folder.clicked.connect(lambda _checked=False, value=task.id: self._open_folder(value))
         heading.addWidget(folder)
         remove = QPushButton("×")
@@ -131,7 +131,7 @@ class TransferTaskCards(QWidget):
 
     def _open_folder(self, identifier: str) -> None:
         cached = self._rows.get(identifier)
-        if cached is not None and cached[-1].direction == "download":
+        if cached is not None and cached[-1].direction == "download" and cached[-1].destination:
             directory = Path(cached[-1].destination)
             if directory.is_dir():
                 QDesktopServices.openUrl(QUrl.fromLocalFile(str(directory.resolve())))
@@ -149,7 +149,7 @@ class TransferTaskCards(QWidget):
         menu = QMenu(self)
         if task.direction == "download":
             location = menu.addAction(tr("打开所在文件夹"))
-            location.setEnabled(Path(task.destination).is_dir())
+            location.setEnabled(bool(task.destination) and Path(task.destination).is_dir())
             location.triggered.connect(lambda _checked=False: self._open_folder(identifier))
         else:
             location = menu.addAction(tr("定位到服务器目录"))

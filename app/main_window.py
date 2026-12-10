@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QByteArray, QEvent, QSignalBlocker, QTimer, Qt
 from PySide6.QtGui import QCloseEvent, QKeySequence
-from PySide6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox, QToolButton, QWidget
+from PySide6.QtWidgets import QApplication, QDialog, QMessageBox, QWidget
 
 from common.i18n import tr
 from common.i18n.widgets import QAction, QMainWindow
@@ -89,16 +89,6 @@ class MainWindow(QMainWindow):
         self.shell.editor_toolbar.setContextMenuPolicy(Qt.ContextMenuPolicy.ActionsContextMenu)
         self.shell.toolbar.addAction(self.sidebar_action)
         self.shell.toolbar.addAction(self.reset_layout_action)
-        help_button = self.shell.toolbar.add_action(QAction(tr("帮助"), self), right=True, show_icon=False)
-        help_menu = QMenu(help_button)
-        # Older Premium appearance modules add their settings actions to this menu.
-        self._help_menu = help_menu
-        self.help_button = help_button
-        about_action = QAction(tr("关于 PipeTerminal"), help_menu)
-        about_action.triggered.connect(lambda: self._show_about())
-        help_menu.addAction(about_action)
-        help_button.setMenu(help_menu)
-        help_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.shell.toolbar.setContextMenuPolicy(Qt.ContextMenuPolicy.ActionsContextMenu)
         self._window_state = WindowStateController(self, settings_path) if settings_path is not None else None
         if self._window_state is not None:
