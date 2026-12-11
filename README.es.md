@@ -28,18 +28,6 @@ Los archivos **Source code** de GitHub contienen el código fuente.
 
 **Conectar a un servidor** · Abre **Hosts**, pulsa **＋** e introduce la dirección, el puerto SSH, el usuario y las credenciales. Guarda el host y haz doble clic para abrir la terminal. En la primera conexión, verifica la huella SSH con el administrador. Desde **Transferencia de archivos** puedes subir o descargar archivos. [Guía de SFTP (en chino)](docs/sftp.md).
 
-**Ejecutar tu primer flujo** · Este ejemplo se ejecuta en el equipo local y muestra una línea de texto.
-
-1. Abre **Flujos de trabajo**, pulsa **＋** y crea un flujo llamado `Comprobación local`.
-2. Añade un comando o script de Windows desde la categoría de comandos y scripts. El primer paso se conecta a **Inicio**.
-3. Elige el modo **Script**, selecciona **PowerShell**, indica un directorio de trabajo local que ya exista y escribe lo siguiente:
-
-   ```powershell
-   Write-Output 'PipeTerminal OK'
-   ```
-
-4. Pulsa **Ejecutar** en el editor. Se abrirá la vista de ejecución y se iniciará el flujo. Si ves `PipeTerminal OK` en la salida, ha funcionado. Si el panel está plegado, abre la salida de ejecución.
-
 ## Guía visual de funciones
 
 ### Añadir y conectar pasos

@@ -28,18 +28,6 @@ GitHub’s **Source code** archives contain the project source.
 
 **Connect to a server** · Open **Hosts**, click **＋**, and enter the host, SSH port, username, and credentials. Save the host and double-click it to open a terminal. Verify the SSH host fingerprint with your administrator on the first connection. Use **File transfer** in the terminal to upload or download files. [SFTP guide (Chinese)](docs/sftp.md).
 
-**Run your first workflow** · This example runs locally and prints one line.
-
-1. Open **Workflows**, click **＋**, and create a workflow called `Local check`.
-2. Choose **Add step → Commands and scripts → Win commands/scripts**. The first step connects to **Start**.
-3. Choose **Script** and **PowerShell**, select an existing local working directory, and enter the following:
-
-   ```powershell
-   Write-Output 'PipeTerminal OK'
-   ```
-
-4. Click **Run** in the editor to open the run view and start the workflow. Look for `PipeTerminal OK` in the output. If the panel is collapsed, click **Show run output**.
-
 ## Feature walkthrough
 
 ### Add and connect steps
