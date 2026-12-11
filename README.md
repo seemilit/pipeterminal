@@ -22,7 +22,7 @@ Choose a Windows x64 package from the release assets.
 | Install on your PC | `PipeTerminal-Premium-Setup-x64-<version>.exe` |
 | Run without installing | `PipeTerminal-Premium-x64-<version>.zip`. Extract the ZIP and run `PipeTerminal.exe`. |
 
-GitHub’s **Source code** archives contain the project source. Both packages start in free mode. A valid activation code unlocks Plus features.
+GitHub’s **Source code** archives contain the project source.
 
 ## Quick start
 
@@ -40,6 +40,44 @@ GitHub’s **Source code** archives contain the project source. Both packages st
 
 4. Click **Run** in the editor to open the run view and start the workflow. Look for `PipeTerminal OK` in the output. If the panel is collapsed, click **Show run output**.
 
+## Feature walkthrough
+
+### Add and connect steps
+
+Create a workflow and drag a module onto the canvas, or use **Add step**. Drag from a node’s connector to the next node to set the execution order. Common steps include Git pull, commit and push, branch merging, Maven builds, JAR, file and folder uploads, Windows and Linux commands and scripts, opening a remote shell, waits, and health checks.
+
+![Interface diagram · Add and connect steps](docs/images/pipeterminal-add-step.svg)
+
+### Configure a step
+
+Select a node and open the parameters panel. For Maven, set the project folder containing `pom.xml` and the artifact name. In the JAR upload step, choose the artifact, server, and destination. Give nodes descriptive names to make runs easier to follow.
+
+![Interface diagram · Configure a step](docs/images/pipeterminal-node-parameters.svg)
+
+### Configure commands and scripts
+
+Use **Win commands/scripts** for local work and **Linux commands/scripts** for remote work. Choose command or script mode and an interpreter, then set the working directory, arguments, and timeout as needed. Remote steps also need a saved host. The example only prints a message and the current directory.
+
+![Interface diagram · Configure commands and scripts](docs/images/pipeterminal-script.svg)
+
+### Connect to a host and transfer files
+
+Add a host with an address, SSH port, username, and authentication method. Save it and double-click the host to open a terminal. The header shows the connection status. You can save frequently used directories, set a default, and use **File transfer** to upload or download files and track progress.
+
+![Interface diagram · Connect to a host and transfer files](docs/images/pipeterminal-host-connection.svg)
+
+### Follow a workflow run
+
+Click the run button in the editor to start the workflow. The run view shows progress and individual node states. Select a node or use the output filter to inspect its logs. Stop a run from the run view or revisit completed runs in **Execution history**.
+
+![Interface diagram · Follow a workflow run](docs/images/pipeterminal-workflow-run.svg)
+
+### Choose a theme
+
+Open the theme settings from the sidebar. Choose the interface and Shell themes separately, check both previews, and save your changes.
+
+![Interface diagram · Choose a theme](docs/images/pipeterminal-themes.svg)
+
 ## Example · Deploy a Java service
 
 Install a JDK and Maven locally. Add a Linux test server under **Hosts**, check that the SSH account can upload the JAR and run the deployment script, and verify the script before using it in the workflow.
@@ -56,7 +94,3 @@ Create a workflow and connect the following four steps in order from **Start**.
 If Spring Boot Actuator is enabled and your test server can reach the health endpoint, try `curl -fsS http://127.0.0.1:8080/actuator/health` with your service’s port and path. The health check confirms the service can respond after the deployment script exits.
 
 Select a step in the run view to inspect its output. Open **Execution history** in the editor to revisit past runs. To recover a previous workflow configuration, use [version history (Chinese)](docs/history.md).
-
-## Free and Plus
-
-The free edition includes SSH, SFTP, and single-path workflows. Each workflow supports up to **5 steps**, excluding **Start**. The Java example uses four steps and runs in free mode. Additional steps and parallel branches require Plus.

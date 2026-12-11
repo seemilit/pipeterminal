@@ -22,7 +22,7 @@ Elige un paquete para Windows x64 entre los archivos adjuntos de la versión.
 | Instalar en el equipo | `PipeTerminal-Premium-Setup-x64-<version>.exe` |
 | Ejecutar sin instalar | `PipeTerminal-Premium-x64-<version>.zip`. Descomprime el ZIP y ejecuta `PipeTerminal.exe`. |
 
-Los archivos **Source code** de GitHub contienen el código fuente. Ambos paquetes se inician en modo gratuito. Un código de activación válido desbloquea las funciones de Plus.
+Los archivos **Source code** de GitHub contienen el código fuente.
 
 ## Inicio rápido
 
@@ -40,6 +40,44 @@ Los archivos **Source code** de GitHub contienen el código fuente. Ambos paquet
 
 4. Pulsa **Ejecutar** en el editor. Se abrirá la vista de ejecución y se iniciará el flujo. Si ves `PipeTerminal OK` en la salida, ha funcionado. Si el panel está plegado, abre la salida de ejecución.
 
+## Guía visual de funciones
+
+### Añadir y conectar pasos
+
+Arrastra módulos al lienzo o usa **Añadir paso**. Arrastra desde el conector de un nodo hasta el siguiente para definir el orden. Hay pasos para actualizar código con Git, hacer commits y push, combinar ramas, empaquetar con Maven, subir JAR, archivos o carpetas, ejecutar comandos y scripts de Windows o Linux, abrir una terminal remota, esperar y comprobar el estado del servicio.
+
+![Diagrama de la interfaz · Añadir y conectar pasos](docs/images/pipeterminal-add-step.svg)
+
+### Configurar los parámetros
+
+Selecciona un nodo y abre el panel de parámetros. Para Maven, indica la carpeta que contiene `pom.xml` y el nombre del artefacto. En la subida del JAR, elige el artefacto, el host y el destino. Puedes dar a cada nodo un nombre fácil de identificar.
+
+![Diagrama de la interfaz · Configurar los parámetros](docs/images/pipeterminal-node-parameters.svg)
+
+### Configurar comandos y scripts
+
+Usa un paso de Windows para tareas locales y uno de Linux para tareas remotas. Elige el modo y el intérprete y, si hace falta, indica el directorio de trabajo, los argumentos y el tiempo de espera. Para Linux también debes seleccionar un host guardado. El ejemplo solo muestra un mensaje y el directorio actual.
+
+![Diagrama de la interfaz · Configurar comandos y scripts](docs/images/pipeterminal-script.svg)
+
+### Conectar un host y transferir archivos
+
+Guarda la dirección, el puerto SSH, el usuario y el método de autenticación. Haz doble clic en el host para conectarte. La cabecera de la terminal muestra el estado. Puedes guardar directorios habituales y definir uno por defecto. Usa la vista de transferencia para subir o descargar archivos y ver el progreso.
+
+![Diagrama de la interfaz · Conectar un host y transferir archivos](docs/images/pipeterminal-host-connection.svg)
+
+### Consultar el estado de la ejecución
+
+Pulsa **Ejecutar** en el editor para empezar. La vista de ejecución muestra el progreso y el estado de cada paso. Selecciona un nodo o usa el filtro de salida para consultar su registro. Puedes detener la ejecución y consultar ejecuciones anteriores en el historial.
+
+![Diagrama de la interfaz · Consultar el estado de la ejecución](docs/images/pipeterminal-workflow-run.svg)
+
+### Cambiar el tema
+
+En los ajustes de tema de la barra lateral, elige por separado el aspecto de la interfaz y el de Shell. Revisa las vistas previas y guarda los cambios.
+
+![Diagrama de la interfaz · Cambiar el tema](docs/images/pipeterminal-themes.svg)
+
 ## Ejemplo · Desplegar un servicio Java
 
 Instala un JDK y Maven en el equipo local y añade un servidor Linux de pruebas en **Hosts**. Confirma que la cuenta SSH tiene permiso para subir el JAR y prueba el script de despliegue por separado.
@@ -56,7 +94,3 @@ Crea un flujo nuevo y conecta estos cuatro pasos en orden desde **Inicio**.
 Si Spring Boot Actuator está habilitado y el servidor de pruebas puede acceder al endpoint de estado, usa `curl -fsS http://127.0.0.1:8080/actuator/health` con el puerto y la ruta de tu servicio. Así confirmas que el servicio responde una vez que termina el script de despliegue.
 
 Selecciona un paso en la vista de ejecución para ver su salida. Usa el historial de ejecuciones del editor para consultar ejecuciones anteriores. Para restaurar una configuración anterior, abre el [historial de versiones (en chino)](docs/history.md).
-
-## Edición gratuita y Plus
-
-La edición gratuita incluye SSH, SFTP y flujos de una sola ruta. Cada flujo admite hasta **5 pasos**, sin contar **Inicio**. El ejemplo de Java tiene cuatro y funciona en modo gratuito. Para añadir más pasos o ramas paralelas se requiere Plus.
