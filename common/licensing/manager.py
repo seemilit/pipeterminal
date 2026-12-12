@@ -7,7 +7,9 @@ from pathlib import Path
 from uuid import uuid4
 
 from PySide6.QtCore import QObject, QTimer, Signal
+from PySide6.QtWidgets import QApplication
 
+from .exchange import redeem, short_code
 from .model import DevelopmentOverride, LicenseError
 from .token import verify_token
 from .translations import install_translations
@@ -87,6 +89,9 @@ class AuthorizationManager(QObject):
             self.changed.emit()
 
     def activate(self, code: str) -> None:
+        compact = short_code(code)
+        if compact:
+            code = redeem(QApplication.activeWindow(), self.keys_path, compact, tr("正在兑换激活码…"))
         grant = verify_token(code, self.keys_path)
         status = grant.status_at(datetime.now(timezone.utc))
         if status != "valid":

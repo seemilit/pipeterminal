@@ -6,9 +6,11 @@ from common.i18n import tr
 from common.i18n.errors import error_message
 
 from .model import LicenseError
+from .translations import EXCHANGE_ERRORS
 
 
 _ERROR_LABELS = {
+    **EXCHANGE_ERRORS,
     "expired": "授权已过期",
     "not_yet_valid": "授权尚未生效",
     "unconfigured": "尚未配置授权验证公钥",
@@ -35,7 +37,7 @@ def prompt_activation(registry, parent, feature, *, detail=None, alternative=Non
         if activate is None or clicked is not activate:
             return False
     while True:
-        code, accepted = QInputDialog.getText(parent, title, tr("{0}\n请输入授权码", message))
+        code, accepted = QInputDialog.getText(parent, title, str(message) + "\n" + tr("请输入 16 位兑换码或离线授权码"))
         if not accepted:
             return False
         try:

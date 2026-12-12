@@ -11,11 +11,13 @@ from common.i18n import LANGUAGES, current_language, tr
 from common.i18n.manager import get_manager as get_language_manager
 from common.i18n.widgets import QCheckBox, QComboBox, QDialog, QGroupBox, QLabel, QLineEdit, QPushButton
 from common.licensing.model import LicenseError
+from common.licensing.translations import EXCHANGE_ERRORS
 
 from common.i18n.errors import error_message
 
 
 _STATUS_TEXT = {
+    **EXCHANGE_ERRORS,
     "free": "未激活", "valid": "授权有效", "expired": "授权已过期",
     "not_yet_valid": "授权尚未生效", "invalid": "授权码无效", "unconfigured": "尚未配置授权验证公钥",
 }
@@ -120,7 +122,7 @@ class SettingsDialog(QDialog):
         content.addWidget(QLabel(tr("授权码")))
         self.code = QLineEdit()
         self.code.setMaxLength(12000)
-        self.code.setPlaceholderText(tr("请输入授权码"))
+        self.code.setPlaceholderText(tr("请输入 16 位兑换码或离线授权码"))
         content.addWidget(self.code)
         actions = QHBoxLayout()
         self.activate_button = QPushButton(tr("激活"))
