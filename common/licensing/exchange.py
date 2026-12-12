@@ -1,4 +1,4 @@
-"""Shared HTTPS transport for the issuer and interactive short-code activation."""
+"""Shared transport for the issuer and HTTPS short-code activation."""
 
 import hashlib
 import json
@@ -54,7 +54,8 @@ def redeem(parent, keys_path, code: str, label: str) -> str:
 
 def request_json(parent, base: str, route: str, payload: dict, label: str, *, admin="") -> dict:
     url = QUrl(base.strip(), QUrl.ParsingMode.StrictMode)
-    if (not url.isValid() or url.scheme() != "https" or not url.host()
+    schemes = ("https", "http") if admin and route.startswith("admin/") else ("https",)
+    if (not url.isValid() or url.scheme() not in schemes or not url.host()
             or url.userInfo() or url.hasQuery() or url.hasFragment()):
         raise LicenseError("endpoint")
     url.setPath(url.path().rstrip("/") + "/v1/" + route)
