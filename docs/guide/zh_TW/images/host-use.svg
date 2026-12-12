@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280" role="img" aria-labelledby="title desc">
+<title id="title">同一臺主機儲存多個常用位置</title>
+<desc id="desc">同一個賬號只是進入不同目錄，用多行訪問位置即可。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="278" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">同一臺主機儲存多個常用位置</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="230" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="260" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">同一個賬號只是進入不同目錄，用多行訪問位置即可。</text>
+<rect x="24" y="60" width="367" height="153" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="43" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">測試機 · 同一地址和賬號</text>
+<rect x="32" y="101" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="44" y="123" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">預設    /opt/demo</text>
+<path d="M361 113l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="157" font-size="15" fill="#526782" font-weight="400" text-anchor="start">日誌    /opt/demo/logs</text>
+<text x="44" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">收包    /opt/demo/incoming</text>
+<rect x="407" y="60" width="367" height="153" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="426" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">什麼時候另建主機</text>
+<rect x="415" y="101" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="427" y="123" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">測試與生產地址不同</text>
+<path d="M744 113l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427" y="157" font-size="15" fill="#526782" font-weight="400" text-anchor="start">使用不同的 SSH 埠</text>
+<text x="427" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">需要用另一套賬號登入</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="288" viewBox="0 0 800 288" role="img" aria-labelledby="title desc">
+<title id="title">只更改軟體的介面語言</title>
+<desc id="desc">伺服器和指令碼輸出來自執行環境，切換介面語言不能修復輸出亂碼。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="286" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">只更改軟體的介面語言</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="238" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="268" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">伺服器和指令碼輸出來自執行環境，切換介面語言不能修復輸出亂碼。</text>
+<path d="M43 86v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="85" r="11" fill="#205bc7"/>
+<text x="43" y="90" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="69" y="91" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">右上角齒輪</text>
+<rect x="235" y="65" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="91" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">設定 → 常規</text>
+<text x="529" y="91" font-size="15" fill="#526782" font-weight="400" text-anchor="start">開啟語言下拉框</text>
+<path d="M43 139v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="138" r="11" fill="#205bc7"/>
+<text x="43" y="143" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="69" y="144" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">選擇語言</text>
+<rect x="235" y="118" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="144" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">簡體中文 → English</text>
+<text x="529" y="144" font-size="15" fill="#526782" font-weight="400" text-anchor="start">介面文字更新</text>
+<circle cx="43" cy="191" r="11" fill="#08795f"/>
+<text x="43" y="196" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="69" y="197" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">保留原內容</text>
+<rect x="235" y="171" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="197" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">測試釋出 · 測試機</text>
+<text x="529" y="197" font-size="15" fill="#526782" font-weight="400" text-anchor="start">已有名稱不會自動翻譯</text>
+</g>
+</svg>

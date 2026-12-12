@@ -339,6 +339,54 @@ class NativeTerminalWidget(QAbstractScrollArea):
             self.viewport().update()
         event.accept()
 
+    def mouseDoubleClickEvent(self, event) -> None:
+        if event.button() != Qt.MouseButton.LeftButton or event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            super().mouseDoubleClickEvent(event)
+            return
+        self.clear_selection()
+        line_id, col = self._point_cell(event.position())
+        screen = self.engine.screen
+        row = screen.index_of(line_id)
+        if row is not None:
+            text = screen.row_at(row).cells[col].text
+            if text.strip():
+                if self._word_cell(text):
+                    self._selection = (self._word_edge(row, col, -1), self._word_edge(row, col, 1))
+                else:
+                    self._selection = ((line_id, col), (line_id, col))
+                self.viewport().update()
+        event.accept()
+
+    @staticmethod
+    def _word_cell(text: str) -> bool:
+        return bool(text) and (text[0].isalnum() or text[0] in "_-./\\~")
+
+    def _word_edge(self, row: int, col: int, direction: int) -> tuple[int, int]:
+        screen = self.engine.screen
+        line = screen.row_at(row)
+        edge = (line.id, col)
+        while True:
+            col += direction
+            if col < 0:
+                if row == 0 or not screen.row_at(row - 1).wrapped:
+                    break
+                row -= 1
+                line = screen.row_at(row)
+                col = len(line.cells) - 1
+            elif col >= len(line.cells):
+                if not line.wrapped or row + 1 >= len(screen.history) + screen.rows:
+                    break
+                row += 1
+                line = screen.row_at(row)
+                col = 0
+            cell = line.cells[col]
+            if cell.continuation:
+                continue
+            if not self._word_cell(cell.text):
+                break
+            edge = (line.id, col)
+        return edge
+
     def mouseMoveEvent(self, event) -> None:
         self._update_path_hover(event.position(), event.modifiers() & Qt.KeyboardModifier.ControlModifier)
         if self._dragging and self._selection:
@@ -348,11 +396,11 @@ class NativeTerminalWidget(QAbstractScrollArea):
         event.accept()
 
     def mouseReleaseEvent(self, event) -> None:
-        self._dragging = False
-        self._selection_timer.stop()
-        if self._selection and self._selection[0] == self._selection[1]:
+        if self._dragging and self._selection and self._selection[0] == self._selection[1]:
             self._selection = None
             self.viewport().update()
+        self._dragging = False
+        self._selection_timer.stop()
         self._update_path_hover(event.position(), event.modifiers() & Qt.KeyboardModifier.ControlModifier)
         event.accept()
 

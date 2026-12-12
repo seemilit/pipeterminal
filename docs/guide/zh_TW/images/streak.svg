@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="247" viewBox="0 0 800 247" role="img" aria-labelledby="title desc">
+<title id="title">連續兩次透過 · 為什麼第三輪還沒結束</title>
+<desc id="desc">連續成功達到要求才繼續。前面出現過一次失敗並不等於流程已經失敗。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="245" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">連續兩次透過 · 為什麼第三輪還沒結束</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="197" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="227" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">連續成功達到要求才繼續。前面出現過一次失敗並不等於流程已經失敗。</text>
+<rect x="26" y="81" width="164.5" height="90" rx="7" fill="#edf4ff" stroke="#c3d7fa"/>
+<circle cx="48" cy="81" r="11" fill="#205bc7"/>
+<text x="48" y="86" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="108.25" y="117" font-size="17" fill="#205bc7" font-weight="700" text-anchor="middle">第 1 輪成功</text>
+<text x="108.25" y="147" font-size="15" fill="#192e4b" font-weight="400" text-anchor="middle">計數 1／2</text>
+<path d="M194.5 125H215.5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M209.5 120L215.5 125l-6 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="220.5" y="81" width="164.5" height="90" rx="7" fill="#edf4ff" stroke="#c3d7fa"/>
+<circle cx="242.5" cy="81" r="11" fill="#205bc7"/>
+<text x="242.5" y="86" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="302.75" y="117" font-size="17" fill="#205bc7" font-weight="700" text-anchor="middle">第 2 輪失敗</text>
+<text x="302.75" y="147" font-size="15" fill="#192e4b" font-weight="400" text-anchor="middle">重置為 0／2</text>
+<path d="M389 125H410" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 120L410 125l-6 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="415" y="81" width="164.5" height="90" rx="7" fill="#edf4ff" stroke="#c3d7fa"/>
+<circle cx="437" cy="81" r="11" fill="#205bc7"/>
+<text x="437" y="86" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="497.25" y="117" font-size="17" fill="#205bc7" font-weight="700" text-anchor="middle">第 3 輪成功</text>
+<text x="497.25" y="147" font-size="15" fill="#192e4b" font-weight="400" text-anchor="middle">重新計數 1／2</text>
+<path d="M583.5 125H604.5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M598.5 120L604.5 125l-6 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="609.5" y="81" width="164.5" height="90" rx="7" fill="#e5f7f2" stroke="#9ddac7"/>
+<circle cx="631.5" cy="81" r="11" fill="#08795f"/>
+<text x="631.5" y="86" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="691.75" y="117" font-size="17" fill="#08795f" font-weight="700" text-anchor="middle">第 4 輪成功</text>
+<text x="691.75" y="147" font-size="15" fill="#192e4b" font-weight="400" text-anchor="middle">達到 2／2</text>
+</g>
+</svg>

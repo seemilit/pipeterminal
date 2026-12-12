@@ -9,11 +9,11 @@
 
 [Descargar desde GitHub](https://github.com/seemilit/pipeterminal/releases) · [Descargar desde Gitee](https://gitee.com/seemilit/pipeterminal/releases)
 
-![Editor de PipeTerminal que muestra la compilación de una aplicación Java, la subida del JAR, el script de despliegue y la comprobación del servicio.](docs/images/pipeterminal-workflow-editor.png)
+![Editor de PipeTerminal que muestra la compilación de una aplicación Java, la subida del JAR, el script de despliegue y la comprobación del servicio.](docs/guide/es/images/pipeterminal-workflow-editor.svg)
 
 *Ejemplo de despliegue de Java en el editor de la versión v0.0.31. Las flechas indican el orden de ejecución.*
 
-## [Manual y diagramas en chino](docs/guide/README.md) · [Flujos](docs/guide/workflows.md) · [Pasos](docs/guide/nodes.md) · [Hosts](docs/guide/hosts.md) · [Ajustes](docs/guide/settings.md) · [Solución de problemas](docs/guide/troubleshooting.md)
+## [Guía ilustrada](docs/guide/es/README.md) · [Flujos](docs/guide/es/workflows.md) · [Pasos](docs/guide/es/nodes.md) · [Hosts](docs/guide/es/hosts.md) · [Ajustes](docs/guide/es/settings.md) · [Solución de problemas](docs/guide/es/troubleshooting.md)
 
 ## Descarga e instalación
 
@@ -30,13 +30,13 @@ Los archivos **Source code** de GitHub contienen el código fuente.
 
 **Prueba un flujo local** · Crea un flujo, arrastra **Espera** al lienzo y conecta **Inicio → Espera**. Elige 3 segundos y pulsa **Ejecutar**. Se abrirá la pestaña de ejecución. No necesitas servidor, Git ni Maven.
 
-![Prueba un flujo local](docs/images/guide/first-run.svg)
+![Prueba un flujo local](docs/guide/es/images/first-run.svg)
 
-**Conectar a un servidor** · Abre **Hosts**, pulsa **＋** e introduce la dirección, el puerto SSH, el usuario y las credenciales. Guarda el host y haz doble clic para abrir la terminal. En la primera conexión, verifica la huella SSH con el administrador. Desde **Transferencia de archivos** puedes subir o descargar archivos. [Guía de SFTP (en chino)](docs/sftp.md).
+**Conectar a un servidor** · Abre **Hosts**, pulsa **＋** e introduce la dirección, el puerto SSH, el usuario y las credenciales. Guarda el host y haz doble clic para abrir la terminal. En la primera conexión, verifica la huella SSH con el administrador. Desde **Transferencia de archivos** puedes subir o descargar archivos. [Guía de SFTP](docs/guide/es/hosts.md#subir-y-descargar).
 
 Abre primero la carpeta de destino. Para subir archivos, elige la carpeta remota de la derecha. Para descargarlos, elige la carpeta local de la izquierda.
 
-![Transferencia de archivos con el equipo local a la izquierda y el remoto a la derecha](docs/images/guide/sftp.svg)
+![Transferencia de archivos con el equipo local a la izquierda y el remoto a la derecha](docs/guide/es/images/sftp.svg)
 
 ## Guía visual de funciones
 
@@ -45,11 +45,11 @@ Abre primero la carpeta de destino. Para subir archivos, elige la carpeta remota
 
 Arrastra módulos al lienzo o usa **Añadir paso**. Arrastra desde el conector de un nodo hasta el siguiente para definir el orden. Hay pasos para actualizar código con Git, hacer commits y push, combinar ramas, empaquetar con Maven, subir JAR, archivos o carpetas, ejecutar comandos y scripts de Windows o Linux, abrir una terminal remota, esperar y comprobar el estado del servicio.
 
-![Diagrama de la interfaz · Añadir y conectar pasos](docs/images/pipeterminal-add-step.svg)
+![Diagrama de la interfaz · Añadir y conectar pasos](docs/guide/es/images/pipeterminal-add-step.svg)
 
 Pulsa **＋** en una conexión para insertar un paso. Para desplegar en dos hosts, crea dos ramas tras la compilación y únelas donde deban terminar ambas antes de continuar.
 
-![Añadir y conectar pasos](docs/images/guide/join.svg)
+![Añadir y conectar pasos](docs/guide/es/images/join.svg)
 
 </details>
 
@@ -58,7 +58,7 @@ Pulsa **＋** en una conexión para insertar un paso. Para desplegar en dos host
 
 Selecciona un nodo y abre el panel de parámetros. Para Maven, indica la carpeta que contiene `pom.xml` y el nombre del artefacto. En la subida del JAR, elige el artefacto, el host y el destino. Puedes dar a cada nodo un nombre fácil de identificar.
 
-![Diagrama de la interfaz · Configurar los parámetros](docs/images/pipeterminal-node-parameters.svg)
+![Diagrama de la interfaz · Configurar los parámetros](docs/guide/es/images/pipeterminal-node-parameters.svg)
 
 </details>
 
@@ -67,7 +67,7 @@ Selecciona un nodo y abre el panel de parámetros. Para Maven, indica la carpeta
 
 Usa un paso de Windows para tareas locales y uno de Linux para tareas remotas. Elige el modo y el intérprete y, si hace falta, indica el directorio de trabajo, los argumentos y el tiempo de espera. Para Linux también debes seleccionar un host guardado. El ejemplo solo muestra un mensaje y el directorio actual.
 
-![Diagrama de la interfaz · Configurar comandos y scripts](docs/images/pipeterminal-script.svg)
+![Diagrama de la interfaz · Configurar comandos y scripts](docs/guide/es/images/pipeterminal-script.svg)
 
 </details>
 
@@ -76,7 +76,7 @@ Usa un paso de Windows para tareas locales y uno de Linux para tareas remotas. E
 
 Guarda la dirección, el puerto SSH, el usuario y el método de autenticación. Haz doble clic en el host para conectarte. La cabecera de la terminal muestra el estado. Puedes guardar directorios habituales y definir uno por defecto. Usa la vista de transferencia para subir o descargar archivos y ver el progreso.
 
-![Diagrama de la interfaz · Conectar un host y transferir archivos](docs/images/pipeterminal-host-connection.svg)
+![Diagrama de la interfaz · Conectar un host y transferir archivos](docs/guide/es/images/pipeterminal-host-connection.svg)
 
 </details>
 
@@ -85,11 +85,11 @@ Guarda la dirección, el puerto SSH, el usuario y el método de autenticación. 
 
 Pulsa **Ejecutar** en el editor para empezar. La vista de ejecución muestra el progreso y el estado de cada paso. Selecciona un nodo o usa el filtro de salida para consultar su registro. Puedes detener la ejecución y consultar ejecuciones anteriores en el historial.
 
-![Diagrama de la interfaz · Consultar el estado de la ejecución](docs/images/pipeterminal-workflow-run.svg)
+![Diagrama de la interfaz · Consultar el estado de la ejecución](docs/guide/es/images/pipeterminal-workflow-run.svg)
 
 Haz clic en una zona vacía del lienzo para volver a ver toda la salida. Arrastra la pestaña de la terminal al borde derecho de la vista de ejecución para ver el progreso junto al registro del servicio.
 
-![Consultar el estado de la ejecución](docs/images/guide/panes.svg)
+![Consultar el estado de la ejecución](docs/guide/es/images/panes.svg)
 
 </details>
 
@@ -98,7 +98,7 @@ Haz clic en una zona vacía del lienzo para volver a ver toda la salida. Arrastr
 
 Pulsa el engranaje y abre **Ajustes → Apariencia**. Elige los temas de la interfaz y de Shell por separado, revisa la vista previa y guarda los cambios.
 
-![Cambiar el tema](docs/images/guide/shell-theme.svg)
+![Cambiar el tema](docs/guide/es/images/shell-theme.svg)
 
 </details>
 
@@ -117,4 +117,4 @@ Crea un flujo nuevo y conecta estos cuatro pasos en orden desde **Inicio**.
 
 Si Spring Boot Actuator está habilitado y el servidor de pruebas puede acceder al endpoint de estado, usa `curl -fsS http://127.0.0.1:8080/actuator/health` con el puerto y la ruta de tu servicio. Así confirmas que el servicio responde una vez que termina el script de despliegue.
 
-Selecciona un paso en la vista de ejecución para ver su salida. Usa el historial de ejecuciones del editor para consultar ejecuciones anteriores. Para restaurar una configuración anterior, abre el [historial de versiones (en chino)](docs/history.md).
+Selecciona un paso en la vista de ejecución para ver su salida. Usa el historial de ejecuciones del editor para consultar ejecuciones anteriores. Para restaurar una configuración anterior, abre el [historial de versiones](docs/guide/es/workflows.md#historial-de-versiones).

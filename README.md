@@ -9,11 +9,11 @@
 
 [Download from GitHub](https://github.com/seemilit/pipeterminal/releases) · [Download from Gitee](https://gitee.com/seemilit/pipeterminal/releases)
 
-![PipeTerminal workflow editor showing a Java build, JAR upload, deployment script, and readiness check.](docs/images/pipeterminal-workflow-editor.png)
+![PipeTerminal workflow editor showing a Java build, JAR upload, deployment script, and readiness check.](docs/guide/en/images/pipeterminal-workflow-editor.svg)
 
 *The v0.0.31 workflow editor with a sample Java deployment. Arrows show the execution order.*
 
-## [Guide in Chinese · diagrams use Chinese labels](docs/guide/README.md) · [Workflows](docs/guide/workflows.md) · [Steps](docs/guide/nodes.md) · [Hosts](docs/guide/hosts.md) · [Settings](docs/guide/settings.md) · [Troubleshooting](docs/guide/troubleshooting.md)
+## [Illustrated guide](docs/guide/en/README.md) · [Workflows](docs/guide/en/workflows.md) · [Steps](docs/guide/en/nodes.md) · [Hosts](docs/guide/en/hosts.md) · [Settings](docs/guide/en/settings.md) · [Troubleshooting](docs/guide/en/troubleshooting.md)
 
 ## Download and install
 
@@ -30,13 +30,13 @@ GitHub’s **Source code** archives contain the project source.
 
 **Try a local workflow** · Create a workflow, drag **Wait** onto the canvas and connect **Start → Wait**. Set the delay to 3 seconds and click **Run**. The run tab opens automatically. No server, Git or Maven is needed.
 
-![Try a local workflow](docs/images/guide/first-run.svg)
+![Try a local workflow](docs/guide/en/images/first-run.svg)
 
-**Connect to a server** · Open **Hosts**, click **＋**, and enter the host, SSH port, username, and credentials. Save the host and double-click it to open a terminal. Verify the SSH host fingerprint with your administrator on the first connection. Use **File transfer** in the terminal to upload or download files. [SFTP guide (Chinese)](docs/sftp.md).
+**Connect to a server** · Open **Hosts**, click **＋**, and enter the host, SSH port, username, and credentials. Save the host and double-click it to open a terminal. Verify the SSH host fingerprint with your administrator on the first connection. Use **File transfer** in the terminal to upload or download files. [SFTP guide](docs/guide/en/hosts.md#upload-and-download).
 
 Open the destination folder first. To upload, choose the remote folder on the right. To download, choose a local folder on the left.
 
-![File transfer · local files on the left, remote files on the right](docs/images/guide/sftp.svg)
+![File transfer · local files on the left, remote files on the right](docs/guide/en/images/sftp.svg)
 
 ## Feature walkthrough
 
@@ -45,11 +45,11 @@ Open the destination folder first. To upload, choose the remote folder on the ri
 
 Create a workflow and drag a module onto the canvas, or use **Add step**. Drag from a node’s connector to the next node to set the execution order. Common steps include Git pull, commit and push, branch merging, Maven builds, JAR, file and folder uploads, Windows and Linux commands and scripts, opening a remote shell, waits, and health checks.
 
-![Interface diagram · Add and connect steps](docs/images/pipeterminal-add-step.svg)
+![Interface diagram · Add and connect steps](docs/guide/en/images/pipeterminal-add-step.svg)
 
 Click **＋** on a connection to insert a step. To deploy to two hosts, branch after the build and join the paths when both deployments must finish before the next step.
 
-![Add and connect steps](docs/images/guide/join.svg)
+![Add and connect steps](docs/guide/en/images/join.svg)
 
 </details>
 
@@ -58,7 +58,7 @@ Click **＋** on a connection to insert a step. To deploy to two hosts, branch a
 
 Select a node and open the parameters panel. For Maven, set the project folder containing `pom.xml` and the artifact name. In the JAR upload step, choose the artifact, server, and destination. Give nodes descriptive names to make runs easier to follow.
 
-![Interface diagram · Configure a step](docs/images/pipeterminal-node-parameters.svg)
+![Interface diagram · Configure a step](docs/guide/en/images/pipeterminal-node-parameters.svg)
 
 </details>
 
@@ -67,7 +67,7 @@ Select a node and open the parameters panel. For Maven, set the project folder c
 
 Use **Win commands/scripts** for local work and **Linux commands/scripts** for remote work. Choose command or script mode and an interpreter, then set the working directory, arguments, and timeout as needed. Remote steps also need a saved host. The example only prints a message and the current directory.
 
-![Interface diagram · Configure commands and scripts](docs/images/pipeterminal-script.svg)
+![Interface diagram · Configure commands and scripts](docs/guide/en/images/pipeterminal-script.svg)
 
 </details>
 
@@ -76,7 +76,7 @@ Use **Win commands/scripts** for local work and **Linux commands/scripts** for r
 
 Add a host with an address, SSH port, username, and authentication method. Save it and double-click the host to open a terminal. The header shows the connection status. You can save frequently used directories, set a default, and use **File transfer** to upload or download files and track progress.
 
-![Interface diagram · Connect to a host and transfer files](docs/images/pipeterminal-host-connection.svg)
+![Interface diagram · Connect to a host and transfer files](docs/guide/en/images/pipeterminal-host-connection.svg)
 
 </details>
 
@@ -85,11 +85,11 @@ Add a host with an address, SSH port, username, and authentication method. Save 
 
 Click the run button in the editor to start the workflow. The run view shows progress and individual node states. Select a node or use the output filter to inspect its logs. Stop a run from the run view or revisit completed runs in **Execution history**.
 
-![Interface diagram · Follow a workflow run](docs/images/pipeterminal-workflow-run.svg)
+![Interface diagram · Follow a workflow run](docs/guide/en/images/pipeterminal-workflow-run.svg)
 
 Click empty canvas space to see all output again. Drag a terminal tab to the right edge of the run view to watch service logs alongside the workflow.
 
-![Follow a workflow run](docs/images/guide/panes.svg)
+![Follow a workflow run](docs/guide/en/images/panes.svg)
 
 </details>
 
@@ -98,7 +98,7 @@ Click empty canvas space to see all output again. Drag a terminal tab to the rig
 
 Open **Settings → Appearance** using the gear icon. Choose the interface and Shell themes independently, preview the colors and save.
 
-![Choose a theme](docs/images/guide/shell-theme.svg)
+![Choose a theme](docs/guide/en/images/shell-theme.svg)
 
 </details>
 
@@ -117,4 +117,4 @@ Create a workflow and connect the following four steps in order from **Start**.
 
 If Spring Boot Actuator is enabled and your test server can reach the health endpoint, try `curl -fsS http://127.0.0.1:8080/actuator/health` with your service’s port and path. The health check confirms the service can respond after the deployment script exits.
 
-Select a step in the run view to inspect its output. Open **Execution history** in the editor to revisit past runs. To recover a previous workflow configuration, use [version history (Chinese)](docs/history.md).
+Select a step in the run view to inspect its output. Open **Execution history** in the editor to revisit past runs. To recover a previous workflow configuration, use [version history](docs/guide/en/workflows.md#version-history).

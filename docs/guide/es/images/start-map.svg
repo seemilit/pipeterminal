@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="148" viewBox="0 0 800 148" role="img" aria-labelledby="title">
+<title id="title">Elige dónde trabajar</title>
+<rect x="1" y="1" width="798" height="146" rx="12" fill="#f4f7fc" stroke="#d7e1ed"/>
+<g font-family="Segoe UI, Microsoft YaHei, Yu Gothic UI, Malgun Gothic, sans-serif">
+<text x="24" y="36" font-size="18" font-weight="600" fill="#192e4b">Elige dónde trabajar</text>
+<text x="774" y="36" text-anchor="end" font-size="14" fill="#526782">Ejemplo</text>
+<rect x="22" y="57" width="230" height="68" rx="8" fill="#ffffff" stroke="#cddbea"/>
+<text x="137" y="97" font-size="16" font-weight="600" fill="#1b3556" text-anchor="middle">SSH / SFTP</text>
+<path d="M260 91h16m-6 -6l6 6 -6 6" stroke="#6987b0" fill="none" stroke-width="2"/>
+<rect x="285" y="57" width="230" height="68" rx="8" fill="#e8f1ff" stroke="#cddbea"/>
+<text x="400" y="97" font-size="16" font-weight="600" fill="#1655b5" text-anchor="middle">Maven + JAR</text>
+<path d="M523 91h16m-6 -6l6 6 -6 6" stroke="#6987b0" fill="none" stroke-width="2"/>
+<rect x="548" y="57" width="230" height="68" rx="8" fill="#def6ef" stroke="#cddbea"/>
+<text x="663" y="97" font-size="16" font-weight="600" fill="#08705a" text-anchor="middle">Shell</text>
+</g>
+</svg>

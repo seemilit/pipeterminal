@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
-from common.i18n import tr
+from common.i18n import current_language, tr
 from common.i18n.widgets import QDialog, QLabel, QLineEdit, QPushButton
 
 
@@ -20,7 +20,9 @@ class GuideDialog(QDialog):
         self.setWindowTitle(tr("使用手册"))
         self.setWindowFlag(Qt.WindowType.WindowMaximizeButtonHint)
         self.resize(1120, 760)
-        self.directory = directory
+        localized = directory / current_language()
+        pages = ("README", "workflows", "nodes", "hosts", "settings", "troubleshooting")
+        self.directory = localized if all((localized / f"{page}.md").is_file() for page in pages) else directory
         self.topics = []
         self.anchors = {}
         self.sections = {}
@@ -121,7 +123,7 @@ class GuideDialog(QDialog):
             path = self.directory / name
             if not path.is_file():
                 continue
-            group = QTreeWidgetItem(self.tree, [title])
+            group = QTreeWidgetItem(self.tree, [tr(title)])
             font = group.font(0)
             font.setWeight(QFont.Weight.DemiBold)
             group.setFont(0, font)

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img" aria-labelledby="title desc">
+<title id="title">一條釋出流程裡每一步要核對什麼</title>
+<desc id="desc">先在測試環境分步核對，再執行整條流程。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="392" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">一條釋出流程裡每一步要核對什麼</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="344" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="374" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">先在測試環境分步核對，再執行整條流程。</text>
+<path d="M43 86v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="85" r="11" fill="#205bc7"/>
+<text x="43" y="90" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="69" y="91" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">Maven 打包</text>
+<rect x="235" y="65" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="91" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">demo-app</text>
+<text x="529" y="91" font-size="15" fill="#526782" font-weight="400" text-anchor="start">識別出 demo.jar</text>
+<path d="M43 139v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="138" r="11" fill="#205bc7"/>
+<text x="43" y="143" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="69" y="144" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">上傳 JAR 包</text>
+<rect x="235" y="118" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="144" font-size="15" fill="#205bc7" font-weight="500" text-anchor="start">測試機 → /opt/demo/incoming</text>
+<text x="529" y="144" font-size="15" fill="#526782" font-weight="400" text-anchor="start">檢查檔名和目標路徑</text>
+<path d="M43 192v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="191" r="11" fill="#205bc7"/>
+<text x="43" y="196" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="69" y="197" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">Linux 命令/指令碼</text>
+<rect x="235" y="171" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="197" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">在測試機執行部署指令碼</text>
+<text x="529" y="197" font-size="15" fill="#526782" font-weight="400" text-anchor="start">確認讀取本次上傳的檔案</text>
+<path d="M43 245v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="244" r="11" fill="#205bc7"/>
+<text x="43" y="249" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="69" y="250" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">健康檢查</text>
+<rect x="235" y="224" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="250" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">連續 2 次返回成功</text>
+<text x="529" y="250" font-size="15" fill="#526782" font-weight="400" text-anchor="start">確認服務已經就緒</text>
+<circle cx="43" cy="297" r="11" fill="#08795f"/>
+<text x="43" y="302" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="69" y="303" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">喚醒伺服器</text>
+<rect x="235" y="277" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="303" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">開啟終端檢視 app.log</text>
+<text x="529" y="303" font-size="15" fill="#526782" font-weight="400" text-anchor="start">需要人工觀察時再加</text>
+</g>
+</svg>

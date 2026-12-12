@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280" role="img" aria-labelledby="title desc">
+<title id="title">更新、提交併推送 · 先檢查暫存區</title>
+<desc id="desc">在開發工具裡確認暫存差異，再選專案目錄並填寫提交說明。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="278" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">更新、提交併推送 · 先檢查暫存區</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="230" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="260" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">在開發工具裡確認暫存差異，再選專案目錄並填寫提交說明。</text>
+<rect x="24" y="60" width="367" height="153" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="43" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">本次會提交</text>
+<rect x="32" y="101" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="44" y="123" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">已暫存    OrderService.java</text>
+<path d="M361 113l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="157" font-size="15" fill="#526782" font-weight="400" text-anchor="start">已選中的改動隨提交推送</text>
+<text x="44" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">提交說明寫本次修改的用途</text>
+<rect x="407" y="60" width="367" height="153" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="426" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">本次不會自動提交</text>
+<rect x="415" y="101" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="427" y="123" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">未暫存    local.properties</text>
+<path d="M744 113l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427" y="157" font-size="15" fill="#526782" font-weight="400" text-anchor="start">只儲存在工作區的修改</text>
+<text x="427" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">部分暫存檔案的其餘改動</text>
+</g>
+</svg>

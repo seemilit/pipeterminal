@@ -7,6 +7,7 @@ ROWS = (
     ("上一节", "Previous", "上一節", "前の節", "이전", "Anterior"),
     ("下一节", "Next", "下一節", "次の節", "다음", "Siguiente"),
     ("使用手册", "User guide", "使用手冊", "ユーザーガイド", "사용자 안내서", "Guía de usuario"),
+    ("入门", "Getting started", "入門", "はじめに", "시작하기", "Primeros pasos"),
     ("返回", "Back", "返回", "戻る", "뒤로", "Atrás"),
     ("找不到使用手册", "User guide not found", "找不到使用手冊", "ユーザーガイドが見つかりません", "사용자 안내서를 찾을 수 없습니다", "No se encontró la guía de usuario"),
     ("后台任务", "Background runs", "背景任務", "バックグラウンド実行", "백그라운드 작업", "Ejecuciones en segundo plano"),

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="376" viewBox="0 0 800 376" role="img" aria-labelledby="title">
+<title id="title">ワークフロー編集</title>
+<g font-family="Segoe UI, Microsoft YaHei, Yu Gothic UI, Malgun Gothic, sans-serif">
+<rect x="1" y="1" width="798" height="374" rx="7" fill="#f3f6fb" stroke="#d5dfed"/>
+<text x="20" y="35" font-size="18" font-weight="600" fill="#20324e">ワークフロー編集   /   demo-api</text>
+<rect x="679" y="12" width="103" height="32" rx="7" fill="#2362d2" stroke="#2362d2"/>
+<text x="693" y="33" font-size="14" font-weight="600" fill="#ffffff">▶  実行</text>
+<rect x="15" y="58" width="168" height="302" rx="7" fill="#fff" stroke="#d5dfed"/>
+<rect x="545" y="58" width="240" height="302" rx="7" fill="#fff" stroke="#d5dfed"/>
+<text x="30" y="86" font-size="15" font-weight="600" fill="#20324e">モジュール</text>
+<text x="204" y="86" font-size="15" font-weight="600" fill="#20324e">ワークフロー</text>
+<text x="562" y="86" font-size="15" font-weight="600" fill="#20324e">パラメーター</text>
+<text x="32" y="126" font-size="14" font-weight="400" fill="#3f5980">＋   Maven</text>
+<rect x="233" y="99" width="262" height="49" rx="7" fill="#fff" stroke="#d5dfed"/>
+<text x="248" y="128" font-size="14" font-weight="600" fill="#2362d2">01</text>
+<text x="284" y="120" font-size="14" font-weight="600" fill="#20324e">ビルド</text>
+<text x="284" y="138" font-size="12" font-weight="400" fill="#556b87">mvn clean package</text>
+<text x="32" y="166" font-size="14" font-weight="400" fill="#3f5980">＋   JAR</text>
+<path d="M364 148v16m-5 -6l5 6 5 -6" stroke="#477ddd" stroke-width="1.5" fill="none"/>
+<rect x="233" y="165" width="262" height="49" rx="7" fill="#edf4ff" stroke="#2362d2"/>
+<text x="248" y="194" font-size="14" font-weight="600" fill="#2362d2">02</text>
+<text x="284" y="186" font-size="14" font-weight="600" fill="#20324e">JAR 転送</text>
+<text x="284" y="204" font-size="12" font-weight="400" fill="#556b87">demo-api.jar</text>
+<text x="32" y="206" font-size="14" font-weight="400" fill="#3f5980">＋   Linux</text>
+<path d="M364 214v16m-5 -6l5 6 5 -6" stroke="#477ddd" stroke-width="1.5" fill="none"/>
+<rect x="233" y="231" width="262" height="49" rx="7" fill="#fff" stroke="#d5dfed"/>
+<text x="248" y="260" font-size="14" font-weight="600" fill="#2362d2">03</text>
+<text x="284" y="252" font-size="14" font-weight="600" fill="#20324e">Linux スクリプト</text>
+<text x="284" y="270" font-size="12" font-weight="400" fill="#556b87">./start.sh</text>
+<text x="32" y="246" font-size="14" font-weight="400" fill="#3f5980">＋   HTTP</text>
+<path d="M364 280v16m-5 -6l5 6 5 -6" stroke="#477ddd" stroke-width="1.5" fill="none"/>
+<rect x="233" y="297" width="262" height="49" rx="7" fill="#fff" stroke="#d5dfed"/>
+<text x="248" y="326" font-size="14" font-weight="600" fill="#2362d2">04</text>
+<text x="284" y="318" font-size="14" font-weight="600" fill="#20324e">ヘルスチェック</text>
+<text x="284" y="336" font-size="12" font-weight="400" fill="#556b87">GET  /health</text>
+<text x="562" y="119" font-size="15" font-weight="600" fill="#2362d2">02   JAR 転送</text>
+<text x="562" y="151" font-size="13" font-weight="400" fill="#20324e">JAR</text>
+<rect x="562" y="159" width="205" height="32" rx="7" fill="#f7f9fd" stroke="#d5dfed"/>
+<text x="573" y="180" font-size="13" font-weight="400" fill="#20324e">demo-api.jar</text>
+<text x="562" y="221" font-size="13" font-weight="400" fill="#20324e">ホスト</text>
+<rect x="562" y="229" width="205" height="32" rx="7" fill="#f7f9fd" stroke="#d5dfed"/>
+<text x="573" y="250" font-size="13" font-weight="400" fill="#20324e">demo.example</text>
+<text x="562" y="291" font-size="13" font-weight="400" fill="#20324e">転送先</text>
+<rect x="562" y="299" width="205" height="32" rx="7" fill="#f7f9fd" stroke="#d5dfed"/>
+<text x="573" y="320" font-size="13" font-weight="400" fill="#20324e">/opt/demo</text>
+</g>
+</svg>
