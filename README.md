@@ -13,6 +13,8 @@
 
 *The v0.0.31 workflow editor with a sample Java deployment. Arrows show the execution order.*
 
+## [Guide in Chinese · diagrams use Chinese labels](docs/guide/README.md) · [Workflows](docs/guide/workflows.md) · [Steps](docs/guide/nodes.md) · [Hosts](docs/guide/hosts.md) · [Settings](docs/guide/settings.md) · [Troubleshooting](docs/guide/troubleshooting.md)
+
 ## Download and install
 
 Choose a Windows x64 package from the release assets.
@@ -26,45 +28,79 @@ GitHub’s **Source code** archives contain the project source.
 
 ## Quick start
 
+**Try a local workflow** · Create a workflow, drag **Wait** onto the canvas and connect **Start → Wait**. Set the delay to 3 seconds and click **Run**. The run tab opens automatically. No server, Git or Maven is needed.
+
+![Try a local workflow](docs/images/guide/first-run.svg)
+
 **Connect to a server** · Open **Hosts**, click **＋**, and enter the host, SSH port, username, and credentials. Save the host and double-click it to open a terminal. Verify the SSH host fingerprint with your administrator on the first connection. Use **File transfer** in the terminal to upload or download files. [SFTP guide (Chinese)](docs/sftp.md).
+
+Open the destination folder first. To upload, choose the remote folder on the right. To download, choose a local folder on the left.
+
+![File transfer · local files on the left, remote files on the right](docs/images/guide/sftp.svg)
 
 ## Feature walkthrough
 
-### Add and connect steps
+<details>
+<summary>Add and connect steps</summary>
 
 Create a workflow and drag a module onto the canvas, or use **Add step**. Drag from a node’s connector to the next node to set the execution order. Common steps include Git pull, commit and push, branch merging, Maven builds, JAR, file and folder uploads, Windows and Linux commands and scripts, opening a remote shell, waits, and health checks.
 
 ![Interface diagram · Add and connect steps](docs/images/pipeterminal-add-step.svg)
 
-### Configure a step
+Click **＋** on a connection to insert a step. To deploy to two hosts, branch after the build and join the paths when both deployments must finish before the next step.
+
+![Add and connect steps](docs/images/guide/join.svg)
+
+</details>
+
+<details>
+<summary>Configure a step</summary>
 
 Select a node and open the parameters panel. For Maven, set the project folder containing `pom.xml` and the artifact name. In the JAR upload step, choose the artifact, server, and destination. Give nodes descriptive names to make runs easier to follow.
 
 ![Interface diagram · Configure a step](docs/images/pipeterminal-node-parameters.svg)
 
-### Configure commands and scripts
+</details>
+
+<details>
+<summary>Configure commands and scripts</summary>
 
 Use **Win commands/scripts** for local work and **Linux commands/scripts** for remote work. Choose command or script mode and an interpreter, then set the working directory, arguments, and timeout as needed. Remote steps also need a saved host. The example only prints a message and the current directory.
 
 ![Interface diagram · Configure commands and scripts](docs/images/pipeterminal-script.svg)
 
-### Connect to a host and transfer files
+</details>
+
+<details>
+<summary>Connect to a host and transfer files</summary>
 
 Add a host with an address, SSH port, username, and authentication method. Save it and double-click the host to open a terminal. The header shows the connection status. You can save frequently used directories, set a default, and use **File transfer** to upload or download files and track progress.
 
 ![Interface diagram · Connect to a host and transfer files](docs/images/pipeterminal-host-connection.svg)
 
-### Follow a workflow run
+</details>
+
+<details>
+<summary>Follow a workflow run</summary>
 
 Click the run button in the editor to start the workflow. The run view shows progress and individual node states. Select a node or use the output filter to inspect its logs. Stop a run from the run view or revisit completed runs in **Execution history**.
 
 ![Interface diagram · Follow a workflow run](docs/images/pipeterminal-workflow-run.svg)
 
-### Choose a theme
+Click empty canvas space to see all output again. Drag a terminal tab to the right edge of the run view to watch service logs alongside the workflow.
 
-Open the theme settings from the sidebar. Choose the interface and Shell themes separately, check both previews, and save your changes.
+![Follow a workflow run](docs/images/guide/panes.svg)
 
-![Interface diagram · Choose a theme](docs/images/pipeterminal-themes.svg)
+</details>
+
+<details>
+<summary>Choose a theme</summary>
+
+Open **Settings → Appearance** using the gear icon. Choose the interface and Shell themes independently, preview the colors and save.
+
+![Choose a theme](docs/images/guide/shell-theme.svg)
+
+</details>
 
 ## Example · Deploy a Java service
 
@@ -75,7 +111,7 @@ Create a workflow and connect the following four steps in order from **Start**.
 | Step | Module | Configuration |
 | --- | --- | --- |
 | 1. Build the Java app | **Build → Maven package** | Choose the project directory containing `pom.xml` and name the artifact, for example `demo-app`. |
-| 2. Upload the JAR | **File upload → JAR package** | Select the artifact, test server, and upload directory, such as `/tmp/demo-app`. Enable directory creation if needed. |
+| 2. Upload the JAR | **File upload → JAR package** | Select the artifact, test server, and upload directory, such as `/opt/demo/incoming`. Enable directory creation if needed. |
 | 3. Run the deployment script | **Commands and scripts → Linux commands/scripts** | On the same server, set the working directory and enter the command that runs your script. The script uses the JAR from step 2. |
 | 4. Check readiness | **Flow control → Health check** | Run a check on the same server. Exit code 0 indicates success. Set the interval, maximum wait, and required consecutive successes as needed. |
 

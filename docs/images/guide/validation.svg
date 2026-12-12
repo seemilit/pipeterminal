@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="314" viewBox="0 0 800 314" role="img" aria-labelledby="title desc">
+<title id="title">节点无法运行 · 按出现的位置排查</title>
+<desc id="desc">参数可以暂时不填完，但执行之前必须通过校验。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="312" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">节点无法运行 · 按出现的位置排查</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="264" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="294" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">参数可以暂时不填完，但执行之前必须通过校验。</text>
+<rect x="24" y="60" width="367" height="187" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="43" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">还没加到画布</text>
+<rect x="32" y="101" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="44" y="123" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">模块库灰色    查看依赖提示</text>
+<path d="M361 113l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="157" font-size="15" fill="#526782" font-weight="400" text-anchor="start">Git    检查本机 Git</text>
+<text x="44" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">Maven    检查 JDK 和 Maven</text>
+<text x="44" y="225" font-size="15" fill="#526782" font-weight="400" text-anchor="start">远程节点    先保存主机</text>
+<rect x="407" y="60" width="367" height="187" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="426" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">已经加到画布</text>
+<rect x="415" y="101" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="427" y="123" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">黄色提示    点节点看参数窗</text>
+<path d="M744 113l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427" y="157" font-size="15" fill="#526782" font-weight="400" text-anchor="start">检查工作目录和脚本内容</text>
+<text x="427" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">检查引用的主机和产物组</text>
+<text x="427" y="225" font-size="15" fill="#526782" font-weight="400" text-anchor="start">从开始沿箭头检查断点</text>
+</g>
+</svg>

@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QApplication, QDialog, QMessageBox, QWidget
 from common.i18n import tr
 from common.i18n.widgets import QAction, QMainWindow
 from common.modules.registry import ModuleRegistry
+from common.qt.help.guide import GuideDialog
 from common.qt.icons import create_icon
 from common.qt.module_page import ModulePage
 from common.qt.shell import ApplicationShell
@@ -43,6 +44,7 @@ class MainWindow(QMainWindow):
         self.shell.sidebar.directory_panel.item_selected.connect(self._select_directory_item)
         self.shell.sidebar.directory_panel.item_activated.connect(self._activate_directory_item)
         self.shell.sidebar.directory_panel.order_changed.connect(self._save_directory_order)
+        self.shell.workspace_guide_button.clicked.connect(self._show_user_guide)
         self.workspace = WorkspaceController(self)
         self._exiting = False
         self._exit_confirmed = False
@@ -93,6 +95,17 @@ class MainWindow(QMainWindow):
         self._window_state = WindowStateController(self, settings_path) if settings_path is not None else None
         if self._window_state is not None:
             self._window_state.restore_geometry()
+
+    def _show_user_guide(self) -> None:
+        guide = Path(__file__).resolve().parents[1] / "docs" / "guide" / "README.md"
+        if not guide.is_file():
+            QMessageBox.warning(self, tr("使用手册"), tr("找不到使用手册"))
+            return
+        dialog = GuideDialog(guide.parent, self)
+        try:
+            dialog.exec()
+        finally:
+            dialog.deleteLater()
 
     def _show_about(self, parent: QWidget | None = None) -> None:
         authorization = self.registry.authorization
@@ -261,6 +274,12 @@ class MainWindow(QMainWindow):
             directory.select_item(self.workspace.home_page.current_item_id())
         del blocker
 
+    def _ordered_workspace_names(self, module_id: str, names: list[str]) -> list[str]:
+        if self._window_state is None or module_id not in _REORDERABLE_DIRECTORIES:
+            return names
+        items = self._window_state.order_directory_items(module_id, [(name, name) for name in names])
+        return [name for name, _ in items]
+
     def _save_directory_order(self, order: list[str]) -> None:
         module_id = self.workspace.module_id
         if self._window_state is None or module_id not in _REORDERABLE_DIRECTORIES:
@@ -270,14 +289,16 @@ class MainWindow(QMainWindow):
         except (OSError, ValueError) as exc:
             self._refresh_directory()
             QMessageBox.warning(self, tr("保存失败"), error_message(exc))
+        else:
+            self.workspace.refresh_directories(module_id)
 
     def _rename_directory_item(self, module_id: str, previous_id: str, new_id: str) -> None:
-        self.workspace.rename_item(module_id, previous_id, new_id)
         if self._window_state is not None:
             try:
                 self._window_state.rename_directory_item(module_id, previous_id, new_id)
             except (OSError, ValueError) as exc:
                 QMessageBox.warning(self, tr("保存失败"), error_message(exc))
+        self.workspace.rename_item(module_id, previous_id, new_id)
 
     def _select_directory_item(self, item_id: str) -> None:
         if self.workspace.home_page is not None:

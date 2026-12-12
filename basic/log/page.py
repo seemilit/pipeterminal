@@ -3,7 +3,7 @@
 from pathlib import PurePosixPath
 from threading import Thread
 
-from PySide6.QtCore import QEvent, QSignalBlocker, Qt, QTimer, Signal
+from PySide6.QtCore import QSignalBlocker, Qt, QTimer, Signal
 from PySide6.QtGui import QFont, QTextCursor
 from PySide6.QtWidgets import QHBoxLayout, QMessageBox, QPlainTextEdit, QSpinBox, QToolTip, QVBoxLayout
 
@@ -14,7 +14,7 @@ from common.settings.store import SettingsStore
 
 from common.i18n.errors import error_message
 
-from .highlight import LogHighlighter, TIMESTAMP_PREFIX, error_line
+from .highlight import TIMESTAMP_PREFIX, error_line
 from .viewer import LogViewer
 
 
@@ -61,12 +61,10 @@ class LogPage(ModulePage):
         self.log_viewer = LogViewer(self, header)
         layout.addLayout(header)
         self.viewer = self.log_viewer.text
-        self._highlighter = None
         self._font_size = None
         self._font_settings = None
         self.viewer.setFont(QFont("Cascadia Mono", 11 if format_title is not None else 10))
         if format_title is not None:
-            self._highlighter = LogHighlighter(self.viewer)
             self._font_size = QSpinBox()
             self._font_size.setRange(8, 32)
             self._font_size.setSuffix(" pt")
@@ -101,11 +99,6 @@ class LogPage(ModulePage):
         self._timer.setInterval(1000)
         self._timer.timeout.connect(self._poll)
         self._loaded.connect(self._display_snapshot)
-
-    def changeEvent(self, event):
-        super().changeEvent(event)
-        if event.type() == QEvent.Type.PaletteChange and getattr(self, "_highlighter", None) is not None:
-            self._highlighter.rehighlight()
 
     def _jump_to_error(self, backwards, button):
         cursor = self.viewer.textCursor()

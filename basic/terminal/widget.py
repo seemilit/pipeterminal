@@ -283,8 +283,14 @@ class NativeTerminalWidget(QAbstractScrollArea):
     def keyPressEvent(self, event) -> None:
         control = event.modifiers() & Qt.KeyboardModifier.ControlModifier
         shift = event.modifiers() & Qt.KeyboardModifier.ShiftModifier
+        if control and event.key() == Qt.Key.Key_C and event.isAutoRepeat():
+            # Holding the copy shortcut must not interrupt after the selection clears.
+            event.accept()
+            return
         if control and event.key() == Qt.Key.Key_C and (shift or self.has_selection()):
             self.copy()
+            if not shift:
+                self.clear_selection()
         elif control and event.key() == Qt.Key.Key_V:
             self.paste_clipboard()
         elif shift and event.key() in {Qt.Key.Key_PageUp, Qt.Key.Key_PageDown}:
@@ -293,7 +299,7 @@ class NativeTerminalWidget(QAbstractScrollArea):
         else:
             data = encode_key(event.key(), event.text(), event.modifiers(), self.engine.application_cursor)
             if data:
-                self._selection = None
+                self.clear_selection()
                 self.scroll_to_bottom()
                 self.binaryCommitted.emit(data)
         event.accept()
@@ -335,7 +341,7 @@ class NativeTerminalWidget(QAbstractScrollArea):
 
     def mouseMoveEvent(self, event) -> None:
         self._update_path_hover(event.position(), event.modifiers() & Qt.KeyboardModifier.ControlModifier)
-        if self._dragging:
+        if self._dragging and self._selection:
             self._drag_position = event.position()
             self._selection = (self._selection[0], self._point_cell(event.position()))
             self.viewport().update()
@@ -344,10 +350,15 @@ class NativeTerminalWidget(QAbstractScrollArea):
     def mouseReleaseEvent(self, event) -> None:
         self._dragging = False
         self._selection_timer.stop()
+        if self._selection and self._selection[0] == self._selection[1]:
+            self._selection = None
+            self.viewport().update()
         self._update_path_hover(event.position(), event.modifiers() & Qt.KeyboardModifier.ControlModifier)
         event.accept()
 
     def _autoscroll_selection(self) -> None:
+        if not self._selection:
+            return
         if self._drag_position.y() < 0 or self._drag_position.y() > self.viewport().height():
             direction = -1 if self._drag_position.y() < 0 else 1
             self.verticalScrollBar().setValue(self.verticalScrollBar().value() + direction)
@@ -359,6 +370,13 @@ class NativeTerminalWidget(QAbstractScrollArea):
 
     def has_selection(self) -> bool:
         return bool(self.selected_text())
+
+    def clear_selection(self) -> None:
+        self._dragging = False
+        self._selection_timer.stop()
+        if self._selection is not None:
+            self._selection = None
+            self.viewport().update()
 
     def copy(self) -> None:
         text = self.selected_text()

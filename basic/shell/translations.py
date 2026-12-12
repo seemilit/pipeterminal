@@ -2,6 +2,7 @@
 
 MESSAGES = {
     "en": {
+        "布局": "Layout", "左侧": "Left", "上方": "Top",
         "目录切换失败": "Could not change the working directory",
         "当前 Shell 尚未启用静默目录跳转，请重新连接": "Silent folder navigation is not active in this shell. Reconnect using Bash.",
         "尚未确认此处的工作目录，请稍后重试": "Working directory is not confirmed yet. Please try again shortly.",
@@ -11,6 +12,7 @@ MESSAGES = {
         "展开服务器文件管理": "Show server files", "收起服务器文件管理": "Hide server files",
         "文件传输": "File transfer", "上传/下载": "Uploads/downloads", "关闭标签": "Close tab",
         "传输列表": "Transfer list",
+        "输入命令，按 Enter 发送": "Type a command and press Enter to send",
         "命令：": "Command:", "发送": "Send", "中断": "Interrupt", "清屏": "Clear",
         "文件传输功能将在后续版本提供": "File transfer will be available in a future version",
         "服务器：": "Server:", "默认路径": "Default path", "连接": "Connect",
@@ -22,6 +24,7 @@ MESSAGES = {
         "SSH 私钥不存在：{0}": "SSH private key does not exist: {0}", "服务器目录无效": "Invalid server directory",
     },
     "zh_TW": {
+        "布局": "版面配置", "左侧": "左側", "上方": "上方",
         "目录切换失败": "目錄切換失敗",
         "当前 Shell 尚未启用静默目录跳转，请重新连接": "目前 Shell 尚未啟用靜默目錄跳轉，請使用 Bash 重新連線",
         "尚未确认此处的工作目录，请稍后重试": "尚未確認此處的工作目錄，請稍後重試",
@@ -31,6 +34,7 @@ MESSAGES = {
         "展开服务器文件管理": "展開伺服器檔案管理", "收起服务器文件管理": "收起伺服器檔案管理",
         "文件传输": "檔案傳輸", "上传/下载": "上傳/下載", "关闭标签": "關閉分頁",
         "传输列表": "傳輸列表",
+        "输入命令，按 Enter 发送": "輸入命令，按 Enter 傳送",
         "命令：": "命令：", "发送": "傳送", "中断": "中斷", "清屏": "清除畫面",
         "文件传输功能将在后续版本提供": "檔案傳輸功能將於後續版本提供",
         "服务器：": "伺服器：", "默认路径": "預設路徑", "连接": "連線",
@@ -42,6 +46,7 @@ MESSAGES = {
         "SSH 私钥不存在：{0}": "SSH 私密金鑰不存在：{0}", "服务器目录无效": "伺服器目錄無效",
     },
     "ja": {
+        "布局": "レイアウト", "左侧": "左", "上方": "上",
         "目录切换失败": "作業ディレクトリを変更できませんでした",
         "当前 Shell 尚未启用静默目录跳转，请重新连接": "このシェルでは非表示のフォルダー移動が有効ではありません。Bash で再接続してください。",
         "尚未确认此处的工作目录，请稍后重试": "作業ディレクトリが未確認です。少し待って再試行してください。",
@@ -51,6 +56,7 @@ MESSAGES = {
         "展开服务器文件管理": "サーバーファイルを表示", "收起服务器文件管理": "サーバーファイルを隠す",
         "文件传输": "ファイル転送", "上传/下载": "アップロード/ダウンロード", "关闭标签": "タブを閉じる",
         "传输列表": "転送一覧",
+        "输入命令，按 Enter 发送": "コマンドを入力し、Enter キーで送信",
         "命令：": "コマンド：", "发送": "送信", "中断": "中断", "清屏": "画面を消去",
         "文件传输功能将在后续版本提供": "ファイル転送は今後のバージョンで対応予定です",
         "服务器：": "サーバー：", "默认路径": "既定のパス", "连接": "接続",
@@ -62,6 +68,7 @@ MESSAGES = {
         "SSH 私钥不存在：{0}": "SSH 秘密鍵が存在しません：{0}", "服务器目录无效": "サーバーディレクトリが無効です",
     },
     "ko": {
+        "布局": "레이아웃", "左侧": "왼쪽", "上方": "위",
         "目录切换失败": "작업 디렉터리를 변경하지 못했습니다",
         "当前 Shell 尚未启用静默目录跳转，请重新连接": "이 셸에서 조용한 폴더 이동이 활성화되지 않았습니다. Bash로 다시 연결하세요.",
         "尚未确认此处的工作目录，请稍后重试": "작업 디렉터리가 아직 확인되지 않았습니다. 잠시 후 다시 시도하세요.",
@@ -71,6 +78,7 @@ MESSAGES = {
         "展开服务器文件管理": "서버 파일 표시", "收起服务器文件管理": "서버 파일 숨기기",
         "文件传输": "파일 전송", "上传/下载": "업로드/다운로드", "关闭标签": "탭 닫기",
         "传输列表": "전송 목록",
+        "输入命令，按 Enter 发送": "명령을 입력하고 Enter 키를 눌러 전송",
         "命令：": "명령:", "发送": "전송", "中断": "중단", "清屏": "화면 지우기",
         "文件传输功能将在后续版本提供": "파일 전송은 향후 버전에서 제공됩니다",
         "服务器：": "서버:", "默认路径": "기본 경로", "连接": "연결",
@@ -82,6 +90,7 @@ MESSAGES = {
         "SSH 私钥不存在：{0}": "SSH 개인 키가 없습니다: {0}", "服务器目录无效": "올바르지 않은 서버 디렉터리",
     },
     "es": {
+        "布局": "Distribución", "左侧": "Izquierda", "上方": "Arriba",
         "目录切换失败": "No se pudo cambiar el directorio de trabajo",
         "当前 Shell 尚未启用静默目录跳转，请重新连接": "La navegación silenciosa no está activa. Vuelve a conectar usando Bash.",
         "尚未确认此处的工作目录，请稍后重试": "El directorio de trabajo aún no está confirmado. Inténtalo de nuevo en breve.",
@@ -91,6 +100,7 @@ MESSAGES = {
         "展开服务器文件管理": "Mostrar archivos del servidor", "收起服务器文件管理": "Ocultar archivos del servidor",
         "文件传输": "Transferir archivos", "上传/下载": "Subidas/descargas", "关闭标签": "Cerrar pestaña",
         "传输列表": "Lista de transferencias",
+        "输入命令，按 Enter 发送": "Escribe un comando y pulsa Enter para enviarlo",
         "命令：": "Comando:", "发送": "Enviar", "中断": "Interrumpir", "清屏": "Limpiar",
         "文件传输功能将在后续版本提供": "La transferencia de archivos estará disponible en una versión futura",
         "服务器：": "Servidor:", "默认路径": "Ruta predeterminada", "连接": "Conectar",
@@ -124,3 +134,13 @@ _MONITOR_MESSAGES = (
 
 for index, language in enumerate(("en", "zh_TW", "ja", "ko", "es"), 1):
     MESSAGES[language].update({row[0]: row[index] for row in _MONITOR_MESSAGES})
+
+
+for language, title, position, bottom, right in (
+    ("en", "Shell file panel", "Panel position", "Bottom", "Right"),
+    ("zh_TW", "Shell 檔案面板", "面板位置", "下方", "右側"),
+    ("ja", "シェルのファイルパネル", "パネルの位置", "下", "右"),
+    ("ko", "셸 파일 패널", "패널 위치", "아래", "오른쪽"),
+    ("es", "Panel de archivos de la shell", "Posición del panel", "Abajo", "Derecha"),
+):
+    MESSAGES[language].update({"Shell 文件面板": title, "面板位置": position, "下方": bottom, "右侧": right})

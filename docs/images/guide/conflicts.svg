@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img" aria-labelledby="title desc">
+<title id="title">解决冲突 · 从一个文件到全部完成</title>
+<desc id="desc">一侧显示「已删除」时，选择它可能会让文件从结果中消失。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="392" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">解决冲突 · 从一个文件到全部完成</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="344" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="374" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">一侧显示「已删除」时，选择它可能会让文件从结果中消失。</text>
+<path d="M43 86v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="85" r="11" fill="#205bc7"/>
+<text x="43" y="90" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="69" y="91" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">文件列表</text>
+<rect x="235" y="65" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="91" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">按目录分组 → 选中文本文件</text>
+<text x="529" y="91" font-size="15" fill="#526782" font-weight="400" text-anchor="start">确认来源与目标</text>
+<path d="M43 139v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="138" r="11" fill="#205bc7"/>
+<text x="43" y="143" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="69" y="144" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">手动合并</text>
+<rect x="235" y="118" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="144" font-size="15" fill="#205bc7" font-weight="500" text-anchor="start">目标版本 ↔ 合并结果 ↔ 来源版本</text>
+<text x="529" y="144" font-size="15" fill="#526782" font-weight="400" text-anchor="start">逐块核对要保留的内容</text>
+<path d="M43 192v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="191" r="11" fill="#205bc7"/>
+<text x="43" y="196" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="69" y="197" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">处理当前块</text>
+<rect x="235" y="171" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="197" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">标记此块已解决</text>
+<text x="529" y="197" font-size="15" fill="#526782" font-weight="400" text-anchor="start">手工编辑后再标记</text>
+<path d="M43 245v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="244" r="11" fill="#205bc7"/>
+<text x="43" y="249" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="69" y="250" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">完成当前文件</text>
+<rect x="235" y="224" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="250" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">剩余冲突 0 → 应用结果</text>
+<text x="529" y="250" font-size="15" fill="#526782" font-weight="400" text-anchor="start">可勾选应用后打开下一文件</text>
+<circle cx="43" cy="297" r="11" fill="#08795f"/>
+<text x="43" y="302" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="69" y="303" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">继续流程</text>
+<rect x="235" y="277" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="303" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">未解决文件 0 → 完成并继续</text>
+<text x="529" y="303" font-size="15" fill="#526782" font-weight="400" text-anchor="start">确认所有文件都已处理</text>
+</g>
+</svg>

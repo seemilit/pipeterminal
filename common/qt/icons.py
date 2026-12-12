@@ -43,6 +43,65 @@ def create_icon(name: str, color: str | None = None) -> QIcon:
         painter.drawEllipse(QPointF(12, 12), 8, 8)
         painter.drawLine(QPointF(12, 7), QPointF(12, 12))
         painter.drawLine(QPointF(12, 12), QPointF(16, 14))
+    elif name in {"monitor_show", "monitor_hide"}:
+        painter.drawRoundedRect(2, 4, 20, 16, 2, 2)
+        painter.drawLine(9, 4, 9, 20)
+        tip, end = (13, 17) if name == "monitor_hide" else (18, 14)
+        painter.drawPolyline(QPolygonF([QPointF(end, 8), QPointF(tip, 12), QPointF(end, 16)]))
+    elif name == "shell_send":
+        painter.drawPolygon(QPolygonF([QPointF(3, 3), QPointF(22, 12), QPointF(3, 21), QPointF(6, 12)]))
+        painter.drawLine(6, 12, 14, 12)
+    elif name == "shell_interrupt":
+        painter.drawEllipse(QPointF(12, 12), 10, 10)
+        painter.fillRect(8, 8, 8, 8, QColor(color))
+    elif name == "shell_clear":
+        painter.drawPolygon(QPolygonF([
+            QPointF(3, 14), QPointF(14, 3), QPointF(22, 11), QPointF(13, 20), QPointF(9, 20),
+        ]))
+        painter.drawLine(8, 9, 16, 17)
+        painter.drawLine(13, 20, 22, 20)
+    elif name in {"chevron_top", "chevron_right", "chevron_bottom", "chevron_left"}:
+        painter.translate(12, 12)
+        painter.rotate({"chevron_top": 0, "chevron_right": 90, "chevron_bottom": 180, "chevron_left": 270}[name])
+        painter.drawPolyline(QPolygonF([QPointF(-6, 3), QPointF(0, -3), QPointF(6, 3)]))
+    elif name == "shell_protection":
+        shield = QPainterPath(QPointF(12, 2))
+        shield.lineTo(20, 5)
+        shield.lineTo(20, 11)
+        shield.cubicTo(20, 16, 16, 20, 12, 22)
+        shield.cubicTo(8, 20, 4, 16, 4, 11)
+        shield.lineTo(4, 5)
+        shield.closeSubpath()
+        painter.drawPath(shield)
+    elif name == "folder_open":
+        painter.drawPolyline(QPolygonF([
+            QPointF(3, 20), QPointF(3, 5), QPointF(9, 5), QPointF(12, 8),
+            QPointF(20, 8), QPointF(20, 11),
+        ]))
+        painter.drawPolygon(QPolygonF([QPointF(3, 20), QPointF(6, 11), QPointF(22, 11), QPointF(19, 20)]))
+    elif name == "folder_refresh":
+        painter.drawArc(4, 4, 16, 16, 90 * 16, 315 * 16)
+        painter.drawPolyline(QPolygonF([QPointF(13, 7), QPointF(19, 7), QPointF(19, 1)]))
+    elif name == "file_view":
+        for x in (3, 14):
+            for y in (3, 14):
+                painter.drawRoundedRect(x, y, 7, 7, 1, 1)
+    elif name == "file_layout":
+        painter.drawRoundedRect(2, 4, 20, 16, 2, 2)
+        painter.drawLine(9, 4, 9, 20)
+        painter.drawLine(9, 13, 22, 13)
+    elif name == "shell_transfer":
+        painter.drawLine(3, 7, 20, 7)
+        painter.drawPolyline(QPolygonF([QPointF(16, 3), QPointF(20, 7), QPointF(16, 11)]))
+        painter.drawLine(4, 17, 21, 17)
+        painter.drawPolyline(QPolygonF([QPointF(8, 13), QPointF(4, 17), QPointF(8, 21)]))
+    elif name == "shell_transfers":
+        for row in (6, 12, 18):
+            painter.drawLine(3, row, 5, row)
+            painter.drawLine(9, row, 21, row)
+    elif name == "shell_search":
+        painter.drawEllipse(QPointF(10, 10), 7, 7)
+        painter.drawLine(15, 15, 21, 21)
     elif name == "log":
         painter.drawRect(5, 3, 14, 18)
         for row in (8, 12, 16):

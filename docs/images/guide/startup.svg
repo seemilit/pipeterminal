@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="342" viewBox="0 0 800 342" role="img" aria-labelledby="title desc">
+<title id="title">脚本结束和应用就绪是两个时间点</title>
+<desc id="desc">先确认失败发生在哪一步，再决定是否要重新构建和上传。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="340" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">脚本结束和应用就绪是两个时间点</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="292" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="322" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">先确认失败发生在哪一步，再决定是否要重新构建和上传。</text>
+<rect x="22" y="60" width="756" height="217" rx="7" fill="#14233b" stroke="none"/>
+<rect x="39" y="74" width="9" height="9" rx="5" fill="#fc997c" stroke="none"/>
+<rect x="55" y="74" width="9" height="9" rx="5" fill="#ffcf78" stroke="none"/>
+<rect x="71" y="74" width="9" height="9" rx="5" fill="#58ddbb" stroke="none"/>
+<text x="97" y="84" font-size="13" fill="#b1c4df" font-weight="400" text-anchor="start">demo   /   终端与输出</text>
+<rect x="31" y="93" width="509" height="31" rx="7" fill="#243c5e" stroke="none"/>
+<path d="M545 109h18" fill="none" stroke="#8fb7ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="573" y="115" font-size="15" fill="#b5d7ff" font-weight="600" text-anchor="start">启动脚本创建进程</text>
+<text x="42" y="115" font-size="16" fill="#ecf2ff" font-weight="400" text-anchor="start">10:00:00  start demo.jar</text>
+<rect x="31" y="129" width="509" height="31" rx="7" fill="#243c5e" stroke="none"/>
+<path d="M545 145h18" fill="none" stroke="#8fb7ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="573" y="151" font-size="15" fill="#b5d7ff" font-weight="600" text-anchor="start">脚本正常结束</text>
+<text x="42" y="151" font-size="16" fill="#ecf2ff" font-weight="400" text-anchor="start">10:00:01  exit 0</text>
+<rect x="31" y="165" width="509" height="31" rx="7" fill="#243c5e" stroke="none"/>
+<path d="M545 181h18" fill="none" stroke="#8fb7ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="573" y="187" font-size="15" fill="#b5d7ff" font-weight="600" text-anchor="start">应用仍在读取配置</text>
+<text x="42" y="187" font-size="16" fill="#ecf2ff" font-weight="400" text-anchor="start">10:00:03  loading configuration</text>
+<rect x="31" y="201" width="509" height="31" rx="7" fill="#243c5e" stroke="none"/>
+<path d="M545 217h18" fill="none" stroke="#8fb7ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="573" y="223" font-size="15" fill="#b5d7ff" font-weight="600" text-anchor="start">查看应用自己的错误日志</text>
+<text x="42" y="223" font-size="16" fill="#ffba91" font-weight="400" text-anchor="start">! 10:00:05  configuration missing</text>
+<rect x="31" y="237" width="509" height="31" rx="7" fill="#243c5e" stroke="none"/>
+<path d="M545 253h18" fill="none" stroke="#8fb7ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="573" y="259" font-size="15" fill="#b5d7ff" font-weight="600" text-anchor="start">再核对工作目录和配置路径</text>
+<text x="42" y="259" font-size="16" fill="#ecf2ff" font-weight="400" text-anchor="start">10:00:06  health check failed</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="288" viewBox="0 0 800 288" role="img" aria-labelledby="title desc">
+<title id="title">默认访问位置 · 三行配置共用一个账号</title>
+<desc id="desc">只能选一个默认路径。临时打开别的位置，点击对应行的「直接连接」。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="286" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">默认访问位置 · 三行配置共用一个账号</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="238" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="268" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">只能选一个默认路径。临时打开别的位置，点击对应行的「直接连接」。</text>
+<path d="M43 86v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="85" r="11" fill="#205bc7"/>
+<text x="43" y="90" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="69" y="91" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">默认路径</text>
+<rect x="235" y="65" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="91" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">/opt/demo</text>
+<text x="529" y="91" font-size="15" fill="#526782" font-weight="400" text-anchor="start">普通双击进入这里</text>
+<path d="M43 139v53" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="138" r="11" fill="#205bc7"/>
+<text x="43" y="143" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="69" y="144" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">日志入口</text>
+<rect x="235" y="118" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="144" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">/opt/demo/logs</text>
+<text x="529" y="144" font-size="15" fill="#526782" font-weight="400" text-anchor="start">该行开启执行命令</text>
+<circle cx="43" cy="191" r="11" fill="#08795f"/>
+<text x="43" y="196" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="69" y="197" font-size="16" fill="#192e4b" font-weight="700" text-anchor="start">收包入口</text>
+<rect x="235" y="171" width="275" height="40" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="249" y="197" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">/opt/demo/incoming</text>
+<text x="529" y="197" font-size="15" fill="#526782" font-weight="400" text-anchor="start">点这行的直接连接</text>
+</g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="381" viewBox="0 0 800 381" role="img" aria-labelledby="title desc">
+<title id="title">Win 命令 · 检查本机打包目录</title>
+<desc id="desc">改用 CMD 时把命令改为 dir target。这里读取的是本机文件。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="379" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">Win 命令 · 检查本机打包目录</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="331" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="361" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">改用 CMD 时把命令改为 dir target。这里读取的是本机文件。</text>
+<text x="28" y="91" font-size="16" fill="#192e4b" font-weight="600" text-anchor="start">工作目录</text>
+<rect x="180" y="68" width="285" height="35" rx="5" fill="#edf4ff" stroke="#78a7ed"/>
+<text x="191" y="91" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">D:\work\demo-test</text>
+<path d="M470 85h12" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497" cy="85" r="11" fill="#205bc7"/>
+<text x="497" y="90" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="516" y="91" font-size="15" fill="#526782" font-weight="400" text-anchor="start">选择包含 target 的目录</text>
+<text x="28" y="140" font-size="16" fill="#192e4b" font-weight="600" text-anchor="start">执行方式</text>
+<rect x="180" y="117" width="285" height="35" rx="5" fill="#fff" stroke="#d6dfec"/>
+<text x="191" y="140" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">命令</text>
+<path d="M470 134h12" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497" cy="134" r="11" fill="#205bc7"/>
+<text x="497" y="139" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="516" y="140" font-size="15" fill="#526782" font-weight="400" text-anchor="start">单行命令先用这种方式</text>
+<text x="28" y="189" font-size="16" fill="#192e4b" font-weight="600" text-anchor="start">解释器</text>
+<rect x="180" y="166" width="285" height="35" rx="5" fill="#fff" stroke="#d6dfec"/>
+<text x="191" y="189" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">PowerShell</text>
+<path d="M470 183h12" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497" cy="183" r="11" fill="#205bc7"/>
+<text x="497" y="188" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="516" y="189" font-size="15" fill="#526782" font-weight="400" text-anchor="start">决定下方命令的语法</text>
+<text x="28" y="238" font-size="16" fill="#192e4b" font-weight="600" text-anchor="start">执行命令</text>
+<rect x="180" y="215" width="285" height="35" rx="5" fill="#fff" stroke="#d6dfec"/>
+<text x="191" y="238" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">Get-ChildItem .\target</text>
+<path d="M470 232h12" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497" cy="232" r="11" fill="#205bc7"/>
+<text x="497" y="237" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="516" y="238" font-size="15" fill="#526782" font-weight="400" text-anchor="start">列出实际打包结果</text>
+<text x="28" y="287" font-size="16" fill="#192e4b" font-weight="600" text-anchor="start">超时（秒）</text>
+<rect x="180" y="264" width="285" height="35" rx="5" fill="#fff" stroke="#d6dfec"/>
+<text x="191" y="287" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">60</text>
+<path d="M470 281h12" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497" cy="281" r="11" fill="#205bc7"/>
+<text x="497" y="286" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="516" y="287" font-size="15" fill="#526782" font-weight="400" text-anchor="start">限制本次命令的等待时间</text>
+</g>
+</svg>

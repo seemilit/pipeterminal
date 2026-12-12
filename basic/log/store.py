@@ -11,6 +11,7 @@ from uuid import uuid4
 from common.i18n import ROWS, tr
 
 
+PREVIEW_LIMIT = 4 * 1024 * 1024
 SERVER_LOG_KINDS = {"shell": "连接记录", "sftp": "文件传输", "configuration": "配置操作"}
 _LEGACY_CONNECTION = next(row for row in ROWS if row[0] == "正在连接：{0}")
 _LEGACY_EVENT = re.compile(r"^\[[^\]\n]+\] \[([^\]\n]+)\] (.*)$")
@@ -140,16 +141,19 @@ class LogStore:
                 return self.read(identifier)
         raise ValueError(tr("日志路径必须位于日志目录内"))
 
-    def read(self, identifier: str, limit: int = 4 * 1024 * 1024) -> tuple[str, bool]:
+    def read(self, identifier: str, limit: int = PREVIEW_LIMIT) -> tuple[str, bool]:
+        return self.read_since(identifier, 0, limit)
+
+    def read_since(self, identifier: str, begin: int, limit: int = PREVIEW_LIMIT) -> tuple[str, bool]:
         with self.path_for(identifier).open("rb") as handle:
             size = handle.seek(0, 2)
-            start = max(0, size - limit)
+            start = max(begin, size - limit)
             handle.seek(start)
-            data = handle.read(limit)
-        if start:
+            data = handle.read(max(0, size - start))
+        if start > begin:
             while data and data[0] & 0xC0 == 0x80:
                 data = data[1:]
-        return data.decode("utf-8", errors="replace"), start > 0
+        return data.decode("utf-8", errors="replace"), start > begin
 
     def delete(self, identifier: str) -> None:
         self.path_for(identifier).unlink()

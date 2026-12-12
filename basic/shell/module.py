@@ -31,8 +31,8 @@ def create_page() -> QWidget:
     )
     page = ShellPage(ServerConfigStore(root / "conf" / "host"), root / "conf" / "known_hosts")
     themes = get_manager()
-    page.terminal.set_color_theme(themes.shell_palette)
-    themes.shell_theme_changed.connect(page.terminal.set_color_theme)
+    page.set_shell_theme(themes.shell_palette)
+    themes.shell_theme_changed.connect(page.set_shell_theme)
     return page
 
 

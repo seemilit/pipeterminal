@@ -11,9 +11,10 @@ from PySide6.QtWidgets import (
 )
 
 from common.qt.file_dialog import choose_directory
+from common.qt.icons import create_icon
 from common.i18n import tr
 from common.i18n.errors import error_message
-from common.i18n.widgets import QAction, QLabel, QPushButton
+from common.i18n.widgets import QAction, QLabel, QPushButton, QToolButton
 
 from .drag_drop import LocalTransferTree
 from .file_page import RemoteFilePage
@@ -154,6 +155,7 @@ class RemoteBrowser(QWidget):
         layout.addWidget(QLabel(tr("服务器文件")))
         navigation = QHBoxLayout()
         self.navigation_layout = navigation
+        self._navigation_icons = {}
         self.back_button = QPushButton("←")
         self.forward_button = QPushButton("→")
         self.back_button.setToolTip(tr("后退"))
@@ -170,18 +172,18 @@ class RemoteBrowser(QWidget):
         self.up.clicked.connect(lambda: self.request_directory(posixpath.dirname(self.directory.rstrip("/")) or "/"))
         self.path = RemotePathBar()
         self.path.path_requested.connect(self.request_directory)
-        self.refresh = QPushButton(tr("刷新"))
+        self.refresh = self.navigation_button("folder_refresh", tr("刷新"))
         self.refresh.clicked.connect(self.refresh_directory)
         navigation.addWidget(self.up)
         navigation.addWidget(self.path, 1)
         self.choose = None
         if allow_directory_picker:
-            self.choose = QPushButton(tr("选择目录"))
+            self.choose = self.navigation_button("folder_open", tr("选择目录"))
             self.choose.clicked.connect(lambda _checked=False: self.directory_selection_requested.emit())
             navigation.addWidget(self.choose)
         navigation.addWidget(self.refresh)
-        self.view_mode_button = QPushButton(tr(dict(FILE_VIEW_MODES)[self._view_mode]), self)
-        self.view_mode_button.setToolTip(tr("显示方式（Ctrl＋滚轮切换）"))
+        self.view_mode_button = self.navigation_button("file_view", tr(dict(FILE_VIEW_MODES)[self._view_mode]), menu=True)
+        self._update_view_label()
         view_menu = QMenu(self.view_mode_button)
         view_group = QActionGroup(view_menu)
         view_group.setExclusive(True)
@@ -276,6 +278,30 @@ class RemoteBrowser(QWidget):
     def go_forward(self) -> None:
         self._move_history(1)
 
+    def navigation_button(self, icon: str, label: str, *, menu: bool = False) -> QToolButton:
+        button = QToolButton(self)
+        button.setObjectName("directoryActionButton")
+        button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+        button.setFixedSize(36 if menu else 32, 30)
+        button.setText(label)
+        button.setToolTip(label)
+        button.setIcon(create_icon(icon))
+        if menu:
+            button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self._navigation_icons[button] = icon
+        return button
+
+    def changeEvent(self, event) -> None:
+        super().changeEvent(event)
+        if event.type() in {QEvent.Type.PaletteChange, QEvent.Type.StyleChange}:
+            for button, icon in getattr(self, "_navigation_icons", {}).items():
+                button.setIcon(create_icon(icon))
+
+    def _update_view_label(self) -> None:
+        label = tr(dict(FILE_VIEW_MODES)[self._view_mode])
+        self.view_mode_button.setText(label)
+        self.view_mode_button.setToolTip(label + "\n" + tr("显示方式（Ctrl＋滚轮切换）"))
+
     def set_compact_view(self, compact: bool) -> None:
         if self._compact == compact:
             return
@@ -298,7 +324,7 @@ class RemoteBrowser(QWidget):
         self._page.set_view_mode(mode)
         self.tree.setEnabled(self.ready)
         self._view_actions[mode].setChecked(True)
-        self.view_mode_button.setText(tr(labels[mode]))
+        self._update_view_label()
         self.tree_changed.emit(self.tree)
         if user_selected:
             self._save_view_mode()

@@ -51,6 +51,8 @@ class ThemePalette:
 
     @property
     def accent_text(self) -> str:
+        if self.id == "silver":
+            return "#081629"
         return self.background if self.dark else "#ffffff"
 
 
@@ -59,6 +61,11 @@ THEMES = {
         "white", "晨雾", False,
         "#f5f5f5", "#ffffff", "#fafafa", "#1f1f1f", "#666666",
         "#e5e5e5", "#f5f5f5", "#1677ff", "#e6f4ff", "#0958d9",
+    ),
+    "silver": ThemePalette(
+        "silver", "银霜", False,
+        "#f0f3f8", "#ffffff", "#e1e4ea", "#151e32", "#606d81",
+        "#cbd2dd", "#d9dfe8", "#008cff", "#cbced5", "#151e32",
     ),
     "nord": ThemePalette(
         "nord", "北境", True,

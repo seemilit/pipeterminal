@@ -13,6 +13,8 @@
 
 *Ejemplo de despliegue de Java en el editor de la versión v0.0.31. Las flechas indican el orden de ejecución.*
 
+## [Manual y diagramas en chino](docs/guide/README.md) · [Flujos](docs/guide/workflows.md) · [Pasos](docs/guide/nodes.md) · [Hosts](docs/guide/hosts.md) · [Ajustes](docs/guide/settings.md) · [Solución de problemas](docs/guide/troubleshooting.md)
+
 ## Descarga e instalación
 
 Elige un paquete para Windows x64 entre los archivos adjuntos de la versión.
@@ -26,45 +28,79 @@ Los archivos **Source code** de GitHub contienen el código fuente.
 
 ## Inicio rápido
 
+**Prueba un flujo local** · Crea un flujo, arrastra **Espera** al lienzo y conecta **Inicio → Espera**. Elige 3 segundos y pulsa **Ejecutar**. Se abrirá la pestaña de ejecución. No necesitas servidor, Git ni Maven.
+
+![Prueba un flujo local](docs/images/guide/first-run.svg)
+
 **Conectar a un servidor** · Abre **Hosts**, pulsa **＋** e introduce la dirección, el puerto SSH, el usuario y las credenciales. Guarda el host y haz doble clic para abrir la terminal. En la primera conexión, verifica la huella SSH con el administrador. Desde **Transferencia de archivos** puedes subir o descargar archivos. [Guía de SFTP (en chino)](docs/sftp.md).
+
+Abre primero la carpeta de destino. Para subir archivos, elige la carpeta remota de la derecha. Para descargarlos, elige la carpeta local de la izquierda.
+
+![Transferencia de archivos con el equipo local a la izquierda y el remoto a la derecha](docs/images/guide/sftp.svg)
 
 ## Guía visual de funciones
 
-### Añadir y conectar pasos
+<details>
+<summary>Añadir y conectar pasos</summary>
 
 Arrastra módulos al lienzo o usa **Añadir paso**. Arrastra desde el conector de un nodo hasta el siguiente para definir el orden. Hay pasos para actualizar código con Git, hacer commits y push, combinar ramas, empaquetar con Maven, subir JAR, archivos o carpetas, ejecutar comandos y scripts de Windows o Linux, abrir una terminal remota, esperar y comprobar el estado del servicio.
 
 ![Diagrama de la interfaz · Añadir y conectar pasos](docs/images/pipeterminal-add-step.svg)
 
-### Configurar los parámetros
+Pulsa **＋** en una conexión para insertar un paso. Para desplegar en dos hosts, crea dos ramas tras la compilación y únelas donde deban terminar ambas antes de continuar.
+
+![Añadir y conectar pasos](docs/images/guide/join.svg)
+
+</details>
+
+<details>
+<summary>Configurar los parámetros</summary>
 
 Selecciona un nodo y abre el panel de parámetros. Para Maven, indica la carpeta que contiene `pom.xml` y el nombre del artefacto. En la subida del JAR, elige el artefacto, el host y el destino. Puedes dar a cada nodo un nombre fácil de identificar.
 
 ![Diagrama de la interfaz · Configurar los parámetros](docs/images/pipeterminal-node-parameters.svg)
 
-### Configurar comandos y scripts
+</details>
+
+<details>
+<summary>Configurar comandos y scripts</summary>
 
 Usa un paso de Windows para tareas locales y uno de Linux para tareas remotas. Elige el modo y el intérprete y, si hace falta, indica el directorio de trabajo, los argumentos y el tiempo de espera. Para Linux también debes seleccionar un host guardado. El ejemplo solo muestra un mensaje y el directorio actual.
 
 ![Diagrama de la interfaz · Configurar comandos y scripts](docs/images/pipeterminal-script.svg)
 
-### Conectar un host y transferir archivos
+</details>
+
+<details>
+<summary>Conectar un host y transferir archivos</summary>
 
 Guarda la dirección, el puerto SSH, el usuario y el método de autenticación. Haz doble clic en el host para conectarte. La cabecera de la terminal muestra el estado. Puedes guardar directorios habituales y definir uno por defecto. Usa la vista de transferencia para subir o descargar archivos y ver el progreso.
 
 ![Diagrama de la interfaz · Conectar un host y transferir archivos](docs/images/pipeterminal-host-connection.svg)
 
-### Consultar el estado de la ejecución
+</details>
+
+<details>
+<summary>Consultar el estado de la ejecución</summary>
 
 Pulsa **Ejecutar** en el editor para empezar. La vista de ejecución muestra el progreso y el estado de cada paso. Selecciona un nodo o usa el filtro de salida para consultar su registro. Puedes detener la ejecución y consultar ejecuciones anteriores en el historial.
 
 ![Diagrama de la interfaz · Consultar el estado de la ejecución](docs/images/pipeterminal-workflow-run.svg)
 
-### Cambiar el tema
+Haz clic en una zona vacía del lienzo para volver a ver toda la salida. Arrastra la pestaña de la terminal al borde derecho de la vista de ejecución para ver el progreso junto al registro del servicio.
 
-En los ajustes de tema de la barra lateral, elige por separado el aspecto de la interfaz y el de Shell. Revisa las vistas previas y guarda los cambios.
+![Consultar el estado de la ejecución](docs/images/guide/panes.svg)
 
-![Diagrama de la interfaz · Cambiar el tema](docs/images/pipeterminal-themes.svg)
+</details>
+
+<details>
+<summary>Cambiar el tema</summary>
+
+Pulsa el engranaje y abre **Ajustes → Apariencia**. Elige los temas de la interfaz y de Shell por separado, revisa la vista previa y guarda los cambios.
+
+![Cambiar el tema](docs/images/guide/shell-theme.svg)
+
+</details>
 
 ## Ejemplo · Desplegar un servicio Java
 
@@ -75,7 +111,7 @@ Crea un flujo nuevo y conecta estos cuatro pasos en orden desde **Inicio**.
 | Paso | Módulo | Configuración |
 | --- | --- | --- |
 | 1. Compilar la aplicación Java | **Compilación → Empaquetado Maven** | Selecciona el directorio que contiene `pom.xml` y pon un nombre al artefacto, por ejemplo `demo-app`. |
-| 2. Subir el JAR | **Subida de archivos → Paquete JAR** | Selecciona el artefacto, el servidor de pruebas y el directorio de destino, como `/tmp/demo-app`. Activa la creación automática del directorio si hace falta. |
+| 2. Subir el JAR | **Subida de archivos → Paquete JAR** | Selecciona el artefacto, el servidor de pruebas y el directorio de destino, como `/opt/demo/incoming`. Activa la creación automática del directorio si hace falta. |
 | 3. Ejecutar el script de despliegue | **Comandos y scripts → Comandos/scripts de Linux** | En el mismo servidor, indica el directorio de trabajo y el comando que inicia el script. El script usa el JAR subido en el paso 2. |
 | 4. Comprobar que el servicio responde | **Control de flujo → Comprobación de salud** | Ejecuta la comprobación en el mismo servidor. Un código de salida de 0 indica éxito. Puedes ajustar el intervalo, la espera máxima y el número de éxitos consecutivos. |
 

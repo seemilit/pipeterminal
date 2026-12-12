@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="314" viewBox="0 0 800 314" role="img" aria-labelledby="title desc">
+<title id="title">执行输出 · 从单个步骤回到全部</title>
+<desc id="desc">也可以在输出区的步骤下拉框里选择「全部步骤」。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="312" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">执行输出 · 从单个步骤回到全部</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="264" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="294" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">也可以在输出区的步骤下拉框里选择「全部步骤」。</text>
+<rect x="24" y="60" width="367" height="187" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="43" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">点击「上传 JAR 包」</text>
+<rect x="32" y="101" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="44" y="123" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">执行输出    第 2 步</text>
+<path d="M361 113l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="157" font-size="15" fill="#526782" font-weight="400" text-anchor="start">开始上传 demo.jar</text>
+<text x="44" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">上传完成 /opt/demo</text>
+<rect x="407" y="60" width="367" height="187" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="426" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">点击画布空白处</text>
+<rect x="415" y="101" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="427" y="123" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">执行输出    全部步骤</text>
+<path d="M744 113l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427" y="157" font-size="15" fill="#526782" font-weight="400" text-anchor="start">第 1 步   Maven 打包</text>
+<text x="427" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">第 2 步   上传 JAR 包</text>
+<text x="427" y="225" font-size="15" fill="#526782" font-weight="400" text-anchor="start">第 3 步   健康检查</text>
+</g>
+</svg>

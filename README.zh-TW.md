@@ -13,6 +13,8 @@
 
 *v0.0.31 的 Java 服務部署範例。箭頭表示執行順序。*
 
+## [簡體中文手冊與圖解](docs/guide/README.md) · [流程](docs/guide/workflows.md) · [節點](docs/guide/nodes.md) · [主機](docs/guide/hosts.md) · [設定](docs/guide/settings.md) · [疑難排解](docs/guide/troubleshooting.md)
+
 ## 下載與安裝
 
 在發行頁的附件中選一種 Windows x64 套件。
@@ -26,45 +28,79 @@ GitHub 的 **Source code** 附件是原始碼壓縮檔。
 
 ## 快速上手
 
+**先在本機試跑** · 建立流程，把「等待」拖到畫布，連接 **開始 → 等待**。設為 3 秒後點選 **執行**，執行頁會自動開啟。無需伺服器、Git 或 Maven。
+
+![先在本機試跑](docs/images/guide/first-run.svg)
+
 **連線到伺服器** · 開啟 **主機**，點選 **＋**，填入伺服器位址、SSH 連接埠、使用者名稱和登入憑證。儲存後按兩下主機即可開啟終端機。首次連線時，請向管理員確認 SSH 主機指紋。在終端機點選 **檔案傳輸** 即可上傳或下載。 [SFTP 使用說明（簡體中文）](docs/sftp.md)。
+
+先開啟目的資料夾。上傳時在右側選遠端目錄，下載時在左側選本機目錄。
+
+![檔案傳輸，左側為本機，右側為遠端](docs/images/guide/sftp.svg)
 
 ## 功能圖解
 
-### 新增與連接步驟
+<details>
+<summary>新增與連接步驟</summary>
 
 在「流程」建立項目，從模組庫拖曳模組到畫布，也可使用「新增流程」選單。從步驟的連接端點拖到下一步可設定執行順序。常用模組包括 Git 拉取、提交推送與分支合併、Maven 打包、上傳 JAR／檔案／資料夾、Windows 與 Linux 指令或指令碼，以及喚醒伺服器、等待和健康檢查。
 
 ![介面示意 · 新增與連接步驟](docs/images/pipeterminal-add-step.svg)
 
-### 設定步驟參數
+點選連線上的 **＋** 即可插入步驟。若要部署到兩台主機，可在建置後分支，再將兩條路徑匯合，等兩邊完成再繼續。
+
+![新增與連接步驟](docs/images/guide/join.svg)
+
+</details>
+
+<details>
+<summary>設定步驟參數</summary>
 
 選取畫布上的步驟並開啟參數窗。Maven 步驟指定含有 `pom.xml` 的專案目錄與產物名稱，JAR 上傳步驟則選擇產物、主機與目標目錄。可以為各步驟命名，方便查看執行狀態。
 
 ![介面示意 · 設定步驟參數](docs/images/pipeterminal-node-parameters.svg)
 
-### 設定命令與指令碼
+</details>
+
+<details>
+<summary>設定命令與指令碼</summary>
 
 本機操作使用 Windows 命令／指令碼，遠端操作使用 Linux 命令／指令碼。選擇執行方式和解譯器，依需要填寫工作目錄、參數及逾時。遠端步驟還要指定已儲存的主機。圖中範例只輸出文字與目前目錄。
 
 ![介面示意 · 設定命令與指令碼](docs/images/pipeterminal-script.svg)
 
-### 連線到主機與傳輸檔案
+</details>
+
+<details>
+<summary>連線到主機與傳輸檔案</summary>
 
 新增主機時，填寫位址、SSH 連接埠、使用者名稱及認證方式。儲存後按兩下主機開啟終端機，頂端會顯示連線狀態。也可儲存常用與預設目錄，透過「檔案傳輸」上傳或下載並查看進度。
 
 ![介面示意 · 連線到主機與傳輸檔案](docs/images/pipeterminal-host-connection.svg)
 
-### 查看流程執行狀態
+</details>
+
+<details>
+<summary>查看流程執行狀態</summary>
 
 在編輯頁點選「執行」來啟動流程。執行頁顯示進度和各步驟狀態。選取步驟或使用輸出篩選器可查看個別記錄。執行時可以停止，歷次執行可從「執行記錄」查看。
 
 ![介面示意 · 查看流程執行狀態](docs/images/pipeterminal-workflow-run.svg)
 
-### 切換主題
+點選畫布空白處可查看全部輸出。將終端機分頁拖到執行頁右側，就能並排查看服務日誌與執行進度。
 
-從側欄開啟主題設定，分別選擇主介面和 Shell 主題。查看兩種預覽後儲存。
+![查看流程執行狀態](docs/images/guide/panes.svg)
 
-![介面示意 · 切換主題](docs/images/pipeterminal-themes.svg)
+</details>
+
+<details>
+<summary>切換主題</summary>
+
+從齒輪開啟 **設定 → 外觀**，分別選擇主介面與 Shell 主題，確認預覽後儲存。
+
+![切換主題](docs/images/guide/shell-theme.svg)
+
+</details>
 
 ## 範例 · 部署 Java 服務
 
@@ -75,7 +111,7 @@ GitHub 的 **Source code** 附件是原始碼壓縮檔。
 | 步驟 | 模組 | 設定 |
 | --- | --- | --- |
 | 1. 建置 Java 應用程式 | **建置 → Maven 打包** | 選擇包含 `pom.xml` 的專案目錄，為產物命名，例如 `demo-app`。 |
-| 2. 上傳 JAR | **檔案上傳 → JAR 套件** | 選擇產物、測試伺服器與上傳目錄，例如 `/tmp/demo-app`。需要時開啟自動建立目錄。 |
+| 2. 上傳 JAR | **檔案上傳 → JAR 套件** | 選擇產物、測試伺服器與上傳目錄，例如 `/opt/demo/incoming`。需要時開啟自動建立目錄。 |
 | 3. 執行部署指令碼 | **命令與指令碼 → Linux 命令/指令碼** | 在同一台伺服器設定工作目錄和啟動指令。指令碼需使用第 2 步上傳的 JAR。 |
 | 4. 確認服務就緒 | **流程控制 → 健康檢查** | 在同一台伺服器執行檢查指令。結束碼為 0 表示通過，可設定檢查間隔、最長等待時間與連續成功次數。 |
 

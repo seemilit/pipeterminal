@@ -3,19 +3,21 @@
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QSignalBlocker, Qt, QTimer, Signal
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QMessageBox, QSplitter, QVBoxLayout, QWidget
+from PySide6.QtGui import QColor
+from PySide6.QtWidgets import QComboBox, QFrame, QHBoxLayout, QMenu, QMessageBox, QSplitter, QVBoxLayout, QWidget
 
 from basic.connection.api import ServerConfigStore
 from basic.terminal.api import NativeTerminalWidget
 from basic.terminal.palettes import DEFAULT_SHELL_THEME, SHELL_THEMES
 from common.i18n import tr
 from common.licensing.prompt import prompt_activation
-from common.i18n.widgets import QLabel, QLineEdit, QPushButton
+from common.i18n.widgets import QLabel, QLineEdit, QPushButton, QToolButton
+from common.qt.icons import create_icon
 from common.qt.module_page import ModulePage
 
 from .profile import ShellProfile
 from .session import SSHSession
-from .preferences import ShellPreferences
+from .preferences import FILE_PANEL_POSITIONS, ShellPreferences
 from .search_bar import TerminalSearchBar
 
 from common.i18n.errors import error_message
@@ -45,7 +47,7 @@ class ShellPage(ModulePage):
         self._focus_file_sizes = None
         self._monitor = None
         self._monitor_width = 275
-        self._preferences = ShellPreferences(known_hosts.with_name("settings.json"))
+        self._preferences = ShellPreferences.for_path(known_hosts.with_name("settings.json"))
         self._monitor_visible = self._preferences.read_monitor_visible()
         self._sftp_factory = None
         self._sftp_windows = None
@@ -54,6 +56,7 @@ class ShellPage(ModulePage):
         self._transfer_popups = []
         self._transfer_tasks_dialog = None
         self._file_panel_open = False
+        self._command_icon_color = None
         self._path_navigation = None
         self._terminal_metadata = None
         self._directory_cache_manager = None
@@ -107,23 +110,54 @@ class ShellPage(ModulePage):
         self.status = QLabel(tr("未连接"))
         status_layout.addWidget(self.status)
         header_layout.addWidget(self.connection_status)
-        self.monitor_button = QPushButton(tr("隐藏状态栏") if self._monitor_visible else tr("显示状态栏"))
+        self.monitor_button = QToolButton()
         self.monitor_button.clicked.connect(self._toggle_monitor_visibility)
         header_layout.addWidget(self.monitor_button)
         header_layout.addStretch(1)
         self.disconnect_button = QPushButton(tr("断开"))
-        self.file_transfer_button = QPushButton(tr("文件传输"))
-        self.transfer_tasks_button = QPushButton(tr("传输列表"))
+        self.file_transfer_button = QToolButton()
+        self.transfer_tasks_button = QToolButton()
+        self.search_button = QToolButton()
+        self.send_button = QToolButton()
+        self.interrupt_button = QToolButton()
+        self.clear_button = QToolButton()
+        self.file_panel_button = QToolButton()
+        self.directory_protection_button = QToolButton()
+        self.log_button = QToolButton()
+        for button, label in (
+            (self.monitor_button, tr("隐藏状态栏") if self._monitor_visible else tr("显示状态栏")),
+            (self.send_button, tr("发送")),
+            (self.interrupt_button, tr("中断")),
+            (self.clear_button, tr("清屏")),
+            (self.file_panel_button, tr("展开服务器文件管理")),
+            (self.directory_protection_button, tr("目录保护")),
+            (self.file_transfer_button, tr("文件传输")),
+            (self.transfer_tasks_button, tr("传输列表")),
+            (self.search_button, tr("查找")),
+            (self.log_button, tr("日志")),
+        ):
+            button.setObjectName("directoryActionButton")
+            button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+            button.setFixedSize(32, 30)
+            button.setText(label)
+            button.setToolTip(label)
+        self._refresh_shell_icons()
+        self._download_ids = set()
+        self._download_dot = QWidget(self.transfer_tasks_button)
+        self._download_dot.setFixedSize(8, 8)
+        self._download_dot.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self._download_dot.setStyleSheet("background: #22c55e; border: none; border-radius: 4px;")
+        self._download_dot.hide()
+        dot_layout = QHBoxLayout(self.transfer_tasks_button)
+        dot_layout.setContentsMargins(0, 2, 2, 0)
+        dot_layout.addWidget(self._download_dot, 0, Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
         self.file_transfer_button.clicked.connect(self._open_file_transfer)
         self.transfer_tasks_button.clicked.connect(self._open_transfer_tasks)
-        self.log_button = QPushButton(tr("日志"))
         self.log_button.clicked.connect(self._open_log)
-        self.search_button = QPushButton(tr("查找"))
         self.search_button.setToolTip(tr("查找终端内容（Ctrl+F）"))
         self.search_button.clicked.connect(lambda: self.search_bar.open_search())
         for button in (self.file_transfer_button, self.transfer_tasks_button):
             button.setEnabled(False)
-            button.setToolTip(tr("文件传输功能将在后续版本提供"))
         self.close_button = QPushButton(tr("关闭标签"))
         self.close_button.clicked.connect(self._request_close)
         for button in (
@@ -161,38 +195,41 @@ class ShellPage(ModulePage):
         terminal_font = self.terminal.font()
         terminal_font.setPointSize(10)
         self.terminal.setFont(terminal_font)
-        self.terminal.set_color_theme(SHELL_THEMES[DEFAULT_SHELL_THEME])
         self.search_bar = TerminalSearchBar(self.terminal, self)
         terminal_layout.addWidget(self.search_bar)
         terminal_layout.addWidget(self.terminal, 1)
         command_bar = self.command_bar = QWidget()
         command_bar.setObjectName("shellCommandBar")
-        command_layout = QHBoxLayout(command_bar)
+        row = QHBoxLayout(command_bar)
+        row.setContentsMargins(8, 4, 8, 10)
+        strip = QFrame(command_bar)
+        strip.setObjectName("shellCommandStrip")
+        strip.setMaximumWidth(1200)
+        row.addStretch(1)
+        row.addWidget(strip, 24)
+        row.addStretch(1)
+        command_layout = QHBoxLayout(strip)
         self.command_layout = command_layout
-        command_layout.setContentsMargins(4, 5, 4, 5)
-        command_layout.setSpacing(0)
-        command_layout.addWidget(QLabel(tr("命令：")))
+        command_layout.setContentsMargins(12, 2, 5, 2)
+        command_layout.setSpacing(1)
         self.command_entry = QLineEdit()
+        self.command_entry.setPlaceholderText(tr("输入命令，按 Enter 发送"))
         self.command_entry.installEventFilter(self)
         self.terminal.installEventFilter(self)
         self.command_entry.returnPressed.connect(self._send_command)
         command_layout.addWidget(self.command_entry, 1)
-        self.send_button = QPushButton(tr("发送"))
         self.send_button.clicked.connect(self._send_command)
-        self.interrupt_button = QPushButton(tr("中断"))
         self.interrupt_button.clicked.connect(self._interrupt)
-        self.clear_button = QPushButton(tr("清屏"))
         self.clear_button.clicked.connect(self.terminal.clear)
-        self.directory_protection_button = QPushButton(tr("目录保护"))
         self.directory_protection_button.clicked.connect(self._manage_directory_protection)
-        for button in (self.send_button, self.interrupt_button, self.clear_button, self.directory_protection_button):
+        for button in (self.send_button, self.interrupt_button, self.clear_button, self.directory_protection_button, self.file_panel_button):
+            button.setFixedSize(26, 26)
             command_layout.addWidget(button)
-        self.file_panel_button = QPushButton("▲")
-        self.file_panel_button.setFixedWidth(32)
-        self.file_panel_button.setToolTip(tr("文件"))
         self.file_panel_button.clicked.connect(self._toggle_file_panel)
-        command_layout.addWidget(self.file_panel_button)
+        self._apply_file_panel_position(self._preferences.read_file_panel_position())
+        self._preferences.file_panel_position_changed.connect(self._apply_file_panel_position)
         terminal_layout.addWidget(command_bar)
+        self.set_shell_theme(SHELL_THEMES[DEFAULT_SHELL_THEME])
         self._focus_status_bar = QWidget()
         self._focus_status_bar.setObjectName("applicationStatusBar")
         self._focus_status_layout = QHBoxLayout(self._focus_status_bar)
@@ -487,7 +524,7 @@ class ShellPage(ModulePage):
 
     def _apply_monitor_visibility(self) -> None:
         visible = self._focus_monitor_visible if self._workspace_focused else self._monitor_visible
-        self.monitor_button.setText(tr("隐藏状态栏") if visible else tr("显示状态栏"))
+        self._update_monitor_icon(visible)
         if visible and self.isVisible():
             self._ensure_monitor()
         if self._monitor is not None:
@@ -609,6 +646,8 @@ class ShellPage(ModulePage):
         if self._command_policy is not None:
             self._command_policy.handle_input(b"\x03")
         if self.session.send(b"\x03"):
+            self.terminal.clear_selection()
+            self.terminal.scroll_to_bottom()
             self.terminal.focus_terminal()
 
     def _handle_connection_action(self) -> None:
@@ -649,7 +688,9 @@ class ShellPage(ModulePage):
                 self._log_writer = self._log_service.open_session("shell", profile.name, resource=profile.name)
                 self._last_log_writer = self._log_writer
                 self.log_button.setText(tr("日志"))
-                self.log_button.setToolTip("")
+                self.log_button.setToolTip(tr("日志"))
+                self.log_button.setProperty("writeFailed", False)
+                self.log_button.setIcon(create_icon("log"))
                 self._log_writer.event("connection", tr("正在连接：{0}", profile.name))
                 configuration = profile.configuration
                 self._log_writer.event("target", f"{configuration.username}@{configuration.ip_address}:{configuration.port}")
@@ -738,9 +779,6 @@ class ShellPage(ModulePage):
         self.transfer_tasks_button.setEnabled(
             self._transfer_dialog is not None or (connected and self._sftp_factory is not None)
         )
-        if self._sftp_factory is not None:
-            self.file_transfer_button.setToolTip("")
-            self.transfer_tasks_button.setToolTip("")
         for control in (self.command_entry, self.send_button, self.interrupt_button):
             control.setEnabled(connected)
         self._update_target()
@@ -794,6 +832,24 @@ class ShellPage(ModulePage):
                 dialog.workspace.remote.bind_shell_navigation(lambda: self._path_navigation.file_actions_allowed)
                 dialog.workspace.remote.shell_entry_requested.connect(self._path_navigation.activate_entry)
             self._transfer_dialog = dialog
+            controller = dialog.workspace.transfer_controller
+            controller.task_changed.connect(self._update_download_dot)
+            for task in controller.get_tasks():
+                self._update_download_dot(task)
+            dialog.workspace.tabs.setTabBarAutoHide(True)
+            remote = dialog.workspace.remote
+            position_button = remote.navigation_button("file_layout", tr("布局"), menu=True)
+            menu = QMenu(position_button)
+            for position, label in FILE_PANEL_POSITIONS.items():
+                action = menu.addAction(tr(label))
+                action.setData(position)
+                action.setCheckable(True)
+            menu.aboutToShow.connect(self._refresh_layout_menu)
+            menu.triggered.connect(self._save_file_panel_position)
+            position_button.setMenu(menu)
+            navigation = remote.navigation_layout
+            navigation.insertWidget(navigation.indexOf(remote.view_mode_button) + 1, position_button)
+            self._update_file_panel_arrow()
             self._update_controls()
         return self._transfer_dialog
 
@@ -856,6 +912,15 @@ class ShellPage(ModulePage):
         dialog.deleteLater()
         if not self._transfer_popups:
             self.transfer_views_closed.emit()
+
+    def _update_download_dot(self, task) -> None:
+        if task.direction != "download":
+            return
+        if task.state in {"waiting", "running", "cancelling"}:
+            self._download_ids.add(task.id)
+        else:
+            self._download_ids.discard(task.id)
+        self._download_dot.setVisible(bool(self._download_ids))
 
     def _ensure_transfer_tasks_dialog(self):
         source = self._ensure_transfer_dialog()
@@ -935,19 +1000,76 @@ class ShellPage(ModulePage):
         opened = self._file_panel_open and not dialog.workspace.isHidden()
         if self.terminal_file_splitter.indexOf(dialog.workspace) < 0:
             workspace = dialog.embed_files(self.terminal_file_splitter)
-            self.terminal_file_splitter.addWidget(workspace)
+            self.terminal_file_splitter.insertWidget(self._file_panel_index(), workspace)
         else:
             dialog.workspace.show_files()
             dialog.workspace.show()
             self._set_file_panel_state(True)
         if not opened:
-            self.terminal_file_splitter.setSizes([
-                max(120, self.terminal_file_splitter.height() - 260), 260,
-            ])
+            self.terminal_file_splitter.setSizes(self._initial_file_sizes())
+
+    def _file_panel_index(self):
+        return 0 if self._file_panel_position in ("left", "top") else 1
+
+    def _initial_file_sizes(self):
+        splitter = self.terminal_file_splitter
+        if splitter.orientation() == Qt.Orientation.Horizontal:
+            width = splitter.width()
+            panel = min(480, max(240, width * 2 // 5))
+            total = width
+        else:
+            total, panel = splitter.height(), 260
+        terminal = max(120, total - panel)
+        return [panel, terminal] if self._file_panel_index() == 0 else [terminal, panel]
+
+    def _refresh_layout_menu(self):
+        for action in self.sender().actions():
+            action.setText(tr(FILE_PANEL_POSITIONS[action.data()]))
+            action.setChecked(action.data() == self._file_panel_position)
+
+    def _save_file_panel_position(self, action):
+        if action.data() == self._file_panel_position:
+            return
+        try:
+            self._preferences.save_file_panel_position(action.data())
+        except (OSError, ValueError) as error:
+            QMessageBox.warning(self, tr("保存失败"), tr("操作失败：{0}", error_message(error)))
+
+    def _apply_file_panel_position(self, position):
+        self._file_panel_position = position
+        orientation = Qt.Orientation.Horizontal if position in ("left", "right") else Qt.Orientation.Vertical
+        splitter = self.terminal_file_splitter
+        changed_axis = splitter.orientation() != orientation
+        sizes = self._focus_file_sizes or splitter.sizes()
+        if changed_axis:
+            splitter.setOrientation(orientation)
+        workspace = self._transfer_dialog.workspace if self._transfer_dialog is not None else None
+        if workspace is not None and splitter.indexOf(workspace) >= 0:
+            index = self._file_panel_index()
+            if splitter.indexOf(workspace) != index:
+                splitter.insertWidget(index, workspace)
+                sizes = sizes[::-1]
+            if changed_axis:
+                sizes = self._initial_file_sizes()
+            if self._focus_file_sizes is not None:
+                self._focus_file_sizes = sizes
+            elif self._file_panel_open:
+                splitter.setSizes(sizes)
+                QTimer.singleShot(0, self.terminal.fit)
+        self._update_file_panel_arrow()
+
+    def _update_file_panel_arrow(self):
+        direction = self._file_panel_position
+        if not self._file_panel_open:
+            direction = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}[direction]
+        self.file_panel_button.setIcon(create_icon(f"chevron_{direction}", self._command_icon_color))
+        label = tr("收起服务器文件管理") if self._file_panel_open else tr("展开服务器文件管理")
+        self.file_panel_button.setText(label)
+        self.file_panel_button.setToolTip(label)
 
     def _set_file_panel_state(self, opened: bool) -> None:
         self._file_panel_open = opened
-        self.file_panel_button.setText("▼" if opened else "▲")
+        self._update_file_panel_arrow()
         self._update_controls()
         QTimer.singleShot(0, self.terminal.fit)
 
@@ -984,6 +1106,8 @@ class ShellPage(ModulePage):
     def _log_write_failed(self, path, message: str) -> None:
         if self._last_log_writer is not None and path == self._last_log_writer.path:
             self.log_button.setText(tr("日志（异常）"))
+            self.log_button.setProperty("writeFailed", True)
+            self.log_button.setIcon(create_icon("log", "#ef4444"))
             self.log_button.setToolTip(tr("日志写入失败：{0}", message))
 
     def _confirm_host_key(self, request) -> None:
@@ -996,8 +1120,52 @@ class ShellPage(ModulePage):
             ) == QMessageBox.StandardButton.Yes
         request.completed.set()
 
+    def _update_monitor_icon(self, visible: bool) -> None:
+        label = tr("隐藏状态栏") if visible else tr("显示状态栏")
+        self.monitor_button.setText(label)
+        self.monitor_button.setToolTip(label)
+        self.monitor_button.setIcon(create_icon("monitor_hide" if visible else "monitor_show"))
+
+    def set_shell_theme(self, theme) -> None:
+        self.terminal.set_color_theme(theme)
+        background = QColor(theme.background).getRgb()[:3]
+        foreground = QColor(theme.foreground).getRgb()[:3]
+        muted = [round(base * 0.32 + text * 0.68) for base, text in zip(background, foreground)]
+        self._command_icon_color = QColor(*muted).name()
+        rgb = ", ".join(map(str, foreground))
+        self.command_bar.setStyleSheet(f"""
+            QWidget#shellCommandBar {{ background: {theme.background}; }}
+            QFrame#shellCommandStrip {{ background: rgba({rgb}, 18); border: none; border-radius: 10px; }}
+            QFrame#shellCommandStrip QLineEdit {{
+                background: transparent; border: none; padding: 0; color: {theme.foreground};
+                selection-background-color: {theme.selection}; selection-color: {theme.selection_text};
+            }}
+            QFrame#shellCommandStrip QToolButton#directoryActionButton {{
+                background: transparent; border: none; padding: 0; border-radius: 6px;
+            }}
+            QFrame#shellCommandStrip QToolButton#directoryActionButton:hover:enabled,
+            QFrame#shellCommandStrip QToolButton#directoryActionButton:focus {{ background: rgba({rgb}, 32); }}
+            QFrame#shellCommandStrip QToolButton#directoryActionButton:pressed {{ background: rgba({rgb}, 52); }}
+        """)
+        self._refresh_shell_icons()
+
+    def _refresh_shell_icons(self) -> None:
+        self._update_monitor_icon(self._focus_monitor_visible if self._workspace_focused else self._monitor_visible)
+        self.send_button.setIcon(create_icon("shell_send", self._command_icon_color))
+        self.interrupt_button.setIcon(create_icon("shell_interrupt", self._command_icon_color))
+        self.clear_button.setIcon(create_icon("shell_clear", self._command_icon_color))
+        if hasattr(self, "_file_panel_position"):
+            self._update_file_panel_arrow()
+        self.directory_protection_button.setIcon(create_icon("shell_protection", self._command_icon_color))
+        self.file_transfer_button.setIcon(create_icon("shell_transfer"))
+        self.transfer_tasks_button.setIcon(create_icon("shell_transfers"))
+        self.search_button.setIcon(create_icon("shell_search"))
+        self.log_button.setIcon(create_icon("log", "#ef4444" if self.log_button.property("writeFailed") else None))
+
     def changeEvent(self, event) -> None:
         super().changeEvent(event)
+        if event.type() in {QEvent.Type.PaletteChange, QEvent.Type.StyleChange} and hasattr(self, "log_button"):
+            self._refresh_shell_icons()
         if event.type() == QEvent.Type.LanguageChange and hasattr(self, "paths") and self.paths.count():
             self.paths.setItemText(0, tr("登录目录"))
 

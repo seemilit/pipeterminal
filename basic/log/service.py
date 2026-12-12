@@ -21,7 +21,7 @@ class LogService(QObject):
         self._writers: list[LogWriter] = []
         self._producers: list[Callable[[], None]] = []
         self._daily_writers: dict[tuple[str, str | None, str], LogWriter] = {}
-        self._viewers: dict[str, object] = {}
+        self._viewers: dict[tuple[str, bool], object] = {}
         QApplication.instance().aboutToQuit.connect(self.shutdown)
 
     def register_producer(self, stop: Callable[[], None]) -> None:
@@ -59,6 +59,9 @@ class LogService(QObject):
 
     def open_viewer(self, path: Path, parent=None) -> None:
         """GUI-thread entry point for one pinned, automatically refreshed log."""
+        self._show_viewer(path, parent)
+
+    def _show_viewer(self, path, parent, marks=None):
         from PySide6.QtCore import Qt
         from PySide6.QtGui import QKeySequence, QShortcut
         from PySide6.QtWidgets import QVBoxLayout
@@ -68,10 +71,12 @@ class LogService(QObject):
 
         identifier = path.resolve().relative_to(self.store.directory).as_posix()
         self.store.path_for(identifier)
-        dialog = self._viewers.get(identifier)
+        key = (identifier, marks is not None)
+        dialog = self._viewers.get(key)
         if dialog is None:
             dialog = QDialog(parent)
-            dialog.setWindowTitle(tr("会话日志：{0}", server_log_title(identifier)))
+            title = tr("会话日志：{0}", server_log_title(identifier))
+            dialog.setWindowTitle(title if marks is None else tr("打点日志") + " · " + title)
             dialog.setWindowFlag(Qt.WindowType.MSWindowsFixedSizeDialogHint, False)
             dialog.setWindowFlag(Qt.WindowType.WindowMaximizeButtonHint)
             dialog.setSizeGripEnabled(True)
@@ -80,8 +85,22 @@ class LogService(QObject):
             dialog.resize(min(1280, available.width() * 9 // 10), min(820, available.height() * 9 // 10))
             layout = QVBoxLayout(dialog)
             layout.setContentsMargins(0, 0, 0, 0)
-            viewer = LogPage(identifier, format_title=server_log_title, reading_controls=True)
-            viewer.bind_service(self)
+            if marks is None:
+                viewer = LogPage(identifier, format_title=server_log_title, reading_controls=True)
+                viewer.bind_service(self)
+                writer = next((item for item in self._writers if item.path == path and path.name.startswith("shell_")), None)
+                if writer is not None:
+                    from .markers import MarkerBar
+
+                    bar = MarkerBar(writer, viewer)
+                    bar.open_requested.connect(lambda: self._show_viewer(path, dialog, bar))
+                    viewer.layout().insertWidget(1, bar)
+                    viewer._timer.timeout.connect(bar.prune)
+            else:
+                from .markers import MarkedLogPage
+
+                viewer = MarkedLogPage(identifier, marks)
+                viewer.bind_service(self)
             layout.addWidget(viewer, 1)
             fullscreen = QPushButton(tr("全屏"))
             fullscreen.setAutoDefault(False)
@@ -104,8 +123,8 @@ class LogService(QObject):
             shortcut = QShortcut(QKeySequence("F11"), dialog)
             shortcut.activated.connect(toggle_fullscreen)
             dialog.finished.connect(lambda _result: viewer._timer.stop())
-            dialog.destroyed.connect(lambda: self._viewers.pop(identifier, None))
-            self._viewers[identifier] = dialog
+            dialog.destroyed.connect(lambda: self._viewers.pop(key, None))
+            self._viewers[key] = dialog
             dialog.show()
             viewer.activate()
         else:

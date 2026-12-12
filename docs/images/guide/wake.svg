@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="283" viewBox="0 0 800 283" role="img" aria-labelledby="title desc">
+<title id="title">唤醒服务器 · 进入目录后看实时输出</title>
+<desc id="desc">这一步会打开交互终端。退出跟踪时取消文字选区，再按 Ctrl+C。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="281" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">唤醒服务器 · 进入目录后看实时输出</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="233" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="263" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">这一步会打开交互终端。退出跟踪时取消文字选区，再按 Ctrl+C。</text>
+<text x="28" y="91" font-size="16" fill="#192e4b" font-weight="600" text-anchor="start">服务器配置</text>
+<rect x="180" y="68" width="285" height="35" rx="5" fill="#edf4ff" stroke="#78a7ed"/>
+<text x="191" y="91" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">测试机</text>
+<path d="M470 85h12" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497" cy="85" r="11" fill="#205bc7"/>
+<text x="497" y="90" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="516" y="91" font-size="15" fill="#526782" font-weight="400" text-anchor="start">选择实际运行应用的主机</text>
+<text x="28" y="140" font-size="16" fill="#192e4b" font-weight="600" text-anchor="start">工作目录</text>
+<rect x="180" y="117" width="285" height="35" rx="5" fill="#fff" stroke="#d6dfec"/>
+<text x="191" y="140" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">/opt/demo/logs</text>
+<path d="M470 134h12" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497" cy="134" r="11" fill="#205bc7"/>
+<text x="497" y="139" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="516" y="140" font-size="15" fill="#526782" font-weight="400" text-anchor="start">这里应该有 app.log</text>
+<text x="28" y="189" font-size="16" fill="#192e4b" font-weight="600" text-anchor="start">脚本内容</text>
+<rect x="180" y="166" width="285" height="35" rx="5" fill="#fff" stroke="#d6dfec"/>
+<text x="191" y="189" font-size="16" fill="#205bc7" font-weight="500" text-anchor="start">tail -n 50 -f app.log</text>
+<path d="M470 183h12" fill="none" stroke="#d6dfec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497" cy="183" r="11" fill="#205bc7"/>
+<text x="497" y="188" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="516" y="189" font-size="15" fill="#526782" font-weight="400" text-anchor="start">先显示末尾 50 行再跟踪</text>
+</g>
+</svg>

@@ -295,6 +295,19 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{ width: 0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
 """
+    if theme.id == "silver":
+        stylesheet += f"""
+QFrame#moduleSidebar, QFrame#directoryPanel, QWidget#directoryHeader,
+QListWidget#directoryList, QFrame#settingsNavigation, QTabBar#workspaceTabs {{
+    background: {theme.sidebar};
+}}
+QFrame#mainToolbar, QFrame#editorToolbar, QStackedWidget#mainPages,
+QFrame#bottomPanel, QLabel#directoryCount, QTabBar#workspaceTabs::tab:selected {{
+    background: {theme.background};
+}}
+QListWidget#directoryList::item:selected {{ border-left-color: transparent; }}
+QPushButton, QToolButton {{ background: #e6e9ef; }}
+"""
     if not translucent_workspace:
         return stylesheet
 

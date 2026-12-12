@@ -1,5 +1,6 @@
 """Background UTF-8 logging with incremental terminal-control filtering."""
 
+from concurrent.futures import Future
 from datetime import datetime
 from pathlib import Path
 from queue import Empty, Full, Queue
@@ -65,6 +66,18 @@ class LogWriter:
         self._report_error(tr("日志队列已满，无法记录状态事件"))
         return False
 
+    def checkpoint(self) -> Future | None:
+        """Capture the byte boundary after all previously queued output."""
+        offset = Future()
+        with self._enqueue_lock:
+            if self._closing.is_set() or self.closed.is_set():
+                return None
+            try:
+                self._queue.put_nowait((None, offset))
+            except Full:
+                return None
+        return offset
+
     def close(self) -> None:
         with self._enqueue_lock:
             self._closing.set()
@@ -92,6 +105,10 @@ class LogWriter:
                         kind, value = self._queue.get(timeout=0.05)
                     except Empty:
                         handle.flush()
+                        continue
+                    if kind is None:
+                        handle.flush()
+                        value.set_result(handle.buffer.tell())
                         continue
                     if kind == "output":
                         self._parser.feed(value)

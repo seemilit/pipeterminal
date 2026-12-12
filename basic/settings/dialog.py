@@ -3,6 +3,9 @@
 from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtWidgets import QButtonGroup, QFrame, QHBoxLayout, QMessageBox, QScrollArea, QStackedWidget, QVBoxLayout, QWidget
 
+from basic.log.color_settings import LogColorSettings
+from basic.shell.preferences import FILE_PANEL_POSITIONS, ShellPreferences
+from basic.theme.manager import get_manager as get_theme_manager
 from basic.theme.dialog import ThemeDialog
 from common.i18n import LANGUAGES, current_language, tr
 from common.i18n.manager import get_manager as get_language_manager
@@ -66,6 +69,22 @@ class SettingsDialog(QDialog):
         appearance_page, _ = self._add_section("外观")
         self._theme_editor = ThemeDialog(self, embedded=True)
         appearance_page.addWidget(self._theme_editor)
+        self._shell_preferences = ShellPreferences.for_path(get_theme_manager().settings_path)
+        shell_group = QGroupBox(tr("Shell 文件面板"))
+        shell_row = QHBoxLayout(shell_group)
+        label = QLabel(tr("面板位置"))
+        self.file_panel_position = QComboBox()
+        for position, label_text in FILE_PANEL_POSITIONS.items():
+            self.file_panel_position.addItem(tr(label_text), position)
+        label.setBuddy(self.file_panel_position)
+        shell_row.addWidget(label)
+        shell_row.addStretch(1)
+        shell_row.addWidget(self.file_panel_position)
+        self._refresh_file_panel_position(self._shell_preferences.read_file_panel_position())
+        self.file_panel_position.activated.connect(self._save_file_panel_position)
+        self._shell_preferences.file_panel_position_changed.connect(self._refresh_file_panel_position)
+        appearance_page.addWidget(shell_group)
+        appearance_page.addWidget(LogColorSettings())
         self._plus_settings = QWidget()
         plus_layout = QVBoxLayout(self._plus_settings)
         plus_layout.setContentsMargins(0, 0, 0, 0)
@@ -225,6 +244,16 @@ class SettingsDialog(QDialog):
             dialog.exec()
         finally:
             dialog.deleteLater()
+
+    def _refresh_file_panel_position(self, position):
+        self.file_panel_position.setCurrentIndex(self.file_panel_position.findData(position))
+
+    def _save_file_panel_position(self, index):
+        try:
+            self._shell_preferences.save_file_panel_position(self.file_panel_position.itemData(index))
+        except (OSError, ValueError) as error:
+            self._refresh_file_panel_position(self._shell_preferences.read_file_panel_position())
+            QMessageBox.warning(self, tr("保存失败"), tr("操作失败：{0}", error_message(error)))
 
     def _save_username_visibility(self, hidden: bool) -> None:
         if self._connection_preferences is None:

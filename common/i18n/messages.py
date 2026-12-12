@@ -2,6 +2,13 @@
 
 
 ROWS = (
+    ("搜索章节或正文", "Search topics or text", "搜尋章節或內文", "章や本文を検索", "목차 또는 본문 검색", "Buscar en títulos y texto"),
+    ("没有匹配的章节", "No matching topics", "沒有符合的章節", "該当する章はありません", "일치하는 항목 없음", "Sin resultados"),
+    ("上一节", "Previous", "上一節", "前の節", "이전", "Anterior"),
+    ("下一节", "Next", "下一節", "次の節", "다음", "Siguiente"),
+    ("使用手册", "User guide", "使用手冊", "ユーザーガイド", "사용자 안내서", "Guía de usuario"),
+    ("返回", "Back", "返回", "戻る", "뒤로", "Atrás"),
+    ("找不到使用手册", "User guide not found", "找不到使用手冊", "ユーザーガイドが見つかりません", "사용자 안내서를 찾을 수 없습니다", "No se encontró la guía de usuario"),
     ("后台任务", "Background runs", "背景任務", "バックグラウンド実行", "백그라운드 작업", "Ejecuciones en segundo plano"),
     ("后台任务 ({0})", "Background runs ({0})", "背景任務 ({0})", "バックグラウンド実行 ({0})", "백그라운드 작업 ({0})", "Ejecuciones en segundo plano ({0})"),
     ("主面板", "Home", "主面板", "ホーム", "홈", "Inicio"),
@@ -115,6 +122,7 @@ ROWS = (
     ("颜色支持 #RRGGBB 或 rgb(r, g, b)。", "Use #RRGGBB or rgb(r, g, b) for colors.", "顏色支援 #RRGGBB 或 rgb(r, g, b)。", "色は #RRGGBB または rgb(r, g, b) で入力できます。", "색상은 #RRGGBB 또는 rgb(r, g, b)로 입력하세요.", "Usa #RRGGBB o rgb(r, g, b) para los colores."),
     ("请输入 #RRGGBB 或 rgb(r, g, b)，RGB 分量必须在 0 到 255 之间。", "Enter #RRGGBB or rgb(r, g, b), with each RGB component between 0 and 255.", "請輸入 #RRGGBB 或 rgb(r, g, b)，RGB 分量必須在 0 到 255 之間。", "#RRGGBB または rgb(r, g, b) を入力してください。RGB の各値は 0 から 255 です。", "#RRGGBB 또는 rgb(r, g, b)를 입력하세요. RGB 각 값은 0~255여야 합니다.", "Introduce #RRGGBB o rgb(r, g, b), con cada componente RGB entre 0 y 255."),
     ("晨雾", "Morning Mist", "晨霧", "朝霧", "아침 안개", "Bruma matinal"),
+    ("银霜", "Silver Frost", "銀霜", "銀霜", "은빛 서리", "Escarcha plateada"),
     ("北境", "Nord", "北境", "ノルド", "노르드", "Nord"),
     ("猫布奇诺·拿铁", "Catppuccin Latte", "貓布奇諾・拿鐵", "キャップチン・ラテ", "캣푸친 라테", "Catppuccin Latte"),
     ("猫布奇诺·摩卡", "Catppuccin Mocha", "貓布奇諾・摩卡", "キャップチン・モカ", "캣푸친 모카", "Catppuccin Moca"),

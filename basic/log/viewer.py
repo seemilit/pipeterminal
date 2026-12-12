@@ -4,6 +4,8 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QKeySequence, QShortcut, QTextCursor, QTextDocument
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QPlainTextEdit, QTextEdit, QVBoxLayout, QWidget
 
+from .highlight import LogHighlighter
+
 from common.i18n import tr
 from common.i18n.widgets import QLabel, QLineEdit, QPushButton, QToolButton
 
@@ -14,6 +16,7 @@ class LogViewer(QWidget):
         self.text = QPlainTextEdit()
         self.text.setProperty("workspaceSurface", True)
         self.text.setReadOnly(True)
+        self.highlighter = LogHighlighter(self.text)
         self._match = QTextCursor()
         self._position = 0
         self._reveal_pending = False

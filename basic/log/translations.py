@@ -62,6 +62,15 @@ for row in (
     ("搜索日志列表", "Search log list", "搜尋日誌清單", "ログ一覧を検索", "로그 목록 검색", "Buscar en la lista de registros"),
     ("服务器日志", "Server logs", "伺服器日誌", "サーバーログ", "서버 로그", "Registros del servidor"),
     ("全部日志", "All logs", "全部日誌", "すべてのログ", "모든 로그", "Todos los registros"),
+    ("打点", "Mark", "打點", "マーク", "시점 표시", "Marcar"),
+    ("打点日志", "Marked logs", "打點日誌", "マークしたログ", "표시한 로그", "Registros marcados"),
+    ("请选择打点", "Choose a marker", "請選擇打點", "マークを選択", "시점 선택", "Selecciona una marca"),
+    ("打点已超出最近 4 MB 的日志范围。", "This marker is outside the latest 4 MB of logs.",
+     "打點已超出最近 4 MB 的日誌範圍。", "このマークは最新 4 MB のログ範囲外です。",
+     "이 시점은 최근 4 MB의 로그 범위를 벗어났습니다.", "Esta marca queda fuera de los últimos 4 MB del registro."),
+    ("无法打点，请检查日志写入状态后重试。", "Cannot mark this position. Check log writing and try again.",
+     "無法打點，請檢查日誌寫入狀態後重試。", "ログの書き込み状態を確認してから、再度マークしてください。",
+     "로그 기록 상태를 확인한 후 다시 시도하세요.", "Comprueba la escritura del registro y vuelve a intentar marcar la posición."),
     ("连接记录", "Connections", "連線記錄", "接続履歴", "연결 기록", "Conexiones"),
     ("文件传输", "File transfers", "檔案傳輸", "ファイル転送", "파일 전송", "Transferencias de archivos"),
     ("配置操作", "Configuration changes", "設定操作", "設定操作", "구성 변경", "Cambios de configuración"),
@@ -80,3 +89,53 @@ for row in (
     source, *translations = row
     for language, translation in zip(("en", "zh_TW", "ja", "ko", "es"), translations):
         MESSAGES[language][source] = translation
+
+MESSAGES["en"].update({
+    "日志颜色": "Log colors",
+    "浅色背景": "Light background",
+    "深色背景": "Dark background",
+    "时间戳": "Timestamp",
+    "来源标签": "Source tag",
+    "调用栈": "Stack frame",
+    "恢复当前配色默认值": "Restore defaults for this background",
+})
+
+MESSAGES["zh_TW"].update({
+    "日志颜色": "日誌顏色",
+    "浅色背景": "淺色背景",
+    "深色背景": "深色背景",
+    "时间戳": "時間戳記",
+    "来源标签": "來源標籤",
+    "调用栈": "呼叫堆疊",
+    "恢复当前配色默认值": "還原目前配色預設值",
+})
+
+MESSAGES["ja"].update({
+    "日志颜色": "ログの色",
+    "浅色背景": "明るい背景",
+    "深色背景": "暗い背景",
+    "时间戳": "タイムスタンプ",
+    "来源标签": "ソースタグ",
+    "调用栈": "スタックフレーム",
+    "恢复当前配色默认值": "この背景の既定色に戻す",
+})
+
+MESSAGES["ko"].update({
+    "日志颜色": "로그 색상",
+    "浅色背景": "밝은 배경",
+    "深色背景": "어두운 배경",
+    "时间戳": "타임스탬프",
+    "来源标签": "출처 태그",
+    "调用栈": "스택 프레임",
+    "恢复当前配色默认值": "이 배경의 기본 색상 복원",
+})
+
+MESSAGES["es"].update({
+    "日志颜色": "Colores del registro",
+    "浅色背景": "Fondo claro",
+    "深色背景": "Fondo oscuro",
+    "时间戳": "Marca de tiempo",
+    "来源标签": "Etiqueta de origen",
+    "调用栈": "Marco de pila",
+    "恢复当前配色默认值": "Restaurar los colores de este fondo",
+})

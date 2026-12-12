@@ -88,9 +88,12 @@ def build_package(
         "--paths", str(PUBLIC_ROOT),
         "--icon", str(icon),
         "--add-data", f"{PUBLIC_ROOT / 'resources' / 'app_icon.png'}:resources",
+        "--add-data", f"{PUBLIC_ROOT / 'docs'}:docs",
         "--add-data", f"{version_file}:resources",
         "--hidden-import", "pkgutil",
     ]
+    for readme in sorted(PUBLIC_ROOT.glob("README*.md")):
+        command.extend(["--add-data", f"{readme}:."])
     translations_root = python.parent.parent / "Lib" / "site-packages" / "PySide6" / "translations"
     for language in ("en", "zh_CN", "zh_TW", "ja", "ko", "es"):
         translation = translations_root / f"qtbase_{language}.qm"

@@ -210,7 +210,7 @@ class WorkspaceController(QObject):
                 submenu = menu.addMenu(create_icon(descriptor.icon or "log"), tr(directory.tab_label or directory.title))
                 submenu.setToolTipsVisible(True)
                 try:
-                    names = directory.list_items()
+                    names = self.window._ordered_workspace_names(descriptor.id, directory.list_items())
                 except (OSError, ValueError) as error:
                     unavailable = submenu.addAction(tr("操作失败"))
                     unavailable.setToolTip(error_message(error))
@@ -368,7 +368,7 @@ class WorkspaceController(QObject):
                 directory = descriptor.workspace_directory
                 if key in self._dirty_directories or key not in self._directories:
                     try:
-                        self._directories[key] = directory.list_items()
+                        self._directories[key] = self.window._ordered_workspace_names(key, directory.list_items())
                     except (OSError, ValueError):
                         self._directories.setdefault(key, [])
                         self._dirty_directories.add(key)
@@ -404,6 +404,11 @@ class WorkspaceController(QObject):
                 item.setData(0, Qt.ItemDataRole.UserRole, key)
                 group.insertChild(position, item)
                 self._items[key] = item
+            elif group.child(position) is not item:
+                expanded = item.isExpanded()
+                group.removeChild(item)
+                group.insertChild(position, item)
+                item.setExpanded(expanded)
 
     def _sync_session_item(self, session):
         key = (session.module_id, session.item_id)

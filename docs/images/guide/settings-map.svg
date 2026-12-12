@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="348" viewBox="0 0 800 348" role="img" aria-labelledby="title desc">
+<title id="title">从齿轮进入，按用途找设置</title>
+<desc id="desc">状态栏在终端上方，日志字号在日志窗口，文件视图在文件传输面板。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="346" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">从齿轮进入，按用途找设置</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="298" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="328" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">状态栏在终端上方，日志字号在日志窗口，文件视图在文件传输面板。</text>
+<rect x="24" y="60" width="367" height="221" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="43" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">主窗口右上角</text>
+<text x="44" y="123" font-size="15" fill="#526782" font-weight="400" text-anchor="start">使用手册    ？</text>
+<rect x="32" y="135" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="44" y="157" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">设置    齿轮</text>
+<path d="M361 147l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">选择左侧分类查看对应选项</text>
+<rect x="407" y="60" width="367" height="221" rx="7" fill="#fff" stroke="#d6dfec"/>
+<text x="426" y="88" font-size="17" fill="#192e4b" font-weight="700" text-anchor="start">设置导航</text>
+<text x="427" y="123" font-size="15" fill="#526782" font-weight="400" text-anchor="start">常规    界面语言</text>
+<rect x="415" y="135" width="351" height="32" rx="7" fill="#edf4ff" stroke="none"/>
+<text x="427" y="157" font-size="15" fill="#205bc7" font-weight="700" text-anchor="start">外观    主界面与 Shell 主题</text>
+<path d="M744 147l5 5 -5 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427" y="191" font-size="15" fill="#526782" font-weight="400" text-anchor="start">隐私    账号和地址</text>
+<text x="427" y="225" font-size="15" fill="#526782" font-weight="400" text-anchor="start">授权    查看当前状态</text>
+<text x="427" y="259" font-size="15" fill="#526782" font-weight="400" text-anchor="start">帮助与诊断    版本和报错</text>
+</g>
+</svg>

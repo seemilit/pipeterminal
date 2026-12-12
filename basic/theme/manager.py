@@ -12,6 +12,8 @@ from PySide6.QtWidgets import QApplication
 from basic.terminal.palettes import DEFAULT_SHELL_THEME, SHELL_COLOR_FIELDS, SHELL_THEMES, ShellPalette
 
 from .palettes import COLOR_FIELDS, THEMES, ThemePalette, normalize_color
+from common.settings.store import SettingsStore
+
 from .style import build_stylesheet
 
 from common.i18n import tr
@@ -20,6 +22,7 @@ from common.configuration.codec import ConfigurationEncryptionError, read_text, 
 
 class ThemeManager(QObject):
     theme_changed = Signal(str)
+    log_colors_changed = Signal()
     shell_theme_changed = Signal(object)
 
     def __init__(self, settings_path: Path, application: QApplication) -> None:
@@ -30,6 +33,8 @@ class ThemeManager(QObject):
         self._applied_theme = None
         self._translucent_workspace = False
         settings = self._read_settings()
+        saved_colors = settings.get("log_colors")
+        self.log_colors = saved_colors if isinstance(saved_colors, dict) else {}
         self.shell_themes = {**SHELL_THEMES, **self._custom_shell_themes(settings)}
         saved_shell_theme = settings.get("shell_theme")
         self.shell_theme_id = (
@@ -166,6 +171,11 @@ class ThemeManager(QObject):
         self.apply_theme(theme_id)
         if shell_theme_id is not None:
             self.apply_shell_theme(shell_theme_id)
+
+    def save_log_colors(self, mode, overrides):
+        SettingsStore(self.settings_path).update_section("log_colors", {mode: overrides})
+        self.log_colors[mode] = overrides
+        self.log_colors_changed.emit()
 
     def save_custom_theme(self, theme: ThemePalette) -> None:
         settings = self._read_settings()

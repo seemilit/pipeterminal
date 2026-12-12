@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="316" viewBox="0 0 800 316" role="img" aria-labelledby="title desc">
+<title id="title">用两个不同的等待时间观察汇合</title>
+<desc id="desc">第三步若提前开始，先检查长分支与汇合点之间有没有连线。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="798" height="314" rx="12" fill="#f7f9fd" stroke="#d6dfec"/>
+<rect x="24" y="19" width="5" height="22" rx="2" fill="#205bc7" stroke="none"/>
+<text x="40" y="37" font-size="19" fill="#192e4b" font-weight="700" text-anchor="start">用两个不同的等待时间观察汇合</text>
+<text x="774" y="35" font-size="14" fill="#526782" font-weight="500" text-anchor="end">操作示意</text>
+<rect x="2" y="266" width="796" height="48" rx="9" fill="#e9f6f2" stroke="none"/>
+<text x="24" y="296" font-size="16" fill="#08795f" font-weight="600" text-anchor="start">第三步若提前开始，先检查长分支与汇合点之间有没有连线。</text>
+<path d="M169 155H203V101H235" fill="none" stroke="#719be4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 155V209H235" fill="none" stroke="#719be4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M383 101H413" fill="none" stroke="#719be4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M383 209H413" fill="none" stroke="#719be4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M561 101H596V209H561" fill="none" stroke="#719be4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M596 155H628" fill="none" stroke="#719be4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="119" width="148" height="72" rx="7" fill="#edf4ff" stroke="#bed3f6"/>
+<text x="95" y="150" font-size="16" fill="#205bc7" font-weight="700" text-anchor="middle">开始</text>
+<text x="95" y="175" font-size="14" fill="#526782" font-weight="400" text-anchor="middle">同时分出两路</text>
+<path d="M227 96l7 5 -7 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="235" y="65" width="148" height="72" rx="7" fill="#edf4ff" stroke="#bed3f6"/>
+<text x="309" y="96" font-size="16" fill="#205bc7" font-weight="700" text-anchor="middle">等待 2 秒</text>
+<text x="309" y="121" font-size="14" fill="#526782" font-weight="400" text-anchor="middle">短分支</text>
+<path d="M227 204l7 5 -7 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="235" y="173" width="148" height="72" rx="7" fill="#edf4ff" stroke="#bed3f6"/>
+<text x="309" y="204" font-size="16" fill="#205bc7" font-weight="700" text-anchor="middle">等待 5 秒</text>
+<text x="309" y="229" font-size="14" fill="#526782" font-weight="400" text-anchor="middle">长分支</text>
+<path d="M405 96l7 5 -7 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="413" y="65" width="148" height="72" rx="7" fill="#edf4ff" stroke="#bed3f6"/>
+<text x="487" y="96" font-size="16" fill="#205bc7" font-weight="700" text-anchor="middle">短路完成</text>
+<text x="487" y="121" font-size="14" fill="#526782" font-weight="400" text-anchor="middle">先到汇合点</text>
+<path d="M405 204l7 5 -7 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="413" y="173" width="148" height="72" rx="7" fill="#edf4ff" stroke="#bed3f6"/>
+<text x="487" y="204" font-size="16" fill="#205bc7" font-weight="700" text-anchor="middle">长路完成</text>
+<text x="487" y="229" font-size="14" fill="#526782" font-weight="400" text-anchor="middle">后到汇合点</text>
+<path d="M620 150l7 5 -7 5" fill="none" stroke="#205bc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="628" y="119" width="148" height="72" rx="7" fill="#e2f7f0" stroke="#acdccc"/>
+<text x="702" y="150" font-size="16" fill="#08795f" font-weight="700" text-anchor="middle">下一步</text>
+<text x="702" y="175" font-size="14" fill="#526782" font-weight="400" text-anchor="middle">两路都结束</text>
+</g>
+</svg>
