@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QApplication, QDialog, QMessageBox, QWidget
 
 from common.i18n import tr
 from common.i18n.widgets import QAction, QMainWindow
+from common.licensing.prompt import prompt_activation
 from common.modules.registry import ModuleRegistry
 from common.qt.help.guide import GuideDialog
 from common.qt.icons import create_icon
@@ -127,6 +128,10 @@ class MainWindow(QMainWindow):
         appearance = self.registry.get_service("window_appearance")
         if appearance is not None:
             appearance.attach(self, self._window_state.store if self._window_state is not None else None)
+        self.shell.sidebar.add_module(
+            "host_transfer", tr("导出"), create_icon("shell_transfer"),
+            bottom=True, icon_name="shell_transfer",
+        )
         for module in self.registry.get_sidebar_modules():
             self.shell.sidebar.add_module(
                 module.id,
@@ -203,6 +208,12 @@ class MainWindow(QMainWindow):
         return page.open_workflow_shell(name, command, directory=directory)
 
     def _open_module(self, module_id: str, *, from_panel: bool = False) -> None:
+        if module_id == "host_transfer":
+            try:
+                self.registry.get(module_id)
+            except KeyError:
+                prompt_activation(self.registry, self, tr("导出"))
+                return
         page = self._module_page(module_id)
         if page is None:
             return

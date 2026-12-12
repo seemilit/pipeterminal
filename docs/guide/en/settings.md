@@ -66,6 +66,32 @@ Masking affects display only. The original address is used for SSH. Inspect term
 
 ![Mask IP and port](images/privacy.svg)
 
+## Export and import configurations
+
+The free edition shows this option. Using it requires Plus.
+
+#### Select workflows and hosts on the original PC
+
+Open **Export** in the sidebar. Nothing is selected initially. Expand Workflows and Hosts to select entries, check a group to select its contents or use **Select all** for both. Selecting a workflow does not select its hosts. For example, select both Orders and Staging if Orders uploads to and restarts a service on Staging.
+
+![Illustration · Select workflows and hosts on the original PC](images/transfer-select.svg)
+
+#### Choose a transfer password
+
+Create a **Transfer password** for the file and repeat it in **Confirm password**. Click **Export** to save a `.pthosts` file. Import requires the same password. Keep it separately. If lost, export again on the original PC.
+
+Login passwords and key passphrases are excluded unless you check the option. Only private key paths are saved. Transfer key files securely yourself. Scripts and commands are copied as written, so check for embedded secrets before sharing.
+
+#### Import on the new PC and resolve name conflicts
+
+Open **Export** and switch to **Import** at the top. Choose a conflict policy, enter the transfer password and click **Import** to select a trusted file. Expand the details to check names before confirming. The new PC encrypts the imported configurations locally.
+
+**Rename automatically** uses the next available suffix, such as Staging (1). Workflows imported with that host follow the new name. **Skip existing items** preserves local entries. **Overwrite existing items** asks again and clears saved passwords omitted from the archive.
+
+![Illustration · Import on the new PC and resolve name conflicts](images/transfer-rename.svg)
+
+Before running, check host references, scripts, project directories, private key paths and startup commands. If the workflow uses a queue, join that same queue on the new PC.
+
 ## License
 
 ### Manage activation

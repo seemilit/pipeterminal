@@ -145,6 +145,7 @@ class TaskExecutionPage(ModulePage):
         self.setWindowTitle(name)
         self.workspace_item_id = name
         self.run_page = None
+        self.wait_panel = None
         self.stack = QStackedLayout(self)
         preview = QWidget()
         self.stack.addWidget(preview)
@@ -195,7 +196,23 @@ class TaskExecutionPage(ModulePage):
     def can_duplicate_panel(self) -> bool:
         return True
 
+    def show_wait(self, panel):
+        self.wait_panel = panel
+        self.stack.addWidget(panel)
+        self.stack.setCurrentWidget(panel)
+
+    def clear_wait(self):
+        if self.wait_panel is not None:
+            self.stack.removeWidget(self.wait_panel)
+            self.wait_panel.deleteLater()
+            self.wait_panel = None
+            self.stack.setCurrentWidget(self.run_page or self.stack.widget(0))
+
+    def cancel_wait(self):
+        return self.wait_panel is None or self.wait_panel.cancel()
+
     def show_run(self, page):
+        self.clear_wait()
         if self.run_page is not None:
             self.stack.removeWidget(self.run_page)
             self.run_page.deleteLater()

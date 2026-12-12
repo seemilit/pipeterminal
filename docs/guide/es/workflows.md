@@ -60,6 +60,36 @@ El nombre opcional identifica la tarjeta. El nombre del artefacto vincula compil
 
 ## [Referencia de nodos](nodes.md)
 
+## Colas de despliegue en LAN
+
+La opción aparece en la edición gratuita. Para usarla se necesita Plus.
+
+#### Conectar dos equipos
+
+En ambos equipos, abre **Ajustes → Colaboración LAN**. Elige un nombre visible y el adaptador de la misma red local. Usa el mismo puerto UDP de difusión (por defecto `39471`), activa la colaboración y guarda. No necesitas un servidor adicional. La red recibe los nombres de los flujos, los usuarios, las notas y los estados. Usa una red de confianza y evita escribir contraseñas en las notas.
+
+En el equipo A, abre **Colas → Crear cola** y llámala Pruebas. En el equipo B, actualiza la lista, comprueba el identificador corto de la cola detectada y pulsa **Unirse a la cola**. Dos colas creadas por separado tienen identificadores distintos aunque se llamen igual. Si no aparece, revisa el puerto y el adaptador, especialmente si usas una VPN.
+
+![Ejemplo visual · Conectar dos equipos](images/lan-setup.svg)
+
+#### Vincular un flujo y solicitar turno
+
+En el editor, abre **Colas** y selecciona la cola a la que te uniste. Pulsa **Ejecutar**, consulta la cola de ejecución y el historial de despliegues y añade una nota si quieres. Pulsa **Encolar ejecución** para enviar la solicitud. Si nadie responde a la consulta inicial, empieza la ejecución. Si hay tareas delante, la pestaña muestra cuántas quedan y el flujo empieza automáticamente al llegar su turno. Pulsa **Cancelar espera** para retirarte o elige **Sin cola** en el editor para desvincular el flujo.
+
+![Ejemplo visual · Vincular un flujo y solicitar turno](images/lan-queue.svg)
+
+#### Cuándo se omite la cola
+
+Ejecutar un solo paso, varios pasos seleccionados o el flujo desde un paso concreto inicia la ejecución de inmediato, incluso desde el primer paso. Comprueba el host antes de subir archivos o reiniciar servicios por separado.
+
+Si hay otras tareas delante, pulsa **Forzar ejecución** en la vista de espera o selecciona tu propia tarea en la cola y confirma. Las demás ejecuciones continúan. Hazlo solo si los despliegues no interfieren entre sí.
+
+#### Consultar el historial y detectar desconexiones
+
+Cada equipo guarda los eventos que recibe. En **Colas → Historial de despliegues** puedes consultar la hora, el usuario, el flujo, el paso y la nota. La salida detallada permanece en el equipo que ejecutó el flujo. Al unirte se solicitan eventos recientes, pero pueden faltar registros.
+
+Los equipos anuncian el estado cada 2 segundos aproximadamente. Tras unos 12 segundos sin recibir noticias, el siguiente equipo vuelve a evaluar si puede empezar. Si se bloquea la difusión, el proceso anterior puede continuar y ambos equipos podrían desplegar a la vez. Comprueba el estado del servicio.
+
 ## Ejecuciones e historial
 
 ### Ejecutar un flujo

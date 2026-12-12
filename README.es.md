@@ -38,6 +38,24 @@ Abre primero la carpeta de destino. Para subir archivos, elige la carpeta remota
 
 ![Transferencia de archivos con el equipo local a la izquierda y el remoto a la derecha](docs/guide/es/images/sftp.svg)
 
+## Colas de despliegue en LAN
+
+Si compartes un entorno de pruebas, activa **Ajustes → Colaboración LAN**, únete a la misma cola en cada equipo y selecciónala en el editor. Solo las ejecuciones completas esperan turno. Los pasos seleccionados y las ejecuciones desde un paso concreto empiezan de inmediato.
+
+![Ejemplo visual · Vincular un flujo y solicitar turno](docs/guide/es/images/lan-queue.svg)
+
+[Ver instrucciones · Colas de despliegue en LAN](docs/guide/es/workflows.md#colas-de-despliegue-en-lan)
+
+## Exportar e importar configuraciones
+
+Para cambiar de equipo, abre **Exportar** y selecciona el flujo y sus hosts. En el nuevo equipo abre **Exportar**, cambia a **Importar** e introduce la contraseña de transferencia. Los nombres duplicados reciben un número de forma predeterminada.
+
+![Ejemplo visual · Seleccionar flujos y hosts en el equipo de origen](docs/guide/es/images/transfer-select.svg)
+
+[Ver instrucciones · Exportar e importar configuraciones](docs/guide/es/settings.md#exportar-e-importar-configuraciones)
+
+Ambas opciones aparecen en la edición gratuita. Para usarlas se necesita Plus.
+
 ## Guía visual de funciones
 
 <details>

@@ -4,6 +4,8 @@
 
 ## Conoce PipeTerminal
 
+**Plus** · [Colas de despliegue en LAN](workflows.md#colas-de-despliegue-en-lan) · [Exportar e importar configuraciones](settings.md#exportar-e-importar-configuraciones)
+
 #### Elige dónde trabajar
 
 Guarda un host para abrir una terminal SSH o transferir archivos por SFTP. Para despliegues frecuentes, conecta la compilación, la subida y la comprobación en un flujo.

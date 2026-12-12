@@ -83,6 +83,9 @@ class TaskPage(ModulePage):
         self.notice = QLabel(tr("暂无流程"))
         self.notice.setObjectName("taskMetadata")
         header.addWidget(self.notice)
+        self.queue_button = QPushButton(tr("队列"))
+        self.queue_button.clicked.connect(self._choose_queue)
+        header.addWidget(self.queue_button)
         self.execute_button = QPushButton(tr("执行"))
         self.execute_button.setObjectName("taskExecuteButton")
         self.execute_button.clicked.connect(lambda _checked=False: self._open_current_execution_page())
@@ -278,6 +281,8 @@ class TaskPage(ModulePage):
         panel_id = f"execute.{uuid4().hex}"
 
         def close():
+            if not page.cancel_wait():
+                return
             if page.run_page is not None and not page.run_page.can_hide():
                 return
             self.bottom_panel_removed.emit(panel_id)
@@ -497,6 +502,23 @@ class TaskPage(ModulePage):
         if changed:
             self.workspace_directory_changed.emit()
 
+    def _choose_queue(self):
+        service = self.registry.get_service("lan_collaboration")
+        if service is None:
+            prompt_activation(self.registry, self, tr("局域网协作"))
+            return
+        binding = service.choose_queue(self, self._document.get("lan_queue"))
+        if binding is None or binding == self._document.get("lan_queue", {}):
+            return
+        self._remember_edit()
+        if binding:
+            self._document["lan_queue"] = binding
+        else:
+            self._document.pop("lan_queue", None)
+        self._dirty = True
+        self._update_state()
+        self._schedule_autosave()
+
     def _update_state(self) -> None:
         self._refresh_artifacts()
         self.title.setText(self.current_name if self.current_name is not None else tr("流程"))
@@ -504,6 +526,9 @@ class TaskPage(ModulePage):
         self.notice.setText(tr("步骤数量：{0}", len(self._document["steps"])) if self._document is not None else tr("暂无流程"))
         self.execute_button.setEnabled(self.is_action_enabled("execute"))
         editable = self._document is not None
+        self.queue_button.setEnabled(editable)
+        binding = (self._document or {}).get("lan_queue")
+        self.queue_button.setText(tr("队列 · {0}", binding["name"]) if binding else tr("队列"))
         self.add_step.setEnabled(editable)
         self.flow.set_editable(editable)
         self.flow.parallel_enabled = editable and self._parallel_scheduler() is not None
@@ -1214,6 +1239,8 @@ class TaskPage(ModulePage):
         self.execute_task(indexes, start_at=start_at, preview=preview)
 
     def execute_task(self, indexes=None, *, start_at=None, preview):
+        if preview.wait_panel is not None:
+            return
         if not self.is_action_enabled("execute"):
             return
         current_page = preview.run_page
@@ -1226,11 +1253,25 @@ class TaskPage(ModulePage):
         )
         if not run_indexes or not self.save_task(show_message=False):
             return
-        try:
-            run = self.run_manager.start(
-                self.current_name, self._document, run_indexes, indexes=indexes, start_at=start_at,
-                check_connections=check_connections, scheduler=self._parallel_scheduler(), artifacts=self._artifacts,
+        name, document = self.current_name, deepcopy(self._document)
+        artifacts = dict(self._artifacts)
+
+        def start():
+            return self.run_manager.start(
+                name, document, run_indexes, indexes=indexes, start_at=start_at,
+                check_connections=check_connections, scheduler=self._parallel_scheduler(), artifacts=artifacts,
             )
+
+        try:
+            if indexes is None and start_at is None and "lan_queue" in document:
+                service = self.registry.get_service("lan_collaboration")
+                if service is None:
+                    prompt_activation(self.registry, self, tr("局域网协作"))
+                    return
+                service.enqueue(document["lan_queue"], name, preview, self.run_manager, start,
+                                lambda run: self._show_run_in_page(run, preview))
+                return
+            run = start()
         except (OSError, ValueError, RuntimeError) as error:
             self._show_error(error)
             return

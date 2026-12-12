@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title">
+<title id="title">在原电脑选择流程和主机</title>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, Yu Gothic, Malgun Gothic, sans-serif">
+<rect x="1" y="1" width="798" height="318" rx="12" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="22" y="36" font-size="18" font-weight="700" fill="#172f50" text-anchor="start">导出   /   PipeTerminal.pthosts</text>
+<text x="776" y="35" font-size="13" font-weight="400" fill="#506783" text-anchor="end">教学示意图</text>
+<rect x="18" y="62" width="342" height="240" rx="10" fill="#ffffff" stroke="#d7e2f0"/>
+<rect x="374" y="62" width="408" height="240" rx="10" fill="#ffffff" stroke="#d7e2f0"/>
+<rect x="40" y="81" width="16" height="16" rx="3" fill="#2163db" stroke="#2163db"/>
+<path d="M44 89h8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="66" y="94" font-size="14" font-weight="600" fill="#172f50" text-anchor="start">全选</text>
+<text x="335" y="95" font-size="14" font-weight="700" fill="#2163db" text-anchor="end">2 / 4</text>
+<path d="M38 110H338" stroke="#d7e2f0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="40" y="123" width="16" height="16" rx="3" fill="#2163db" stroke="#2163db"/>
+<path d="M44 131h8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="66" y="136" font-size="14" font-weight="600" fill="#172f50" text-anchor="start">流程</text>
+<text x="335" y="136" font-size="13" font-weight="500" fill="#506783" text-anchor="end">1 / 2</text>
+<rect x="68" y="150" width="16" height="16" rx="3" fill="#2163db" stroke="#2163db"/>
+<path d="M71 158l4 4 6 -8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="94" y="163" font-size="14" font-weight="600" fill="#172f50" text-anchor="start">订单发布</text>
+<rect x="68" y="176" width="16" height="16" rx="3" fill="#ffffff" stroke="#92a8c4"/>
+<text x="94" y="189" font-size="14" font-weight="400" fill="#506783" text-anchor="start">前端发布</text>
+<rect x="40" y="210" width="16" height="16" rx="3" fill="#2163db" stroke="#2163db"/>
+<path d="M44 218h8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="66" y="223" font-size="14" font-weight="600" fill="#172f50" text-anchor="start">主机</text>
+<text x="335" y="223" font-size="13" font-weight="500" fill="#506783" text-anchor="end">1 / 2</text>
+<rect x="68" y="237" width="16" height="16" rx="3" fill="#2163db" stroke="#2163db"/>
+<path d="M71 245l4 4 6 -8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="94" y="250" font-size="14" font-weight="600" fill="#172f50" text-anchor="start">测试机</text>
+<rect x="68" y="263" width="16" height="16" rx="3" fill="#ffffff" stroke="#92a8c4"/>
+<text x="94" y="276" font-size="14" font-weight="400" fill="#506783" text-anchor="start">生产机</text>
+<rect x="392" y="80" width="16" height="16" rx="3" fill="#ffffff" stroke="#92a8c4"/>
+<text x="418" y="93" font-size="14" font-weight="400" fill="#506783" text-anchor="start">包含登录密码和私钥口令</text>
+<text x="394" y="126" font-size="14" font-weight="400" fill="#172f50" text-anchor="start">迁移密码</text>
+<rect x="394" y="135" width="367" height="32" rx="7" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="408" y="157" font-size="14" font-weight="400" fill="#506783" text-anchor="start">• • • • • • • • • •</text>
+<text x="394" y="189" font-size="14" font-weight="400" fill="#172f50" text-anchor="start">确认密码</text>
+<rect x="394" y="198" width="367" height="32" rx="7" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="408" y="220" font-size="14" font-weight="400" fill="#506783" text-anchor="start">• • • • • • • • • •</text>
+<rect x="608" y="250" width="153" height="34" rx="7" fill="#2163db" stroke="#2163db"/>
+<text x="684.5" y="272" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">导出</text>
+</g>
+</svg>

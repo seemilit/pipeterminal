@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title">
+<title id="title">Vincular un flujo y solicitar turno</title>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, Yu Gothic, Malgun Gothic, sans-serif">
+<rect x="1" y="1" width="798" height="318" rx="12" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="22" y="36" font-size="18" font-weight="700" fill="#172f50" text-anchor="start">Colas   /   Pruebas   ·   8f21ac03</text>
+<text x="776" y="35" font-size="13" font-weight="400" fill="#506783" text-anchor="end">Ejemplo visual</text>
+<rect x="18" y="62" width="764" height="240" rx="10" fill="#ffffff" stroke="#d7e2f0"/>
+<text x="42" y="94" font-size="15" font-weight="700" fill="#2163db" text-anchor="start">Cola de ejecución</text>
+<text x="221" y="94" font-size="15" font-weight="400" fill="#506783" text-anchor="start">Historial de despliegues</text>
+<path d="M19 111H781" stroke="#d7e2f0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M42 110H185" stroke="#2163db" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="48" y="155" font-size="14" font-weight="600" fill="#506783" text-anchor="start">01</text>
+<text x="102" y="155" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">Alex</text>
+<text x="220" y="155" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">Pedidos</text>
+<rect x="456" y="135" width="146" height="30" rx="7" fill="#dcf7ed" stroke="#dcf7ed"/>
+<text x="529" y="155" font-size="14" font-weight="600" fill="#08785e" text-anchor="middle">En ejecución</text>
+<text x="743" y="155" font-size="14" font-weight="500" fill="#506783" text-anchor="end">01:32</text>
+<rect x="32" y="180" width="736" height="46" rx="7" fill="#ebf3ff" stroke="#ebf3ff"/>
+<text x="48" y="208" font-size="14" font-weight="600" fill="#506783" text-anchor="start">02</text>
+<text x="102" y="208" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">Lee</text>
+<text x="220" y="208" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">Interfaz web</text>
+<rect x="456" y="188" width="146" height="30" rx="7" fill="#fff2d8" stroke="#fff2d8"/>
+<text x="529" y="208" font-size="14" font-weight="600" fill="#935008" text-anchor="middle">En cola</text>
+<text x="743" y="208" font-size="14" font-weight="500" fill="#506783" text-anchor="end">1 por delante</text>
+<path d="M32 240H768" stroke="#d7e2f0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="48" y="276" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">Lee   /   Interfaz web</text>
+<rect x="432" y="254" width="151" height="34" rx="7" fill="#fff3df" stroke="#fff3df"/>
+<text x="507.5" y="276" font-size="14" font-weight="600" fill="#924600" text-anchor="middle">Forzar ejecución</text>
+<rect x="596" y="254" width="156" height="34" rx="7" fill="#ffffff" stroke="#d7e2f0"/>
+<text x="674" y="276" font-size="14" font-weight="600" fill="#172f50" text-anchor="middle">Cancelar espera</text>
+</g>
+</svg>

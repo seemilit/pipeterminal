@@ -65,6 +65,12 @@ class TaskStore:
         if (not isinstance(document, dict) or document.get("version") not in (2, 3)
                 or not isinstance(document.get("steps"), list)):
             raise ValueError(tr("流程文件格式无效"))
+        if "lan_queue" in document:
+            queue = document["lan_queue"]
+            if (not isinstance(queue, dict) or not isinstance(queue.get("id"), str)
+                    or not re.fullmatch("[0-9a-f]{32}", queue["id"])
+                    or not isinstance(queue.get("name"), str) or not queue["name"].strip()):
+                raise ValueError(tr("流程文件格式无效"))
         for step in document["steps"]:
             if (not isinstance(step, dict) or not isinstance(step.get("type"), str)
                     or not step["type"].strip() or not isinstance(step.get("properties", {}), dict)):

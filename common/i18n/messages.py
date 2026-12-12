@@ -2,6 +2,7 @@
 
 
 ROWS = (
+    ("导出", "Export", "匯出", "エクスポート", "내보내기", "Exportar"),
     ("搜索章节或正文", "Search topics or text", "搜尋章節或內文", "章や本文を検索", "목차 또는 본문 검색", "Buscar en títulos y texto"),
     ("没有匹配的章节", "No matching topics", "沒有符合的章節", "該当する章はありません", "일치하는 항목 없음", "Sin resultados"),
     ("上一节", "Previous", "上一節", "前の節", "이전", "Anterior"),

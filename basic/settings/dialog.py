@@ -104,6 +104,7 @@ class SettingsDialog(QDialog):
         login_layout.addWidget(self.hide_username)
         self.login_group.hide()
         privacy_page.addWidget(self.login_group)
+        self._lan_page, _ = self._add_section("局域网协作")
         authorization_page, self._authorization_button = self._add_section("授权")
         group = QGroupBox(tr("授权"))
         self.authorization_group = group
@@ -200,6 +201,9 @@ class SettingsDialog(QDialog):
             QMessageBox.critical(self, tr("保存失败"), tr("无法保存语言设置") + f"\n{error_message(error)}")
 
     def bind_registry(self, registry) -> None:
+        from basic.lan_queue.page import attach_queue_ui
+
+        attach_queue_ui(self._lan_page, registry, settings=True)
         self._connection_preferences = registry.get_service("connection")
         self._log_service = registry.get_service("log")
         self.diagnostics_group.setVisible(self._log_service is not None)

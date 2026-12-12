@@ -38,6 +38,24 @@ Open the destination folder first. To upload, choose the remote folder on the ri
 
 ![File transfer · local files on the left, remote files on the right](docs/guide/en/images/sftp.svg)
 
+## LAN deployment queues
+
+Sharing a staging environment? Enable **Settings → LAN collaboration**, join the same queue on each PC, then select it in the workflow editor. Only full runs wait. Running selected steps or starting at a step bypasses the queue.
+
+![Illustration · Bind a workflow and queue a run](docs/guide/en/images/lan-queue.svg)
+
+[View instructions · LAN deployment queues](docs/guide/en/workflows.md#lan-deployment-queues)
+
+## Export and import configurations
+
+To move to another PC, open **Export** and select both the workflow and its hosts. On the destination PC, open **Export**, switch to **Import** and enter the transfer password. Name conflicts get a numbered suffix by default.
+
+![Illustration · Select workflows and hosts on the original PC](docs/guide/en/images/transfer-select.svg)
+
+[View instructions · Export and import configurations](docs/guide/en/settings.md#export-and-import-configurations)
+
+Both entries are visible in the free edition. Using them requires Plus.
+
 ## Feature walkthrough
 
 <details>

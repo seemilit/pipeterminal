@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title">
+<title id="title">Importar en el nuevo equipo y resolver duplicados</title>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, Yu Gothic, Malgun Gothic, sans-serif">
+<rect x="1" y="1" width="798" height="318" rx="12" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="22" y="36" font-size="18" font-weight="700" fill="#172f50" text-anchor="start">Importar   /   Renombrar automáticamente</text>
+<text x="776" y="35" font-size="13" font-weight="400" fill="#506783" text-anchor="end">Ejemplo visual</text>
+<rect x="18" y="62" width="764" height="240" rx="10" fill="#ffffff" stroke="#d7e2f0"/>
+<text x="40" y="94" font-size="16" font-weight="600" fill="#506783" text-anchor="start">En este equipo</text>
+<text x="750" y="94" font-size="14" font-weight="600" fill="#08785e" text-anchor="end">Conservar</text>
+<rect x="40" y="107" width="720" height="41" rx="7" fill="#f3f7fd" stroke="#f3f7fd"/>
+<text x="60" y="133" font-size="16" font-weight="600" fill="#172f50" text-anchor="start">Pruebas</text>
+<text x="740" y="133" font-size="15" font-weight="400" fill="#506783" text-anchor="end">192.0.2.10</text>
+<path d="M40 163H760" stroke="#d7e2f0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="40" y="193" font-size="16" font-weight="700" fill="#172f50" text-anchor="start">Importación</text>
+<text x="750" y="193" font-size="14" font-weight="600" fill="#2163db" text-anchor="end">Referencia actualizada</text>
+<rect x="40" y="208" width="260" height="67" rx="7" fill="#ebf3ff" stroke="#ebf3ff"/>
+<text x="60" y="235" font-size="13" font-weight="400" fill="#506783" text-anchor="start">Flujos</text>
+<text x="60" y="258" font-size="16" font-weight="700" fill="#172f50" text-anchor="start">Pedidos</text>
+<path d="M315 242H414M406 235L414 242L406 249" stroke="#2163db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="430" y="208" width="330" height="67" rx="7" fill="#e6f8f2" stroke="#e6f8f2"/>
+<text x="450" y="235" font-size="13" font-weight="400" fill="#506783" text-anchor="start">Hosts</text>
+<text x="450" y="258" font-size="16" font-weight="700" fill="#08785e" text-anchor="start">Pruebas (1)</text>
+<text x="740" y="258" font-size="14" font-weight="400" fill="#506783" text-anchor="end">192.0.2.20</text>
+</g>
+</svg>

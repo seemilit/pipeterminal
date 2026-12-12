@@ -4,6 +4,8 @@
 
 ## Meet PipeTerminal
 
+**Plus** · [LAN deployment queues](workflows.md#lan-deployment-queues) · [Export and import configurations](settings.md#export-and-import-configurations)
+
 #### Choose a workspace
 
 Save a host to open an SSH terminal or move files with SFTP. For a release you repeat, connect build, upload and verification steps in a workflow.

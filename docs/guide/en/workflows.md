@@ -60,6 +60,36 @@ The optional node name labels the card. The artifact name links a build to an up
 
 ## [Node reference](nodes.md)
 
+## LAN deployment queues
+
+The free edition shows this option. Using it requires Plus.
+
+#### Connect two PCs
+
+On both PCs, open **Settings → LAN collaboration**. Choose a display name, select the adapter on the shared LAN, set the same UDP broadcast port (default `39471`), enable collaboration and save. No separate server is required. Workflow names, display names, notes and status are public on the LAN. Use a trusted network and keep secrets out of notes.
+
+On PC A, open **Queues → Create queue** and name it Staging. On PC B, refresh **Queues**, select the discovered entry, check its short ID and click **Join queue**. Creating two queues with the same name gives them different IDs. If discovery fails, check the port and adapter on each PC, especially when using a VPN.
+
+![Illustration · Connect two PCs](images/lan-setup.svg)
+
+#### Bind a workflow and queue a run
+
+In the workflow editor, click **Queues** and choose the queue you joined. Click **Run**, check **Execution queue** and **Deployment history**, then optionally enter a note. Click **Queue run** to submit. If no one answers the brief probe, your run starts. Otherwise the tab shows how many runs are ahead and starts yours automatically when ready. Click **Cancel waiting** to withdraw. Choose **No queue** in the editor to remove the binding.
+
+![Illustration · Bind a workflow and queue a run](images/lan-queue.svg)
+
+#### When a run bypasses the queue
+
+**Run only this step**, running selected steps and starting from a step all run immediately, even when starting at the first step. Check the target host before running an upload or restart separately.
+
+With another run ahead, click **Run now** on the waiting tab or select your own waiting entry under **Execution queue** and confirm. The other run continues. Only do this if the deployments cannot interfere.
+
+#### Read deployment history and handle lost connections
+
+Each participating PC saves the events it receives. Under **Queues → Deployment history**, check the time, user, workflow, step and note. Detailed output stays in local execution history. Joining a queue requests recent events, but gaps are possible.
+
+Devices broadcast task status about every 2 seconds. After roughly 12 seconds of silence the next PC reassesses whether it can start. If broadcasts are blocked, the previous run may still be active. Both PCs could deploy at once. Verify the service state before proceeding.
+
 ## Runs and records
 
 ### Run a workflow

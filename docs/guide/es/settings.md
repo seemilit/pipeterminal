@@ -66,6 +66,32 @@ Solo cambia la presentación. SSH usa la dirección real. Revisa también la sal
 
 ![Ocultar IP y puerto](images/privacy.svg)
 
+## Exportar e importar configuraciones
+
+La opción aparece en la edición gratuita. Para usarla se necesita Plus.
+
+#### Seleccionar flujos y hosts en el equipo de origen
+
+Abre **Exportar** en la barra lateral. Al principio no hay nada seleccionado. Despliega Flujos y Hosts para marcar elementos sueltos, marca un grupo entero o usa **Seleccionar todo**. Los hosts no se seleccionan automáticamente. Si Pedidos sube archivos y reinicia un servicio en Pruebas, marca ambos.
+
+![Ejemplo visual · Seleccionar flujos y hosts en el equipo de origen](images/transfer-select.svg)
+
+#### Elegir una contraseña de transferencia
+
+Crea una **Contraseña de transferencia** para el archivo y repítela en **Confirmar contraseña**. Pulsa **Exportar** para guardar el archivo `.pthosts`. Guarda la contraseña por separado. La necesitarás para importar. Si la olvidas, vuelve a exportar desde el equipo de origen.
+
+Las contraseñas de acceso y de claves privadas solo se incluyen si marcas la opción. De las claves privadas solo se guarda la ruta. Transfiere los archivos de claves por separado de forma segura. Revisa los scripts y comandos antes de compartirlos, ya que se copian tal cual.
+
+#### Importar en el nuevo equipo y resolver duplicados
+
+Abre **Exportar** y cambia a **Importar** en la parte superior. Elige cómo resolver los conflictos, introduce la contraseña de transferencia y pulsa **Importar** para seleccionar un archivo de confianza. Despliega los detalles y revisa los nombres antes de confirmar. El equipo de destino vuelve a cifrar la configuración localmente.
+
+**Renombrar automáticamente** añade el siguiente número disponible, por ejemplo Pruebas (1), y actualiza las referencias al host en los flujos importados juntos. **Omitir duplicados** conserva los elementos locales. **Sobrescribir duplicados** pide una segunda confirmación y borra las contraseñas que no se exportaron.
+
+![Ejemplo visual · Importar en el nuevo equipo y resolver duplicados](images/transfer-rename.svg)
+
+Antes de ejecutar, revisa los hosts, los scripts, los directorios de proyecto, las rutas de las claves y los comandos iniciales. Si el flujo tiene una cola asignada, únete a la misma cola en el equipo nuevo.
+
 ## Licencia
 
 ### Gestionar la activación

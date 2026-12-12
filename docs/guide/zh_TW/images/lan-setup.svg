@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title">
+<title id="title">連接兩臺電腦</title>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, Yu Gothic, Malgun Gothic, sans-serif">
+<rect x="1" y="1" width="798" height="318" rx="12" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="22" y="36" font-size="18" font-weight="700" fill="#172f50" text-anchor="start">設定   /   區域網路協作</text>
+<text x="776" y="35" font-size="13" font-weight="400" fill="#506783" text-anchor="end">教學示意圖</text>
+<rect x="18" y="62" width="380" height="240" rx="10" fill="#ffffff" stroke="#d7e2f0"/>
+<rect x="412" y="62" width="370" height="240" rx="10" fill="#ffffff" stroke="#d7e2f0"/>
+<text x="38" y="94" font-size="16" font-weight="700" fill="#172f50" text-anchor="start">區域網路協作</text>
+<rect x="328" y="78" width="46" height="23" rx="11" fill="#2163db" stroke="#2163db"/>
+<rect x="354" y="81" width="17" height="17" rx="8" fill="#ffffff" stroke="#ffffff"/>
+<text x="38" y="137" font-size="14" font-weight="400" fill="#172f50" text-anchor="start">顯示名稱</text>
+<rect x="229" y="117" width="145" height="30" rx="7" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="241" y="137" font-size="14" font-weight="400" fill="#172f50" text-anchor="start">Alex</text>
+<text x="38" y="179" font-size="14" font-weight="400" fill="#172f50" text-anchor="start">網卡</text>
+<rect x="229" y="159" width="145" height="30" rx="7" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="241" y="179" font-size="14" font-weight="400" fill="#172f50" text-anchor="start">Ethernet</text>
+<text x="38" y="221" font-size="14" font-weight="400" fill="#172f50" text-anchor="start">廣播連接埠</text>
+<rect x="229" y="201" width="145" height="30" rx="7" fill="#f3f7fd" stroke="#d7e2f0"/>
+<text x="241" y="221" font-size="14" font-weight="400" fill="#172f50" text-anchor="start">39471</text>
+<rect x="269" y="250" width="105" height="34" rx="7" fill="#2163db" stroke="#2163db"/>
+<text x="321.5" y="272" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">儲存</text>
+<rect x="432" y="82" width="69" height="30" rx="7" fill="#ebf3ff" stroke="#ebf3ff"/>
+<text x="466" y="102" font-size="14" font-weight="700" fill="#2163db" text-anchor="middle">PC A</text>
+<text x="515" y="103" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">建立佇列</text>
+<rect x="432" y="124" width="330" height="39" rx="7" fill="#f3f7fd" stroke="#f3f7fd"/>
+<text x="448" y="149" font-size="15" font-weight="400" fill="#172f50" text-anchor="start">測試環境</text>
+<text x="744" y="149" font-size="15" font-weight="600" fill="#2163db" text-anchor="end">8f21ac03</text>
+<rect x="432" y="192" width="69" height="30" rx="7" fill="#ebf3ff" stroke="#ebf3ff"/>
+<text x="466" y="212" font-size="14" font-weight="700" fill="#2163db" text-anchor="middle">PC B</text>
+<text x="515" y="213" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">加入佇列</text>
+<rect x="432" y="234" width="330" height="39" rx="7" fill="#f3f7fd" stroke="#f3f7fd"/>
+<text x="448" y="259" font-size="15" font-weight="400" fill="#172f50" text-anchor="start">測試環境</text>
+<text x="744" y="259" font-size="15" font-weight="600" fill="#2163db" text-anchor="end">8f21ac03</text>
+<path d="M432 177H762" stroke="#d7e2f0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+</svg>
