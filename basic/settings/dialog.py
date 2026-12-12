@@ -296,8 +296,6 @@ class SettingsDialog(QDialog):
         try:
             self._authorization.activate(self.code.text())
         except LicenseError as exc:
-            if exc.reason == "cancelled":
-                return
             QMessageBox.warning(self, tr("授权"), tr(_STATUS_TEXT.get(exc.reason, "授权码无效")))
         except (OSError, ValueError) as exc:
             QMessageBox.warning(self, tr("授权"), tr("操作失败：{0}", error_message(exc)))

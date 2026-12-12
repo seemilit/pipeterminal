@@ -7,9 +7,8 @@ import re
 
 from PySide6.QtCore import QTimer, QUrl, Qt
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
-from PySide6.QtWidgets import QMessageBox, QProgressDialog
+from PySide6.QtWidgets import QProgressDialog
 
-from common.i18n import tr
 from .model import LicenseError
 from .token import encode_bytes
 
@@ -60,15 +59,6 @@ def request_json(parent, base: str, route: str, payload: dict, label: str, *, ad
     if (not url.isValid() or url.scheme() not in schemes or not url.host() or url.port() == 0
             or url.userInfo() or url.hasQuery() or url.hasFragment()):
         raise LicenseError("endpoint")
-    if route == "redeem" and url.scheme() == "http":
-        answer = QMessageBox.warning(
-            parent, tr("授权"),
-            tr("将通过 HTTP 连接 {0}。兑换码、设备摘要和授权凭证可能被截获。是否继续？", url.authority()),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-        if answer != QMessageBox.StandardButton.Yes:
-            raise LicenseError("cancelled")
     url.setPath(url.path().rstrip("/") + "/v1/" + route)
     request = QNetworkRequest(url)
     request.setAttribute(QNetworkRequest.Attribute.RedirectPolicyAttribute,

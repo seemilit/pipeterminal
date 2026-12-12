@@ -43,8 +43,6 @@ def prompt_activation(registry, parent, feature, *, detail=None, alternative=Non
         try:
             authorization.activate(code)
         except LicenseError as error:
-            if error.reason == "cancelled":
-                return False
             QMessageBox.warning(parent, title, tr(_ERROR_LABELS.get(error.reason, "授权码无效")))
         except (OSError, ValueError) as error:
             QMessageBox.warning(parent, title, tr("操作失败：{0}", error_message(error)))
