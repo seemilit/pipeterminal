@@ -40,7 +40,7 @@ Open the destination folder first. To upload, choose the remote folder on the ri
 
 ## LAN deployment queues
 
-Sharing a staging environment? Enable **Settings → LAN collaboration**, join the same queue on each PC, then select it in the workflow editor. Only full runs wait. Running selected steps or starting at a step bypasses the queue.
+Sharing a staging environment? Enable **Settings → LAN collaboration**, use **Queues** at the top of each workflow editor to create or join and link the same queue. Only full runs wait. Running selected steps or starting at a step bypasses the queue.
 
 ![Illustration · Bind a workflow and queue a run](docs/guide/en/images/lan-queue.svg)
 
@@ -115,6 +115,8 @@ Click empty canvas space to see all output again. Drag a terminal tab to the rig
 <summary>Choose a theme</summary>
 
 Open **Settings → Appearance** using the gear icon. Choose the interface and Shell themes independently, preview the colors and save.
+
+Queue tables, file lists and transfer lists follow the application theme. Selected rows have a stronger tint than rows under the pointer.
 
 ![Choose a theme](docs/guide/en/images/shell-theme.svg)
 

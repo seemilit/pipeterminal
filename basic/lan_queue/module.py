@@ -9,14 +9,8 @@ def register_translations():
         register_messages(language, messages)
 
 
-def create_page():
-    from .page import QueuePage
-
-    return QueuePage()
-
-
 def get_module():
     return ModuleDescriptor(
-        id="lan_queue", name="队列", icon="shell_transfers", order=400,
-        page_factory=create_page, page_kind="home", on_startup=register_translations,
+        id="lan_queue", name="队列", sidebar=False, order=400,
+        on_startup=register_translations,
     )

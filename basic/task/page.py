@@ -15,6 +15,7 @@ from common.qt.document_history import open_document_history
 from common.qt.module_page import ModulePage
 from common.settings.store import SettingsStore
 
+from basic.lan_queue.button import QueueButton
 from .edit_history import EditHistory
 from .environment import environment_issue, local_interpreter
 from .history import STATES, RunHistoryDialog, RunHistoryStore
@@ -83,8 +84,8 @@ class TaskPage(ModulePage):
         self.notice = QLabel(tr("暂无流程"))
         self.notice.setObjectName("taskMetadata")
         header.addWidget(self.notice)
-        self.queue_button = QPushButton(tr("队列"))
-        self.queue_button.clicked.connect(self._choose_queue)
+        self.queue_button = QueueButton(editable=True)
+        self.queue_button.binding_changed.connect(self._choose_queue)
         header.addWidget(self.queue_button)
         self.execute_button = QPushButton(tr("执行"))
         self.execute_button.setObjectName("taskExecuteButton")
@@ -203,6 +204,7 @@ class TaskPage(ModulePage):
 
     def bind_registry(self, registry):
         super().bind_registry(registry)
+        self.queue_button.bind_registry(registry)
         self.store.history_service = lambda: registry.get_service("history")
         self.run_manager = registry.get_service("task_runs")
         if self.run_manager is None:
@@ -277,7 +279,7 @@ class TaskPage(ModulePage):
                 page.workspace_item_id, preview=page, source=page.document, legacy=legacy, **options,
             )
 
-        page = TaskExecutionPage(name, document, execute)
+        page = TaskExecutionPage(name, document, execute, registry=self.registry)
         panel_id = f"execute.{uuid4().hex}"
 
         def close():
@@ -502,13 +504,8 @@ class TaskPage(ModulePage):
         if changed:
             self.workspace_directory_changed.emit()
 
-    def _choose_queue(self):
-        service = self.registry.get_service("lan_collaboration")
-        if service is None:
-            prompt_activation(self.registry, self, tr("局域网协作"))
-            return
-        binding = service.choose_queue(self, self._document.get("lan_queue"))
-        if binding is None or binding == self._document.get("lan_queue", {}):
+    def _choose_queue(self, binding):
+        if self._document is None or binding == self._document.get("lan_queue", {}):
             return
         self._remember_edit()
         if binding:
@@ -527,8 +524,7 @@ class TaskPage(ModulePage):
         self.execute_button.setEnabled(self.is_action_enabled("execute"))
         editable = self._document is not None
         self.queue_button.setEnabled(editable)
-        binding = (self._document or {}).get("lan_queue")
-        self.queue_button.setText(tr("队列 · {0}", binding["name"]) if binding else tr("队列"))
+        self.queue_button.set_workflow(self.current_name, self._document)
         self.add_step.setEnabled(editable)
         self.flow.set_editable(editable)
         self.flow.parallel_enabled = editable and self._parallel_scheduler() is not None
@@ -1279,7 +1275,7 @@ class TaskPage(ModulePage):
 
     def _show_run_in_page(self, run, preview):
         page = TaskRunPage(
-            self.run_manager, run,
+            self.run_manager, run, registry=self.registry,
             execute=lambda **options: self._execute_named_task(
                 preview.workspace_item_id,
                 preview=preview, source=run.document, **options,

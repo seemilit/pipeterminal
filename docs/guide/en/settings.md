@@ -26,6 +26,12 @@ Preview a theme. Check selected rows, disabled buttons and workflow connections 
 
 ![Application theme](images/pipeterminal-themes.svg)
 
+#### Alternating, hovered and selected rows
+
+A subtle change in background helps you read across alternating rows. Hovering adds a light tint of the accent color. Clicking a row gives it a stronger tint that stays when you move the pointer away.
+
+To compare the two states, select a row in deployment history and hover over the next one. Custom themes derive these colors from the panel background, text and accent colors.
+
 ### Shell theme
 
 Choose the terminal palette separately. Compare command text, errors and selected text against the background, then save.

@@ -36,16 +36,16 @@ class Sidebar(QFrame):
         layout.setSpacing(0)
         self._navigation = QWidget()
         self._navigation.setObjectName("moduleNavigation")
-        self._navigation.setFixedWidth(80)
+        self._navigation.setFixedWidth(64)
         navigation_layout = QVBoxLayout(self._navigation)
-        navigation_layout.setContentsMargins(8, 16, 8, 16)
+        navigation_layout.setContentsMargins(4, 10, 4, 10)
         navigation_layout.setSpacing(0)
         self._navigation_layout = QVBoxLayout()
-        self._navigation_layout.setSpacing(8)
+        self._navigation_layout.setSpacing(4)
         navigation_layout.addLayout(self._navigation_layout)
         navigation_layout.addStretch(1)
         self._bottom_layout = QVBoxLayout()
-        self._bottom_layout.setSpacing(8)
+        self._bottom_layout.setSpacing(4)
         navigation_layout.addLayout(self._bottom_layout)
         layout.addWidget(self._navigation)
         self.directory_panel = DirectoryPanel()
@@ -96,8 +96,8 @@ class Sidebar(QFrame):
 
     def _update_navigation_width(self) -> None:
         width = max(
-            80,
-            *(button.fontMetrics().horizontalAdvance(button.text()) + 24
+            64,
+            *(button.fontMetrics().horizontalAdvance(button.text()) + 20
               for button in self._items.values()),
         )
         self._navigation.setFixedWidth(width)

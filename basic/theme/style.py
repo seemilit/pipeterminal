@@ -3,7 +3,19 @@
 from .palettes import ThemePalette
 
 
+def _mix_color(base: str, tint: str, weight: float) -> str:
+    channels = (
+        round(int(base[i:i + 2], 16) * (1 - weight) + int(tint[i:i + 2], 16) * weight)
+        for i in (1, 3, 5)
+    )
+    return "#" + "".join(f"{value:02x}" for value in channels)
+
+
 def build_stylesheet(theme: ThemePalette, *, translucent_workspace: bool = False) -> str:
+    alternate = _mix_color(theme.surface, theme.foreground, 0.055 if theme.dark else 0.035)
+    row_hover = _mix_color(theme.surface, theme.accent, 0.13 if theme.dark else 0.09)
+    row_selected = _mix_color(theme.surface, theme.accent, 0.32 if theme.dark else 0.23)
+    row_text = theme.foreground if theme.dark else _mix_color(theme.foreground, theme.accent, 0.52)
     stylesheet = f"""
 QWidget {{ color: {theme.foreground}; }}
 QLabel#pageTitle {{ font-size: 20px; font-weight: 600; }}
@@ -231,6 +243,16 @@ QListWidget, QTreeWidget, QAbstractItemView, QLineEdit, QComboBox, QPlainTextEdi
     background: {theme.surface}; color: {theme.foreground};
     border: 1px solid {theme.border}; border-radius: 5px;
     selection-background-color: {theme.selection}; selection-color: {theme.selection_text};
+}}
+QTableView, QTreeView[alternatingRowColors="true"] {{
+    alternate-background-color: {alternate};
+    selection-background-color: {row_selected}; selection-color: {row_text};
+}}
+QTableView::item:hover:!selected, QTreeView[alternatingRowColors="true"]::item:hover:!selected {{
+    background-color: {row_hover};
+}}
+QTableView::item:selected, QTreeView[alternatingRowColors="true"]::item:selected {{
+    background-color: {row_selected}; color: {row_text};
 }}
 QLineEdit, QComboBox {{ padding: 4px 8px; min-height: 22px; }}
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QTextEdit:focus {{ border-color: {theme.accent}; }}

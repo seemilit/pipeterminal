@@ -68,13 +68,15 @@ The free edition shows this option. Using it requires Plus.
 
 On both PCs, open **Settings → LAN collaboration**. Choose a display name, select the adapter on the shared LAN, set the same UDP broadcast port (default `39471`), enable collaboration and save. No separate server is required. Workflow names, display names, notes and status are public on the LAN. Use a trusted network and keep secrets out of notes.
 
-On PC A, open **Queues → Create queue** and name it Staging. On PC B, refresh **Queues**, select the discovered entry, check its short ID and click **Join queue**. Creating two queues with the same name gives them different IDs. If discovery fails, check the port and adapter on each PC, especially when using a VPN.
+On each PC, open the workflow and click **Queues** at the top of the editor. On PC A, open **Queues → Create queue** and name it Staging. On PC B, refresh **Queues**, select the discovered entry, check its short ID and click **Join and link**. Creating two queues with the same name gives them different IDs. If discovery fails, check the port and adapter on each PC, especially when using a VPN.
 
 ![Illustration · Connect two PCs](images/lan-setup.svg)
 
 #### Bind a workflow and queue a run
 
-In the workflow editor, click **Queues** and choose the queue you joined. Click **Run**, check **Execution queue** and **Deployment history**, then optionally enter a note. Click **Queue run** to submit. If no one answers the brief probe, your run starts. Otherwise the tab shows how many runs are ahead and starts yours automatically when ready. Click **Cancel waiting** to withdraw. Choose **No queue** in the editor to remove the binding.
+Creating a queue links this workflow. Select any queue to preview runs and recent history without joining. A ✓ marks the linked queue. For a queue already joined on this PC, click **Link workflow**. Select the checked queue and click **Unlink workflow** to detach only this workflow. The run view lets you inspect queues without changing the link.
+
+Click **Run**, check **Execution queue** and **Deployment history**, then optionally enter a note. Click **Queue run** to submit. If no one answers the brief probe, your run starts. Otherwise the tab shows how many runs are ahead and starts yours automatically when ready. Click **Cancel waiting** to withdraw.
 
 ![Illustration · Bind a workflow and queue a run](images/lan-queue.svg)
 

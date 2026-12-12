@@ -40,7 +40,7 @@ Abre primero la carpeta de destino. Para subir archivos, elige la carpeta remota
 
 ## Colas de despliegue en LAN
 
-Si compartes un entorno de pruebas, activa **Ajustes → Colaboración LAN**, únete a la misma cola en cada equipo y selecciónala en el editor. Solo las ejecuciones completas esperan turno. Los pasos seleccionados y las ejecuciones desde un paso concreto empiezan de inmediato.
+Si compartes un entorno de pruebas, activa **Ajustes → Colaboración LAN**, usa **Colas** en la parte superior del editor de cada flujo para crear o elegir la misma cola y vincularla. Solo las ejecuciones completas esperan turno. Los pasos seleccionados y las ejecuciones desde un paso concreto empiezan de inmediato.
 
 ![Ejemplo visual · Vincular un flujo y solicitar turno](docs/guide/es/images/lan-queue.svg)
 
@@ -115,6 +115,8 @@ Haz clic en una zona vacía del lienzo para volver a ver toda la salida. Arrastr
 <summary>Cambiar el tema</summary>
 
 Pulsa el engranaje y abre **Ajustes → Apariencia**. Elige los temas de la interfaz y de Shell por separado, revisa la vista previa y guarda los cambios.
+
+Las tablas de colas y las listas de archivos y transferencias usan el tema de la aplicación. La fila seleccionada tiene un tono más intenso que la fila bajo el puntero.
 
 ![Cambiar el tema](docs/guide/es/images/shell-theme.svg)
 

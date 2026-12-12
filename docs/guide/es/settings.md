@@ -26,6 +26,12 @@ Previsualiza el tema. Revisa filas seleccionadas, botones desactivados y conexio
 
 ![Tema de la aplicación](images/pipeterminal-themes.svg)
 
+#### Cómo distinguir las filas alternas, resaltadas y seleccionadas
+
+El fondo alterna entre dos tonos muy parecidos para facilitar la lectura horizontal. Al pasar el puntero por una fila, aparece un tono suave del color de acento. Al hacer clic, el tono se intensifica y se mantiene al retirar el puntero.
+
+Para comparar ambos estados, selecciona una fila del historial de despliegues y pasa el puntero por la siguiente. Los temas personalizados calculan estos tonos a partir del fondo del panel, el color del texto y el color de acento.
+
 ### Tema de terminal
 
 Elige por separado la paleta de la terminal. Comprueba el contraste del texto, los errores y la selección antes de guardar.

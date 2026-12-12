@@ -68,13 +68,15 @@ La opción aparece en la edición gratuita. Para usarla se necesita Plus.
 
 En ambos equipos, abre **Ajustes → Colaboración LAN**. Elige un nombre visible y el adaptador de la misma red local. Usa el mismo puerto UDP de difusión (por defecto `39471`), activa la colaboración y guarda. No necesitas un servidor adicional. La red recibe los nombres de los flujos, los usuarios, las notas y los estados. Usa una red de confianza y evita escribir contraseñas en las notas.
 
-En el equipo A, abre **Colas → Crear cola** y llámala Pruebas. En el equipo B, actualiza la lista, comprueba el identificador corto de la cola detectada y pulsa **Unirse a la cola**. Dos colas creadas por separado tienen identificadores distintos aunque se llamen igual. Si no aparece, revisa el puerto y el adaptador, especialmente si usas una VPN.
+En cada equipo, abre el flujo y pulsa **Colas** en la parte superior del editor. En el equipo A, abre **Colas → Crear cola** y llámala Pruebas. En el equipo B, actualiza la lista, comprueba el identificador corto de la cola detectada y pulsa **Unirse y vincular**. Dos colas creadas por separado tienen identificadores distintos aunque se llamen igual. Si no aparece, revisa el puerto y el adaptador, especialmente si usas una VPN.
 
 ![Ejemplo visual · Conectar dos equipos](images/lan-setup.svg)
 
 #### Vincular un flujo y solicitar turno
 
-En el editor, abre **Colas** y selecciona la cola a la que te uniste. Pulsa **Ejecutar**, consulta la cola de ejecución y el historial de despliegues y añade una nota si quieres. Pulsa **Encolar ejecución** para enviar la solicitud. Si nadie responde a la consulta inicial, empieza la ejecución. Si hay tareas delante, la pestaña muestra cuántas quedan y el flujo empieza automáticamente al llegar su turno. Pulsa **Cancelar espera** para retirarte o elige **Sin cola** en el editor para desvincular el flujo.
+Al crear la cola se vincula el flujo actual. Selecciona cualquier cola para consultar la espera y el historial reciente sin unirte. Si el equipo ya participa, pulsa **Vincular flujo**. Selecciona la cola marcada con ✓ y pulsa **Desvincular flujo** para quitar solo este vínculo. La vista de ejecución permite consultar las colas sin cambiar el vínculo.
+
+Pulsa **Ejecutar**, consulta la cola de ejecución y el historial de despliegues y añade una nota si quieres. Pulsa **Encolar ejecución** para enviar la solicitud. Si nadie responde a la consulta inicial, empieza la ejecución. Si hay tareas delante, la pestaña muestra cuántas quedan y el flujo empieza automáticamente al llegar su turno. Pulsa **Cancelar espera** para retirarte.
 
 ![Ejemplo visual · Vincular un flujo y solicitar turno](images/lan-queue.svg)
 

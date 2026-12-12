@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QMessageBox, QSplitter, QStac
 from common.i18n import tr
 from common.i18n.widgets import QComboBox, QLabel, QPushButton, QPlainTextEdit
 from common.qt.module_page import ModulePage
+from basic.lan_queue.button import QueueButton
 from basic.log.viewer import LogViewer
 from .history import STATES
 from .views import TaskFlowView, parameter_summary
@@ -139,7 +140,7 @@ class TaskExecutionPage(ModulePage):
     fills_panel_workspace = True
     workspace_numbered = True
 
-    def __init__(self, name, document, execute):
+    def __init__(self, name, document, execute, *, registry=None):
         super().__init__()
         self.setObjectName("taskEditor")
         self.setWindowTitle(name)
@@ -156,6 +157,8 @@ class TaskExecutionPage(ModulePage):
         title.setObjectName("pageTitle")
         header.addWidget(title)
         header.addStretch()
+        self.queue_button = QueueButton(registry)
+        header.addWidget(self.queue_button)
         self.execute_button = QPushButton(tr("执行"))
         self.execute_button.clicked.connect(lambda _checked=False: execute())
         self.flow = RunFlowView()
@@ -172,6 +175,7 @@ class TaskExecutionPage(ModulePage):
 
     def display_workflow(self, document):
         self.document = document
+        self.queue_button.set_workflow(self.workspace_item_id, document)
         self.execute_button.setEnabled(bool(document["steps"]))
         self.flow.display_steps(document["steps"], graph=document)
         self.parameters.display_steps(document["steps"])
@@ -225,7 +229,7 @@ class TaskExecutionPage(ModulePage):
 class TaskRunPage(ModulePage):
     fills_panel_workspace = True
 
-    def __init__(self, manager, run, *, execute, back=None, parent=None):
+    def __init__(self, manager, run, *, execute, back=None, parent=None, registry=None):
         super().__init__(parent)
         self.manager, self.run = manager, run
         self.close_after_stop = False
@@ -239,6 +243,9 @@ class TaskRunPage(ModulePage):
         header.addStretch()
         self.status = QLabel()
         header.addWidget(self.status)
+        self.queue_button = QueueButton(registry)
+        self.queue_button.set_workflow(run.task_name, run.document)
+        header.addWidget(self.queue_button)
         self.resolve = QPushButton(tr("解决冲突"))
         self.resolve.clicked.connect(self._resolve)
         header.addWidget(self.resolve)

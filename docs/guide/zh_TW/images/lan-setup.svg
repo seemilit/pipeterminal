@@ -28,7 +28,7 @@
 <text x="744" y="149" font-size="15" font-weight="600" fill="#2163db" text-anchor="end">8f21ac03</text>
 <rect x="432" y="192" width="69" height="30" rx="7" fill="#ebf3ff" stroke="#ebf3ff"/>
 <text x="466" y="212" font-size="14" font-weight="700" fill="#2163db" text-anchor="middle">PC B</text>
-<text x="515" y="213" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">加入佇列</text>
+<text x="515" y="213" font-size="15" font-weight="600" fill="#172f50" text-anchor="start">加入並綁定</text>
 <rect x="432" y="234" width="330" height="39" rx="7" fill="#f3f7fd" stroke="#f3f7fd"/>
 <text x="448" y="259" font-size="15" font-weight="400" fill="#172f50" text-anchor="start">測試環境</text>
 <text x="744" y="259" font-size="15" font-weight="600" fill="#2163db" text-anchor="end">8f21ac03</text>
