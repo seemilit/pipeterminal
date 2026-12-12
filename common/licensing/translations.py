@@ -4,7 +4,7 @@ from common.i18n import register_messages
 
 
 EXCHANGE_ERRORS = {
-    "endpoint": "尚未配置有效的 HTTPS 激活地址",
+    "endpoint": "尚未配置有效的 HTTP 或 HTTPS 激活地址",
     "network": "兑换服务暂时不可用，请稍后用原码重试",
     "rate_limit": "请求过于频繁，请稍后重试",
     "disabled": "兑换码已停用",
@@ -66,22 +66,28 @@ def install_translations() -> None:
     }
     for language, values in translations.items():
         register_messages(language, dict(zip(sources, values, strict=True)))
-    exchange = (*EXCHANGE_ERRORS.values(), "正在兑换激活码…", "请输入 16 位兑换码或离线授权码")
+    exchange = (*EXCHANGE_ERRORS.values(), "正在兑换激活码…", "请输入 16 位兑换码或离线授权码",
+                "将通过 HTTP 连接 {0}。兑换码、设备摘要和授权凭证可能被截获。是否继续？")
     for language, values in {
-        "en": ("Set a valid HTTPS activation URL", "Activation unavailable. Retry with the same code later.",
+        "en": ("Set a valid HTTP or HTTPS activation URL", "Activation unavailable. Retry with the same code later.",
                "Too many requests. Try again later.", "Code disabled", "Device limit reached",
-               "Cannot verify this device", "Redeeming code…", "Enter a 16-character code or offline license"),
-        "zh_TW": ("尚未設定有效的 HTTPS 啟用網址", "兌換服務暫時無法使用，請稍後使用原碼重試",
+               "Cannot verify this device", "Redeeming code…", "Enter a 16-character code or offline license",
+               "Connecting to {0} over HTTP. Your code, device hash and license could be intercepted. Continue?"),
+        "zh_TW": ("尚未設定有效的 HTTP 或 HTTPS 啟用網址", "兌換服務暫時無法使用，請稍後使用原碼重試",
                   "請求過於頻繁，請稍後重試", "兌換碼已停用", "已達啟用裝置數量上限",
-                  "無法驗證此裝置", "正在兌換啟用碼…", "請輸入 16 位兌換碼或離線授權碼"),
-        "ja": ("有効な HTTPS 認証先を設定してください", "時間をおいて同じコードで再試行してください",
+                  "無法驗證此裝置", "正在兌換啟用碼…", "請輸入 16 位兌換碼或離線授權碼",
+                  "將透過 HTTP 連線至 {0}。兌換碼、裝置摘要和授權憑證可能被攔截。是否繼續？"),
+        "ja": ("有効な HTTP または HTTPS 認証先を設定してください", "時間をおいて同じコードで再試行してください",
                "リクエストが多すぎます。後で再試行してください", "コードは無効化されています", "デバイス数の上限です",
-               "この端末を確認できません", "コードを認証中…", "16 文字のコードまたはオフラインライセンスを入力"),
-        "ko": ("유효한 HTTPS 인증 주소를 설정하세요", "나중에 같은 코드로 다시 시도하세요",
+               "この端末を確認できません", "コードを認証中…", "16 文字のコードまたはオフラインライセンスを入力",
+               "HTTP で {0} に接続します。コード、端末のハッシュ値、ライセンスが傍受される恐れがあります。続行しますか？"),
+        "ko": ("유효한 HTTP 또는 HTTPS 인증 주소를 설정하세요", "나중에 같은 코드로 다시 시도하세요",
                "요청이 너무 많습니다. 나중에 다시 시도하세요", "사용 중지된 코드입니다", "기기 수 한도에 도달했습니다",
-               "이 기기를 확인할 수 없습니다", "코드 인증 중…", "16자리 코드 또는 오프라인 라이선스 입력"),
-        "es": ("Configura una URL HTTPS de activación válida", "Servicio no disponible. Reintenta con el mismo código.",
+               "이 기기를 확인할 수 없습니다", "코드 인증 중…", "16자리 코드 또는 오프라인 라이선스 입력",
+               "{0}에 HTTP로 연결합니다. 코드, 기기 해시 및 라이선스가 노출될 수 있습니다. 계속하시겠습니까?"),
+        "es": ("Configura una URL HTTP o HTTPS de activación válida", "Servicio no disponible. Reintenta con el mismo código.",
                "Demasiadas solicitudes. Inténtalo más tarde.", "Código desactivado", "Límite de dispositivos alcanzado",
-               "No se pudo verificar el dispositivo", "Canjeando código…", "Introduce 16 caracteres o una licencia sin conexión"),
+               "No se pudo verificar el dispositivo", "Canjeando código…", "Introduce 16 caracteres o una licencia sin conexión",
+               "Conexión a {0} por HTTP. Se podrían interceptar el código, el hash del dispositivo y la licencia. ¿Continuar?"),
     }.items():
         register_messages(language, dict(zip(exchange, values, strict=True)))
