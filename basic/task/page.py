@@ -15,8 +15,10 @@ from common.qt.document_history import open_document_history
 from common.qt.module_page import ModulePage
 from common.settings.store import SettingsStore
 
+from basic.ai.assistant import AssistantButton
 from basic.lan_queue.button import QueueButton
 from .edit_history import EditHistory
+from .editor import WorkflowEditor
 from .environment import environment_issue, local_interpreter
 from .history import STATES, RunHistoryDialog, RunHistoryStore
 from .validation import prepare_workflow
@@ -200,7 +202,38 @@ class TaskPage(ModulePage):
         self.library_panel.setVisible(self._library_visible)
         self._views_ready = True
         self.new_panel_requested.connect(self.create_task)
+        self.workflow_editor = WorkflowEditor(self)
+        self.assistant = AssistantButton(self, self._assistant_context, apply_field=self._apply_assistant_field)
         self._update_state()
+
+    def _assistant_context(self):
+        item = self.steps.currentItem()
+        if self._document and item is not None:
+            index = item.data(0, Qt.ItemDataRole.UserRole)
+            if 0 <= index < len(self._document["steps"]):
+                kind = self._document["steps"][index]["type"]
+                if kind in STEP_LABELS:
+                    return kind, tr("第 {0} 步：{1}", index + 1, tr(STEP_LABELS[kind])), id(self._document), id(self._document["steps"][index])
+        return "workflow", tr("流程")
+
+    def _apply_assistant_field(self, target, field, value):
+        if target != self._assistant_context() or target[0] != "WAIT":
+            return False
+        from .wait import wait_seconds
+        from basic.ai.local_answers import valid_wait_name
+
+        if field == "seconds":
+            try:
+                seconds = wait_seconds({"SECONDS": value})
+            except ValueError:
+                return False
+            self._parameters_changed({"SECONDS": str(seconds)})
+        elif field == "name" and valid_wait_name(value):
+            self._node_name_changed(value)
+        else:
+            return False
+        self._select_step_view()
+        return True
 
     def bind_registry(self, registry):
         super().bind_registry(registry)
@@ -625,6 +658,7 @@ class TaskPage(ModulePage):
         self._display_selected_parameters(entries, index)
 
     def _display_selected_parameters(self, entries, index):
+        self.assistant.refresh_context()
         step = entries[index] if index is not None and 0 <= index < len(entries) else None
         self.parameters.display_step(
             step, index, artifact_options=self._preceding_artifacts(index), artifact_results=self._artifacts,
@@ -710,7 +744,6 @@ class TaskPage(ModulePage):
             raise ValueError(issue)
         steps = self._document["steps"]
         source = START if source_index == -1 else steps[source_index]["node_id"]
-        incoming = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}[direction]
         links = self._document["links"]
         existing = [link for link in links if link[0] == source]
         insert_inline = replace_link is not None or self._parallel_scheduler() is None and bool(existing)
@@ -719,13 +752,8 @@ class TaskPage(ModulePage):
         if replace_link is not None and replace_link not in existing:
             raise ValueError(tr("连线已变化，请重新选择"))
         self._remember_edit()
-        if insert_inline:
-            old = replace_link if replace_link is not None else existing[0]
-            links.remove(old)
-            append_node(self._document, step, source, direction, incoming)
-            links.append([step["node_id"], old[1], "", old[3]])
-        else:
-            append_node(self._document, step, source, direction, incoming)
+        old = (replace_link or existing[0]) if insert_inline else None
+        self.workflow_editor.insert(self._document, step, source, direction, old)
 
     def _add_from_arrow(self, index, direction, kind):
         self._add_step(source_index=index, direction=direction, step_type=kind)
@@ -896,21 +924,7 @@ class TaskPage(ModulePage):
         try:
             step["properties"].update(self.parameters.values())
             append_node(document, step, START, "bottom")
-            base = str(tr("未命名"))
-            existing = {name.casefold() for name in self.store.list_names()}
-            number = 1
-            while True:
-                name = base if number == 1 else f"{base} {number}"
-                if name.casefold() not in existing:
-                    try:
-                        self.store.create(name, document)
-                        break
-                    except FileExistsError:
-                        pass
-                number += 1
-            self._refresh_directory()
-            self._load_task(name, selected=0)
-            self._edit_history.remember(empty)
+            self.workflow_editor.create(document, empty, 0)
             self._edit_step()
         except (OSError, ValueError) as error:
             self.parameters.display_step(None)
@@ -949,6 +963,7 @@ class TaskPage(ModulePage):
         self._step_updated(index, item, step)
 
     def _step_updated(self, index, item, step):
+        self.assistant.refresh_context()
         item.setText(0, tr("{0}. {1}", index + 1, node_display_name(step)))
         self._dirty = True
         self.flow.clear_states()
@@ -1009,18 +1024,7 @@ class TaskPage(ModulePage):
         if self._document is None:
             return
         self._remember_edit()
-        order, parents, _issues = execution_plan(self._document, check_connections=False, parallel=True)
-        levels, layers = {}, {}
-        for index in order:
-            level = levels[index] = 1 + max((levels[parent] for parent in parents[index]), default=0)
-            layers.setdefault(level, []).append(index)
-        self._document["start_position"] = [40, 40]
-        for level, indexes in layers.items():
-            for column, index in enumerate(indexes):
-                x = 40 + (column - (len(indexes) - 1) / 2) * 380
-                self._document["steps"][index]["position"] = [x, 40 + level * 160]
-        for link in self._document["links"]:
-            link[2:] = ["", ""]
+        self.workflow_editor.arrange(self._document)
         self._dirty = True
         self._populate_steps()
         self._schedule_autosave()

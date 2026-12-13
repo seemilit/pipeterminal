@@ -15,6 +15,8 @@
 
 ## [Illustrated guide](docs/guide/en/README.md) · [Workflows](docs/guide/en/workflows.md) · [Steps](docs/guide/en/nodes.md) · [Hosts](docs/guide/en/hosts.md) · [Settings](docs/guide/en/settings.md) · [Troubleshooting](docs/guide/en/troubleshooting.md)
 
+Click **AI** in the workflow editor, host form, settings, or a Shell session for help with the current screen. [Local setup assistant](docs/guide/en/README.md#local-setup-assistant)
+
 ## Download and install
 
 Choose a Windows x64 package from the release assets.

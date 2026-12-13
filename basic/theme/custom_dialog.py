@@ -12,7 +12,7 @@ from common.i18n.errors import error_message
 from common.i18n.widgets import QCheckBox, QDialog, QFormLayout, QLabel, QLineEdit, QPushButton, QTabWidget
 
 from .manager import ThemeManager
-from .palettes import COLOR_FIELDS, ThemePalette, normalize_color
+from .palettes import COLOR_FIELDS, FLOW_FIELDS, ThemePalette, normalize_color
 
 
 class CustomThemeDialog(QDialog):
@@ -41,8 +41,16 @@ class CustomThemeDialog(QDialog):
             self._dark = QCheckBox(tr("深色"))
             self._dark.setChecked(base.dark)
             form.addRow(tr("主题类型"), self._dark)
+            self._tabs = QTabWidget()
+            general, flow = QWidget(), QWidget()
+            general_form, flow_form = QFormLayout(general), QFormLayout(flow)
             for field, label in COLOR_FIELDS:
-                self._add_color_row(form, field, label, getattr(base, field))
+                self._add_color_row(general_form, field, label, getattr(base, field))
+            for field, label in FLOW_FIELDS:
+                self._add_color_row(flow_form, field, label, base.flow_colors()[field])
+            self._tabs.addTab(general, tr("基础配色"))
+            self._tabs.addTab(flow, tr("流程"))
+            layout.addWidget(self._tabs)
         else:
             self._tabs = QTabWidget()
             general = QWidget()
@@ -122,7 +130,7 @@ class CustomThemeDialog(QDialog):
                 colors[field] = normalize_color(editor.text())
             except ValueError as exc:
                 if self._tabs is not None:
-                    self._tabs.setCurrentIndex(1 if field.startswith("ansi") else 0)
+                    self._tabs.setCurrentIndex(1 if field.startswith(("ansi", "flow_")) else 0)
                 QMessageBox.warning(self, tr(label), str(exc))
                 editor.setFocus()
                 editor.selectAll()
@@ -130,6 +138,9 @@ class CustomThemeDialog(QDialog):
         if self._dark is None:
             ansi = tuple(colors.pop(f"ansi{index}") for index in range(16))
             return ShellPalette(name=name, ansi=ansi, **colors)
+        for field, _ in FLOW_FIELDS:
+            if not getattr(self._base, field) and colors[field] == self._colors[field][2]:
+                colors[field] = ""
         return ThemePalette(self.theme_id, name, self._dark.isChecked(), **colors)
 
     def _preview(self) -> None:

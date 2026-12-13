@@ -15,6 +15,8 @@
 
 ## [Guía ilustrada](docs/guide/es/README.md) · [Flujos](docs/guide/es/workflows.md) · [Pasos](docs/guide/es/nodes.md) · [Hosts](docs/guide/es/hosts.md) · [Ajustes](docs/guide/es/settings.md) · [Solución de problemas](docs/guide/es/troubleshooting.md)
 
+Pulsa **AI** en el editor de flujos, el formulario de un host, los ajustes o una sesión de Shell para ver ayuda sobre la pantalla actual. [Asistente local de configuración](docs/guide/es/README.md#asistente-local-de-configuración)
+
 ## Descarga e instalación
 
 Elige un paquete para Windows x64 entre los archivos adjuntos de la versión.

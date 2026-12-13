@@ -15,6 +15,8 @@
 
 ## [圖解手冊](docs/guide/zh_TW/README.md) · [流程](docs/guide/zh_TW/workflows.md) · [節點](docs/guide/zh_TW/nodes.md) · [主機](docs/guide/zh_TW/hosts.md) · [設定](docs/guide/zh_TW/settings.md) · [疑難排解](docs/guide/zh_TW/troubleshooting.md)
 
+在流程編輯器、主機設定、設定或 Shell 執行面板點選 **AI**，即可查看當前畫面的簡短說明。 [本機設定助手](docs/guide/zh_TW/README.md#本機設定助手)
+
 ## 下載與安裝
 
 在發行頁的附件中選一種 Windows x64 套件。

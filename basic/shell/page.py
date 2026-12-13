@@ -23,6 +23,11 @@ from .search_bar import TerminalSearchBar
 from common.i18n.errors import error_message
 
 
+from basic.ai.assistant import AssistantButton
+from .assistant_context import terminal_excerpt, terminal_screen
+from basic.ai.local_answers import diagnostic
+
+
 class ShellPage(ModulePage):
     provides_focus_status = True
     workspace_icon = "terminal"
@@ -255,6 +260,30 @@ class ShellPage(ModulePage):
         self.session.hostKeyRequested.connect(self._confirm_host_key, Qt.ConnectionType.QueuedConnection)
         self._update_controls()
 
+        self._assistant_epoch = 0
+        self.assistant = AssistantButton(self, self._assistant_context, selection_summary=self._assistant_summary,
+                                         read_terminal=self._assistant_excerpt)
+        self.servers.currentIndexChanged.connect(self._invalidate_assistant)
+
+    def _assistant_context(self):
+        return "shell", tr("Shell"), self._assistant_epoch
+
+    def _assistant_excerpt(self, *, screen=False):
+        if self.session.state != "connected":
+            return ""
+        if screen:
+            return terminal_screen(self.terminal.engine, self.terminal.verticalScrollBar().value())
+        return terminal_excerpt(self.terminal.engine)
+
+    def _assistant_summary(self):
+        if self.session.state != "connected":
+            return ""
+        return diagnostic(self.terminal.selected_text(single_line_limit=128))
+
+    def _invalidate_assistant(self, *_args):
+        self._assistant_epoch += 1
+        self.assistant.refresh_context()
+
     def bind_registry(self, registry) -> None:
         super().bind_registry(registry)
         if self._endpoint_privacy is None:
@@ -366,6 +395,7 @@ class ShellPage(ModulePage):
                 self.paths.setCurrentIndex(1)
 
     def set_configuration(self, name: str, configuration) -> None:
+        self._invalidate_assistant()
         changed = name != self._bound_name or configuration != self._paths_configuration
         self._bound_name = name
         self._configuration = configuration
@@ -407,6 +437,7 @@ class ShellPage(ModulePage):
             self._connect()
 
     def shutdown(self) -> None:
+        self._invalidate_assistant()
         if self._command_policy is not None:
             self._command_policy.shutdown()
         if self._terminal_metadata is not None:
@@ -675,6 +706,7 @@ class ShellPage(ModulePage):
             self._connect()
 
     def _start_profile(self, profile: ShellProfile) -> None:
+        self._invalidate_assistant()
         try:
             profile.validate(include_files=False)
             self.session.disconnect_session()
@@ -715,6 +747,7 @@ class ShellPage(ModulePage):
                 self._start_profile(self._last_profile)
 
     def _connected(self) -> None:
+        self._invalidate_assistant()
         if self._log_writer is not None:
             self._log_writer.event("connection", tr("已连接"))
             token = self.session.shell_token()
@@ -745,6 +778,7 @@ class ShellPage(ModulePage):
             self._log_writer.event("shell-init", "No prompt metadata after 5s")
 
     def _disconnected(self, _message: str) -> None:
+        self._invalidate_assistant()
         if self._log_writer is not None:
             if _message:
                 self._log_writer.event("error", _message)

@@ -1,4 +1,4 @@
-"""Compact theme selection with live preview and cancel restoration."""
+"""Save application and Shell theme selections as they change."""
 
 from html import escape
 
@@ -92,12 +92,9 @@ class ThemeDialog(QDialog):
         shell_layout.addWidget(self._shell_preview)
         if not embedded:
             layout.addStretch(1)
-        self.buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
-        )
-        self.buttons.accepted.connect(self._save_theme)
-        self.buttons.rejected.connect(self.reject)
-        layout.addWidget(self.buttons)
+            self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+            self.buttons.rejected.connect(self.reject)
+            layout.addWidget(self.buttons)
         self.choices.currentIndexChanged.connect(self._choose_theme)
         self.shell_choices.currentIndexChanged.connect(self._choose_shell_theme)
         self._manager.shell_theme_changed.connect(self._paint_shell_preview)
@@ -143,6 +140,7 @@ class ThemeDialog(QDialog):
             self._open_custom_shell_theme(editing=False)
         else:
             self._preview_shell_theme()
+            self._save_theme()
 
     def _open_custom_shell_theme(self, *, editing: bool) -> None:
         theme_id = self.shell_choices.currentData()
@@ -193,6 +191,7 @@ class ThemeDialog(QDialog):
             self._open_custom_theme(editing=False)
         else:
             self._preview_theme()
+            self._save_theme()
 
     def _open_custom_theme(self, *, editing: bool) -> None:
         theme = self._manager.themes[self.choices.currentData()]
@@ -221,12 +220,16 @@ class ThemeDialog(QDialog):
                 self.choices.currentData(), shell_theme_id=self.shell_choices.currentData()
             )
         except (OSError, ConfigurationEncryptionError) as exc:
+            self._load_choices()
             QMessageBox.critical(self, tr("保存失败"), tr("无法保存主题设置") + f"\n{error_message(exc)}")
             return
         self._original_theme = self._manager.theme_id
         self._original_shell_theme = self._manager.shell_theme_id
-        if not self._embedded:
-            self.accept()
+
+    def sync_saved_themes(self):
+        self._original_theme = self._manager.theme_id
+        self._original_shell_theme = self._manager.shell_theme_id
+        self._load_choices()
 
     def restore_preview(self) -> None:
         self._manager.apply_shell_theme(self._original_shell_theme)

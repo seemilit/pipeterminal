@@ -6,13 +6,15 @@ import json
 from PySide6.QtWidgets import QInputDialog, QMessageBox, QVBoxLayout
 from PySide6.QtCore import QTimer, Qt
 
+from basic.ai.assistant import AssistantButton
+from basic.ai.local_answers import COMMANDS, PATHS
 from common.i18n import tr
 from common.licensing.prompt import prompt_activation
 from common.qt.document_history import open_document_history
 from common.qt.module_page import ModulePage
 
 from .form import ServerConfigurationForm
-from .model import ServerConfiguration
+from .model import AccessPath, ServerConfiguration
 from .server_picker import ServerPickerDialog
 from .store import SERVER_SUFFIX, ServerConfigStore
 
@@ -37,7 +39,7 @@ class ConnectionPage(ModulePage):
         self.file_actions = {
             "new": self.create_configuration, "rename": self.rename_configuration,
             "copy": self.copy_configuration, "delete": self.delete_configuration,
-            "save": self.save_configuration,
+            "save": lambda: self.save_configuration(include_pending=True),
             "connect": self.open_shell,
             "history": self.open_history,
             "log": self.open_server_logs,
@@ -47,9 +49,26 @@ class ConnectionPage(ModulePage):
         layout.setSpacing(0)
         self.form = ServerConfigurationForm()
         self.form.changed.connect(self._mark_dirty)
+        self.form.pending_paths_changed.connect(self.actions_changed.emit)
         self.form.path_connection_requested.connect(self.open_shell)
         self.form.password_visibility_button.clicked.connect(self.toggle_password_visibility)
         layout.addWidget(self.form, 1)
+        self.assistant = AssistantButton(self, self._assistant_context, apply_field=self._apply_assistant_field)
+        self.form.changed.connect(self.assistant.refresh_context)
+
+    def _assistant_context(self):
+        return "host", tr("主机配置草稿"), id(self._saved_configuration)
+
+    def _apply_assistant_field(self, target, field, value):
+        if target != self._assistant_context() or field != "access_path":
+            return False
+        if not isinstance(value, tuple) or len(value) != 2:
+            return False
+        path, command = value
+        if path not in PATHS or command not in ("", *COMMANDS):
+            return False
+        self.form.stage_path(AccessPath(path=path, command=command))
+        return True
 
     def bind_registry(self, registry) -> None:
         super().bind_registry(registry)
@@ -76,7 +95,7 @@ class ConnectionPage(ModulePage):
     def activate(self) -> None:
         try:
             self._refresh_directory()
-            if self.current_name not in self._names and not self._dirty:
+            if self.current_name not in self._names and not self.is_action_enabled("save"):
                 if self._names:
                     self.select_item(self._names[0])
                 else:
@@ -133,7 +152,7 @@ class ConnectionPage(ModulePage):
         if action_id == "new":
             return True
         if action_id == "save":
-            return self._dirty
+            return self._dirty or self.form.has_pending_paths()
         return self.current_name is not None and action_id in self.file_actions
 
     def action_label(self, action_id: str) -> str | None:
@@ -213,7 +232,7 @@ class ConnectionPage(ModulePage):
             self.status_changed.emit(tr("配置日志写入失败：{0}", message))
 
     def can_leave(self) -> bool:
-        if not self._dirty or self._autosave_configuration():
+        if not self.form.has_pending_paths() and (not self._dirty or self._autosave_configuration()):
             return True
         answer = QMessageBox.question(
             self, tr("存在未保存内容"), tr("是否先保存当前文件？"),
@@ -223,8 +242,11 @@ class ConnectionPage(ModulePage):
         if answer == QMessageBox.StandardButton.Cancel:
             return False
         if answer == QMessageBox.StandardButton.Save:
-            return self.save_configuration()
-        self.form.set_configuration(self._saved_configuration)
+            return self.save_configuration(include_pending=True)
+        if self._dirty:
+            self.form.set_configuration(self._saved_configuration)
+        else:
+            self.form.clear_pending_paths()
         self._dirty = False
         self._update_state()
         return True
@@ -264,6 +286,7 @@ class ConnectionPage(ModulePage):
                     page.setWindowTitle(name)
             self.directory_item_renamed.emit(self.current_name, name)
             self.current_name = name
+            self.assistant.refresh_context()
             self._refresh_directory()
             self._update_state()
             self._show_history_warning()
@@ -306,10 +329,11 @@ class ConnectionPage(ModulePage):
     def _autosave_configuration(self) -> bool:
         return self.current_name is not None and self._dirty and self.save_configuration(automatic=True)
 
-    def save_configuration(self, show_message: bool = True, *, automatic: bool = False) -> bool:
+    def save_configuration(self, show_message: bool = True, *, automatic: bool = False, include_pending: bool = False) -> bool:
         self._autosave_timer.stop()
         try:
-            configuration = self.form.configuration()
+            include_pending = include_pending and not automatic and self.form.has_pending_paths()
+            configuration = self.form.configuration(include_pending=include_pending)
             configuration.validate()
             name = self.current_name
             if name is None:
@@ -325,6 +349,8 @@ class ConnectionPage(ModulePage):
             else:
                 self._show_error(exc)
             return False
+        if include_pending:
+            self.form.accept_saved_paths(configuration)
         self._saved_configuration = configuration
         self.current_name = name
         self._dirty = False
@@ -507,6 +533,7 @@ class ConnectionPage(ModulePage):
         self.form.set_configuration(configuration)
         self.form.setEnabled(True)
         self._dirty = False
+        self.assistant.refresh_context()
         self._update_state()
         self.status_changed.emit(tr("已加载：{0}", name))
 
@@ -517,6 +544,7 @@ class ConnectionPage(ModulePage):
         self.form.set_configuration(self._saved_configuration)
         self.form.setEnabled(True)
         self._dirty = False
+        self.assistant.refresh_context()
         self._update_state()
 
     def _refresh_directory(self) -> None:

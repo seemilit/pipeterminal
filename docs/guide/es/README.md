@@ -61,3 +61,15 @@ Arrastra una pestaña de terminal fuera de la barra y suéltala en la zona de di
 [Añadir un host](hosts.md#añadir-un-host)
 
 [Verificar cada paso](workflows.md#verificar-cada-paso)
+
+## Asistente local de configuración
+
+Los cuatro paneles usan reglas locales integradas y no requieren una clave de API. Copia los ejemplos en chino simplificado tal como aparecen. Las respuestas se muestran en el idioma de la interfaz.
+
+- **Editor de flujos.** Selecciona un paso y pulsa **AI** para consultar sus campos. Escribe `为什么？` para obtener más detalles. Solo el paso de espera admite el relleno de campos. `生成 5 秒` muestra un valor propuesto. `帮我填成 5 秒` introduce 5 segundos en el paso seleccionado. El rango válido es de 1 a 86400 segundos enteros. `设置节点名称为部署等待` asigna uno de los nombres admitidos. El flujo se inicia manualmente.
+
+- **Formulario del host.** Escribe `生成 /var/log pwd`, revisa la ruta y el comando y pulsa **Aplicar al formulario del host**. Puedes editar o quitar la fila **Pendiente de guardado manual**. El guardado automático de otros campos omite esa fila. Solo se incluye en la configuración al guardar manualmente. La ejecución del comando al conectar está desactivada por defecto. El asistente no puede leer ni rellenar nombres de usuario, contraseñas o claves privadas. Evita pegar credenciales en el cuadro de entrada.
+
+- **Ajustes.** Abre **AI** en Apariencia y escribe `切换主题为北境` para previsualizar el tema integrado Nord. Guarda la selección en la página del tema para conservarla. Las demás secciones de ajustes generales ofrecen ayuda breve. Los datos de licencia y activación quedan fuera de los permisos de lectura y escritura del asistente.
+
+- **Sesión de Shell.** En el terminal conectado, selecciona exactamente `Permission denied`, `No such file or directory` o `No space left on device` y pulsa **Adjuntar resumen de la selección**. Solo se reconocen esos tres errores. Una selección ausente, desconocida, de varias líneas o de más de 128 celdas no produce sugerencias. El panel conserva solo la categoría de error y muestra un comando sugerido. No transmite la salida original ni escribe, pega o ejecuta comandos en el terminal.

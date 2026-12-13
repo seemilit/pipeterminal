@@ -21,7 +21,14 @@ def create_icon(name: str, color: str | None = None) -> QIcon:
     ))
     painter.setBrush(Qt.BrushStyle.NoBrush)
 
-    if name == "settings":
+    if name == "ai":
+        painter.drawPolygon(QPolygonF([
+            QPointF(10, 3), QPointF(12.5, 10), QPointF(19, 12), QPointF(12.5, 14.5),
+            QPointF(10, 21), QPointF(7.5, 14.5), QPointF(1, 12), QPointF(7.5, 10),
+        ]))
+        painter.drawLine(19, 2, 19, 8)
+        painter.drawLine(16, 5, 22, 5)
+    elif name == "settings":
         points = []
         for index in range(32):
             angle = index * math.pi / 16

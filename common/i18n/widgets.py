@@ -75,7 +75,7 @@ def _widget(base, text_method=None, indexed=()):
                             self._remember(("setText", column), base.setText, (column, value))
 
     attributes = {"__init__": init}
-    methods = {"setToolTip", "setStatusTip", "setWindowTitle", "setPlaceholderText", "setFormat"}
+    methods = {"setAccessibleName", "setToolTip", "setStatusTip", "setWindowTitle", "setPlaceholderText", "setFormat"}
     if text_method:
         methods.add(text_method)
     for name in methods | set(indexed):

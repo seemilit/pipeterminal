@@ -15,6 +15,8 @@
 
 ## [그림 설명서](docs/guide/ko/README.md) · [워크플로](docs/guide/ko/workflows.md) · [단계](docs/guide/ko/nodes.md) · [호스트](docs/guide/ko/hosts.md) · [설정](docs/guide/ko/settings.md) · [문제 해결](docs/guide/ko/troubleshooting.md)
 
+워크플로 편집기, 호스트 양식, 설정 또는 Shell 세션에서 **AI**를 누르면 현재 화면에 맞는 짧은 안내를 볼 수 있습니다. [로컬 설정 도우미](docs/guide/ko/README.md#로컬-설정-도우미)
+
 ## 다운로드 및 설치
 
 릴리스 첨부 파일에서 Windows x64 패키지를 선택하세요.

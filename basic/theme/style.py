@@ -135,10 +135,9 @@ QLabel#taskInspectorContext {{ color: {theme.muted}; }}
 QScrollArea#taskInspectorScroll, QScrollArea#taskInspectorScroll > QWidget#qt_scrollarea_viewport,
 QFrame#taskInspectorForm {{ background: transparent; border: 0; }}
 QLabel#taskInspectorWarning {{
-    color: {"#fbd38d" if theme.dark else "#86520e"};
-    background: {"#332714" if theme.dark else "#fff6e5"};
-    border: 1px solid {"#684917" if theme.dark else "#f1d498"};
-    border-radius: 6px; padding: 8px 10px;
+    color: {"#ff9999" if theme.dark else "#b42332"};
+    background: transparent; border: 0; padding: 0;
+    font-size: 12px; font-weight: 400;
 }}
 QFrame#taskInspectorCode {{ border: 1px solid {theme.border}; border-radius: 6px; }}
 QFrame#themeSection {{ background: {theme.surface}; border: 1px solid {theme.border}; border-radius: 8px; }}
@@ -324,7 +323,9 @@ QListWidget#directoryList, QFrame#settingsNavigation, QTabBar#workspaceTabs {{
     background: {theme.sidebar};
 }}
 QFrame#mainToolbar, QFrame#editorToolbar, QStackedWidget#mainPages,
-QFrame#bottomPanel, QLabel#directoryCount, QTabBar#workspaceTabs::tab:selected {{
+QFrame#bottomPanel, QLabel#directoryCount, QTabBar#workspaceTabs::tab:selected,
+QWidget#shellHeader, QWidget#serverStatusPanel, QWidget#applicationStatusBar,
+QTreeWidget#workspaceSessions {{
     background: {theme.background};
 }}
 QListWidget#directoryList::item:selected {{ border-left-color: transparent; }}

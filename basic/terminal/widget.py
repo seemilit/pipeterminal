@@ -413,8 +413,14 @@ class NativeTerminalWidget(QAbstractScrollArea):
             self._selection = (self._selection[0], self._point_cell(self._drag_position))
             self.viewport().update()
 
-    def selected_text(self) -> str:
-        return self.engine.screen.selected_text(*self._selection) if self._selection else ""
+    def selected_text(self, *, single_line_limit: int | None = None) -> str:
+        if not self._selection:
+            return ""
+        start, end = self._selection
+        if single_line_limit is not None:
+            if start[0] != end[0] or abs(start[1] - end[1]) + 1 > single_line_limit:
+                return ""
+        return self.engine.screen.selected_text(start, end)
 
     def has_selection(self) -> bool:
         return bool(self.selected_text())

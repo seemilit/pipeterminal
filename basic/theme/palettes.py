@@ -19,6 +19,14 @@ COLOR_FIELDS = (
 )
 
 
+FLOW_FIELDS = (
+    ("flow_canvas", "画布背景"), ("flow_node", "节点背景"), ("flow_text", "节点文字"),
+    ("flow_border", "节点边框"), ("flow_line", "连线颜色"), ("flow_running", "正在执行"),
+    ("flow_waiting", "等待执行"), ("flow_success", "执行成功"), ("flow_failed", "执行失败"),
+    ("flow_stopped", "已停止"),
+)
+
+
 def normalize_color(value: object) -> str:
     value = value.strip() if isinstance(value, str) else ""
     if re.fullmatch(r"#[0-9A-Fa-f]{6}", value):
@@ -48,6 +56,23 @@ class ThemePalette:
     accent: str
     selection: str
     selection_text: str
+    flow_canvas: str = ""
+    flow_node: str = ""
+    flow_text: str = ""
+    flow_border: str = ""
+    flow_line: str = ""
+    flow_running: str = ""
+    flow_waiting: str = ""
+    flow_success: str = ""
+    flow_failed: str = ""
+    flow_stopped: str = ""
+
+    def flow_colors(self):
+        defaults = dict(flow_canvas=self.hover, flow_node=self.surface, flow_text=self.foreground,
+                        flow_border=self.border, flow_line=self.accent, flow_running=self.accent,
+                        flow_waiting=self.border, flow_success="#22c55e", flow_failed="#ef4444",
+                        flow_stopped="#f59e0b")
+        return {key: getattr(self, key) or value for key, value in defaults.items()}
 
     @property
     def accent_text(self) -> str:
@@ -64,8 +89,8 @@ THEMES = {
     ),
     "silver": ThemePalette(
         "silver", "银霜", False,
-        "#f0f3f8", "#ffffff", "#e1e4ea", "#151e32", "#606d81",
-        "#cbd2dd", "#d9dfe8", "#008cff", "#cbced5", "#151e32",
+        "#f0f3f8", "#f7f9fc", "#e9edf4", "#151e32", "#606d81",
+        "#d5dce7", "#dfe5ef", "#008cff", "#cbced5", "#151e32",
     ),
     "nord": ThemePalette(
         "nord", "北境", True,

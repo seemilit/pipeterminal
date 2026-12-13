@@ -118,3 +118,26 @@ class AccessPathRow(QFrame):
             self.command_enabled.setChecked(False)
         self.command_enabled.setEnabled(enabled)
         self.changed.emit()
+
+
+class PendingAccessPathRow(QFrame):
+    """An editable host form row with no connection or autosave signals."""
+    remove_requested = Signal(object)
+
+    def __init__(self, value: AccessPath):
+        super().__init__()
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(6, 5, 6, 5)
+        layout.addWidget(QLabel(tr("待手动保存")))
+        self.path = QLineEdit(value.path)
+        self.path.setAccessibleName(tr("服务器目录"))
+        self.command = QLineEdit(value.command)
+        self.command.setAccessibleName(tr("命令文本"))
+        layout.addWidget(self.path, 1)
+        layout.addWidget(self.command, 1)
+        remove = QPushButton(tr("移除"))
+        remove.clicked.connect(lambda: self.remove_requested.emit(self))
+        layout.addWidget(remove)
+
+    def value(self) -> AccessPath:
+        return AccessPath(path=self.path.text().strip(), command=self.command.text().strip())

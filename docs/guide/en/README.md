@@ -61,3 +61,15 @@ Drag a terminal tab out of the tab bar and release over the split preview next t
 [Add a host](hosts.md#add-a-host)
 
 [Verify each handoff](workflows.md#verify-each-handoff)
+
+## Local setup assistant
+
+These four panels use built-in local rules and need no API key. Copy the Simplified Chinese requests below as written. Replies follow the interface language.
+
+- **Workflow editor.** Select a step and click **AI** for field hints. Enter `为什么？` for more detail. Only Wait supports filling fields. `生成 5 秒` shows a candidate. `帮我填成 5 秒` fills the selected step with 5 seconds (valid range: 1–86400, whole seconds). `设置节点名称为部署等待` sets a supported step name. You start the workflow yourself.
+
+- **Host form.** Enter `生成 /var/log pwd`, review the path and command, then click **Apply to host form**. You can edit or remove the row marked **Pending manual save**. Autosaving other fields skips this row. Save manually to include it in the host configuration. Running the command on connection is off by default. The assistant cannot read or fill login names, passwords, or private keys. Keep credentials out of the input box.
+
+- **Settings.** Open **AI** in Appearance and enter `切换主题为北境` to preview the built-in Nord application theme. Save on the theme page to keep it. Other ordinary settings sections offer brief help. License and activation details are outside the assistant’s read and write permissions.
+
+- **Shell session.** In the current connected terminal, select exactly `Permission denied`, `No such file or directory`, or `No space left on device`, then click **Attach selection summary**. Only these three errors are recognized. Missing, unknown, multiline, or over-128-cell selections produce no command suggestion. The panel keeps only the error category and displays a suggested command. It never transmits the raw output or types, pastes, or runs commands in the terminal.

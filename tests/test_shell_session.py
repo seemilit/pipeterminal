@@ -92,6 +92,13 @@ class LoopbackServer(paramiko.ServerInterface):
         self.shell.set()
         return True
 
+    def check_channel_exec_request(self, channel, command):
+        # Simulate the connector's shell startup without running the command.
+        if not command.startswith(b"exec /bin/sh -c "):
+            return False
+        self.shell.set()
+        return True
+
     def serve(self):
         try:
             peer, _address = self.listener.accept()

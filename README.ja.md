@@ -15,6 +15,8 @@
 
 ## [図解ガイド](docs/guide/ja/README.md) · [ワークフロー](docs/guide/ja/workflows.md) · [ステップ](docs/guide/ja/nodes.md) · [ホスト](docs/guide/ja/hosts.md) · [設定](docs/guide/ja/settings.md) · [トラブルシューティング](docs/guide/ja/troubleshooting.md)
 
+ワークフローエディター、ホスト設定、設定画面、Shell セッションで **AI** を押すと、現在の画面の簡単な説明が表示されます。 [ローカル設定アシスタント](docs/guide/ja/README.md#ローカル設定アシスタント)
+
 ## ダウンロードとインストール
 
 リリースページの添付ファイルから Windows x64 用のパッケージを選びます。

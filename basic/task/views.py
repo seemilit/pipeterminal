@@ -7,6 +7,7 @@ from PySide6.QtCore import QEvent, QMimeData, QPoint, QPointF, QRectF, QSize, QS
 from PySide6.QtGui import QColor, QCursor, QDrag, QKeySequence, QIcon, QPixmap, QPainter, QPainterPath, QPainterPathStroker, QPalette, QPen, QPolygonF
 from PySide6.QtWidgets import QAbstractItemView, QGraphicsItem, QGraphicsRectItem, QGraphicsPathItem, QGraphicsScene, QGraphicsView, QApplication, QStyle, QWidget, QMenu
 
+from basic.theme.manager import get_manager as theme_manager
 from common.i18n import tr
 from common.i18n.widgets import QTreeWidget, QTreeWidgetItem
 
@@ -93,6 +94,7 @@ class _FlowNode(QGraphicsRectItem):
     def __init__(self, title, subtitle, palette):
         super().__init__(0, 0, 300, 80)
         self._title, self._subtitle, self._palette = title, subtitle, palette
+        self.flow_colors = {}
         self.state = ""
         self.wait_step = False
         self.wait_duration = 0
@@ -123,19 +125,20 @@ class _FlowNode(QGraphicsRectItem):
         selected = self.isSelected()
         highlighted = selected or self.link_target or self.link_highlights > 0 or self.isUnderMouse()
         running = self.state == "running"
-        status_accent = palette.color(QPalette.ColorRole.Highlight)
+        colors = self.flow_colors
+        status_accent = QColor(colors.get("flow_running", palette.color(QPalette.ColorRole.Highlight)))
         painter.save()
         painter.setPen(Qt.PenStyle.NoPen)
         shadow = QColor(0, 0, 0, 22)
         painter.setBrush(shadow)
         painter.drawRoundedRect(self.rect().translated(0, 3), 9, 9)
-        border = QColor("#ef4444") if self.error else palette.color(QPalette.ColorRole.Highlight if highlighted else QPalette.ColorRole.Mid)
+        border = QColor(colors.get("flow_failed", "#ef4444")) if self.error else palette.color(QPalette.ColorRole.Highlight if highlighted else QPalette.ColorRole.Mid)
         if running and not self.error:
             border = status_accent
         painter.setPen(QPen(border, 2 if selected or self.error or running else 1))
         painter.setBrush(palette.brush(QPalette.ColorRole.Base))
         painter.drawRoundedRect(self.rect(), 9, 9)
-        accent = palette.color(QPalette.ColorRole.Highlight)
+        accent = status_accent if running else palette.color(QPalette.ColorRole.Highlight)
         if running:
             painter.save()
             inner = self.rect().adjusted(2, 2, -2, -2)
@@ -196,10 +199,10 @@ class _FlowNode(QGraphicsRectItem):
             painter.drawText(warning, Qt.AlignmentFlag.AlignCenter, "!")
             font.setBold(False)
             painter.setFont(font)
-        colors = {"waiting": "#94a3b8", "running": "#3b82f6", "success": "#22c55e", "failed": "#ef4444", "stopped": "#f59e0b", "pending": "#94a3b8", "excluded": "#cbd5e1"}
+        defaults = {"pending": "#94a3b8", "excluded": "#cbd5e1"}
         if status:
             pill = QRectF(288 - status_width, 12, status_width, 22)
-            tint = QColor(status_accent if running else palette.color(QPalette.ColorRole.Mid))
+            tint = QColor(status_accent if running else colors.get("flow_waiting", palette.color(QPalette.ColorRole.Mid)))
             tint.setAlpha(32)
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(tint)
@@ -208,7 +211,7 @@ class _FlowNode(QGraphicsRectItem):
             painter.drawText(pill, Qt.AlignmentFlag.AlignCenter, status)
         elif self.state:
             painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(QColor(colors[self.state]))
+            painter.setBrush(QColor(colors.get("flow_" + self.state, defaults.get(self.state, "#94a3b8"))))
             painter.drawEllipse(280, 8, 10, 10)
         painter.setPen(QPen(palette.color(QPalette.ColorRole.Highlight), 1.5))
         painter.setBrush(palette.brush(QPalette.ColorRole.Base))
@@ -303,7 +306,7 @@ class _FlowEdge(QGraphicsPathItem):
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.drawPath(self.path())
         if self.flowing and self.flow_progress is not None:
-            accent = self.endpoints[1]._palette.color(QPalette.ColorRole.Highlight)
+            accent = QColor(self.endpoints[1].flow_colors.get("flow_running", pen.color()))
             _draw_edge_pulse(painter, self.path(), self.flow_length, self.flow_progress, accent)
         if active and self.editable:
             point = self.insert_point
@@ -372,6 +375,36 @@ class TaskFlowView(QGraphicsView):
         self.setResizeAnchor(QGraphicsView.ViewportAnchor.NoAnchor)
         self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
 
+        self._theme_manager = theme_manager()
+        if self._theme_manager:
+            self._theme_manager.theme_changed.connect(self._refresh_flow_colors)
+        self._refresh_flow_colors()
+
+    def _refresh_flow_colors(self, *_):
+        theme = self._theme_manager.current_palette if self._theme_manager else None
+        self._flow_colors = theme.flow_colors() if theme else {}
+        palette = self._node_palette()
+        for node in [self._start_node, *self._nodes]:
+            if node is not None:
+                node._palette = palette
+                node.flow_colors = self._flow_colors
+                node.update()
+        for edge in self._edges:
+            pen = edge.pen()
+            color = self._connection_pen().color()
+            color.setAlpha(pen.color().alpha())
+            pen.setColor(color)
+            edge.setPen(pen)
+        self.viewport().update()
+
+    def _node_palette(self):
+        palette = QPalette(self.palette())
+        for key, role in (("flow_node", QPalette.ColorRole.Base), ("flow_border", QPalette.ColorRole.Mid),
+                          ("flow_text", QPalette.ColorRole.Text)):
+            if key in self._flow_colors:
+                palette.setColor(role, QColor(self._flow_colors[key]))
+        return palette
+
     def set_background_painter(self, paint):
         if paint is self._background_painter:
             return
@@ -385,7 +418,7 @@ class TaskFlowView(QGraphicsView):
         self.viewport().update()
 
     def drawBackground(self, painter, rect):
-        painter.fillRect(rect, self.palette().brush(QPalette.ColorRole.AlternateBase))
+        painter.fillRect(rect, QColor(self._flow_colors.get("flow_canvas", self.palette().color(QPalette.ColorRole.AlternateBase))))
         if self._background_painter is not None:
             painter.save()
             painter.resetTransform()
@@ -428,10 +461,11 @@ class TaskFlowView(QGraphicsView):
         self._start_node = None
         self._link_nodes.clear()
         self._links = graph["links"] if graph is not None else ()
-        palette = self.palette()
+        palette = self._node_palette()
         self.setBackgroundBrush(palette.brush(QPalette.ColorRole.Base))
         if graph is not None:
             node = _FlowNode(str(tr("开始")), "", palette)
+            node.flow_colors = self._flow_colors
             node.badge = "▶"
             node.quick_add_enabled = self._editable
             node.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable, False)
@@ -441,6 +475,7 @@ class TaskFlowView(QGraphicsView):
         for index, step in enumerate(steps):
             y = 20 + index * 116
             node = _FlowNode(*self._step_text(index, step), palette)
+            node.flow_colors = self._flow_colors
             node.wait_step = step["type"] == "WAIT"
             position = step.get("position", [20, y])
             if not isinstance(position, (list, tuple)) or len(position) != 2 or not all(isinstance(v, (int, float)) and -1000000 <= v <= 1000000 for v in position):
@@ -752,7 +787,7 @@ class TaskFlowView(QGraphicsView):
         return branches
 
     def _connection_pen(self, *, preview=False):
-        color = self.palette().color(QPalette.ColorRole.Highlight)
+        color = QColor(self._flow_colors.get("flow_line", self.palette().color(QPalette.ColorRole.Highlight)))
         color.setAlpha(155 if preview else 210)
         pen = QPen(color, 1.5)
         pen.setCapStyle(Qt.PenCapStyle.RoundCap)

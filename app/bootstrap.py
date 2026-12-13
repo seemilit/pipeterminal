@@ -4,7 +4,7 @@ import ctypes
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QTimer, Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QMessageBox
 
@@ -17,6 +17,9 @@ from common.modules.registry import ModuleRegistry
 
 from .main_window import MainWindow
 from .version import application_version
+
+
+UPDATES_ENABLED = False
 
 
 def run(module_packages: tuple[str, ...] = ("basic",), *, development_authorization=None,
@@ -54,10 +57,17 @@ def run(module_packages: tuple[str, ...] = ("basic",), *, development_authorizat
     registry = ModuleRegistry(authorization)
     registry.register_service("authorization", authorization)
     window = MainWindow(registry, data_root / "conf" / "settings.json")
+    if UPDATES_ENABLED:
+        from basic.settings.updates import UpdateService
+
+        updates = UpdateService(window, data_root / "conf" / "settings.json")
+        registry.register_service("updates", updates)
     language_manager.language_changed.connect(window.shell.sidebar.refresh_language)
     loader = ModuleLoader(registry)
     for package_name in module_packages:
         loader.load(package_name)
     window.load_modules()
     window.show()
+    if UPDATES_ENABLED:
+        QTimer.singleShot(2500, updates.startup)
     return application.exec()

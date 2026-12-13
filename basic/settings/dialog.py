@@ -3,6 +3,7 @@
 from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtWidgets import QButtonGroup, QFrame, QHBoxLayout, QMessageBox, QScrollArea, QStackedWidget, QVBoxLayout, QWidget
 
+from basic.ai.assistant import AssistantButton
 from basic.log.color_settings import LogColorSettings
 from basic.shell.preferences import FILE_PANEL_POSITIONS, ShellPreferences
 from basic.theme.manager import get_manager as get_theme_manager
@@ -31,6 +32,7 @@ class SettingsDialog(QDialog):
         self.resize(840, 620)
         self.setMinimumSize(600, 420)
         self._authorization = None
+        self.assistant = None
         self._connection_preferences = None
         self._log_service = None
         layout = QVBoxLayout(self)
@@ -135,6 +137,9 @@ class SettingsDialog(QDialog):
         actions.addWidget(self.remove_button)
         content.addLayout(actions)
         authorization_page.addWidget(group)
+        self._updates_page, self._updates_button = self._add_section("软件更新")
+        self._updates_widget = None
+        self._updates_button.hide()
         help_page, _ = self._add_section("帮助与诊断")
         self.help_group = QGroupBox(tr("帮助"))
         help_layout = QHBoxLayout(self.help_group)
@@ -167,6 +172,7 @@ class SettingsDialog(QDialog):
         content.setAlignment(Qt.AlignmentFlag.AlignTop)
         scroll = QScrollArea()
         scroll.setObjectName("settingsScroll")
+        scroll.setProperty("assistantSection", title)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setWidgetResizable(True)
         scroll.setWidget(page)
@@ -179,12 +185,37 @@ class SettingsDialog(QDialog):
         self._navigation.insertWidget(self._navigation.count() - 1, button)
         return content, button
 
+    def _assistant_context(self):
+        section = self._pages.currentWidget().property("assistantSection")
+        if getattr(self, "registry", None) is not None and self.registry.get_service("ai_chat") is not None:
+            return f"settings:{section}", tr(section)
+        if section == "外观":
+            return "appearance", tr("外观"), self._theme_editor.choices.currentIndex()
+        ordinary = {"常规": "general", "隐私": "privacy", "局域网协作": "lan", "帮助与诊断": "help"}
+        if section in ordinary:
+            return ordinary[section], tr(section)
+        return "", ""
+
+    def _apply_assistant_field(self, target, field, value):
+        from basic.theme.palettes import THEMES
+
+        if target != self._assistant_context() or target[0] != "appearance" or field != "theme" or value not in THEMES:
+            return False
+        choices = self._theme_editor.choices
+        index = choices.findData(value)
+        if index < 0:
+            return False
+        choices.setCurrentIndex(index)
+        return True
+
     def _select_section(self, index):
         if index != self._pages.currentIndex() and self._theme_editor.isVisible():
             self._theme_editor.restore_preview()
         self._pages.setCurrentIndex(index)
 
     def done(self, result):
+        if self.assistant is not None and self.assistant.panel is not None:
+            self.assistant.panel.close()
         if self._theme_editor.isVisible():
             self._theme_editor.restore_preview()
         super().done(result)
@@ -202,8 +233,21 @@ class SettingsDialog(QDialog):
 
     def bind_registry(self, registry) -> None:
         from basic.lan_queue.page import attach_queue_ui
+        from .update_ui import UpdateSettings
 
-        attach_queue_ui(self._lan_page, registry, settings=True)
+        self.registry = registry
+        updates = registry.get_service("updates")
+        if updates is not None and self._updates_widget is None:
+            self._updates_widget = UpdateSettings(updates, self)
+            self._updates_page.addWidget(self._updates_widget)
+            self._updates_button.show()
+        if self.assistant is None:
+            self.assistant = AssistantButton(self, self._assistant_context, apply_field=self._apply_assistant_field)
+            self.assistant.setAutoDefault(False)
+            self._pages.currentChanged.connect(self.assistant.refresh_context)
+            self._theme_editor.choices.currentIndexChanged.connect(self.assistant.refresh_context)
+            self.assistant.refresh_context()
+        self._lan_preferences = attach_queue_ui(self._lan_page, registry, settings=True)
         self._connection_preferences = registry.get_service("connection")
         self._log_service = registry.get_service("log")
         self.diagnostics_group.setVisible(self._log_service is not None)

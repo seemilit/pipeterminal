@@ -13,18 +13,20 @@ from common.i18n.widgets import QFormLayout, QLabel, QLineEdit, QPushButton, QTo
 from common.qt.icons import create_icon
 
 from .model import AccessPath, ConfigurationError, ServerConfiguration
-from .path_row import AccessPathRow
+from .path_row import AccessPathRow, PendingAccessPathRow
 from .preferences import ConnectionFormPreferences
 
 
 class ServerConfigurationForm(QScrollArea):
     changed = Signal()
+    pending_paths_changed = Signal()
     path_connection_requested = Signal(int)
 
     def __init__(self) -> None:
         super().__init__()
         self._loading = False
         self._path_rows: list[AccessPathRow] = []
+        self._pending_rows: list[PendingAccessPathRow] = []
         self._selected_path_row: AccessPathRow | None = None
         self._connection_available = True
         self._preferences = ConnectionFormPreferences()
@@ -140,6 +142,8 @@ class ServerConfigurationForm(QScrollArea):
         self._paths_layout = QVBoxLayout()
         self._paths_layout.setSpacing(8)
         paths_layout.addLayout(self._paths_layout)
+        self._pending_layout = QVBoxLayout()
+        paths_layout.addLayout(self._pending_layout)
         layout.addWidget(paths)
         layout.addStretch(1)
         self.setWidget(page)
@@ -218,6 +222,7 @@ class ServerConfigurationForm(QScrollArea):
                 row.hide()
                 row.deleteLater()
             self._path_rows.clear()
+            self.clear_pending_paths()
             self._selected_path_row = None
             for value in configuration.access_paths:
                 self.add_path(value)
@@ -225,18 +230,19 @@ class ServerConfigurationForm(QScrollArea):
         finally:
             self._loading = False
 
-    def configuration(self) -> ServerConfiguration:
+    def configuration(self, *, include_pending=False) -> ServerConfiguration:
         try:
             port = int(self.port.text().strip())
         except ValueError:
             raise ConfigurationError(tr("PORT 必须在 1 到 65535 之间")) from None
+        rows = self._path_rows + self._pending_rows if include_pending else self._path_rows
         return ServerConfiguration(
             ip_address=self.controls["IP_ADDRESS"].text().strip(),
             port=port, username=self.controls["USERNAME"].text().strip(),
             auth_method="KEY" if self.key_auth.isChecked() else "PASSWORD",
             password=self.controls["PASSWORD"].text(),
             key_filename=self.controls["KEY_FILENAME"].text().strip(),
-            access_paths=tuple(row.value() for row in self._path_rows),
+            access_paths=tuple(row.value() for row in rows),
         )
 
     def add_path(self, value: AccessPath | None = None) -> None:
@@ -250,6 +256,54 @@ class ServerConfigurationForm(QScrollArea):
         self._path_rows.append(row)
         self._paths_layout.addWidget(row)
         self._notify_changed()
+
+    def has_pending_paths(self) -> bool:
+        return bool(self._pending_rows)
+
+    def access_paths(self):
+        return tuple(row.value() for row in self._path_rows)
+
+    def replace_access_paths(self, paths):
+        ServerConfiguration(access_paths=paths).validate()
+        self._loading = True
+        try:
+            for row in self._path_rows:
+                self._paths_layout.removeWidget(row)
+                row.hide()
+                row.deleteLater()
+            self._path_rows.clear()
+            self._selected_path_row = None
+            for value in paths:
+                self.add_path(value)
+        finally:
+            self._loading = False
+        self._notify_changed()
+
+    def stage_path(self, value: AccessPath) -> None:
+        row = PendingAccessPathRow(value)
+        row.remove_requested.connect(self._remove_pending_path)
+        self._pending_rows.append(row)
+        self._pending_layout.addWidget(row)
+        self.ensureWidgetVisible(row)
+        self.pending_paths_changed.emit()
+
+    def _remove_pending_path(self, row):
+        self._pending_rows.remove(row)
+        self._pending_layout.removeWidget(row)
+        row.hide()
+        row.deleteLater()
+        self.pending_paths_changed.emit()
+
+    def clear_pending_paths(self):
+        for row in self._pending_rows.copy():
+            self._remove_pending_path(row)
+
+    def accept_saved_paths(self, configuration: ServerConfiguration):
+        # Use the actual saved values. Normal path signals must not schedule a second save.
+        with QSignalBlocker(self):
+            for value in configuration.access_paths[len(self._path_rows):]:
+                self.add_path(value)
+            self.clear_pending_paths()
 
     def set_connection_available(self, available: bool) -> None:
         self._connection_available = available

@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QApplication
 
 from basic.terminal.palettes import DEFAULT_SHELL_THEME, SHELL_COLOR_FIELDS, SHELL_THEMES, ShellPalette
 
-from .palettes import COLOR_FIELDS, THEMES, ThemePalette, normalize_color
+from .palettes import COLOR_FIELDS, FLOW_FIELDS, THEMES, ThemePalette, normalize_color
 from common.settings.store import SettingsStore
 
 from .style import build_stylesheet
@@ -61,6 +61,7 @@ class ThemeManager(QObject):
                 continue
             try:
                 colors = {key: normalize_color(entry[key]) for key, _ in COLOR_FIELDS}
+                colors.update({key: normalize_color(entry[key]) for key, _ in FLOW_FIELDS if entry.get(key)})
             except (KeyError, ValueError):
                 continue
             result[theme_id] = ThemePalette(theme_id, name, dark, **colors)
@@ -78,8 +79,11 @@ class ThemeManager(QObject):
     def apply_theme(self, theme_id: str) -> None:
         self.preview_theme(self.themes[theme_id])
 
-    def preview_theme(self, theme: ThemePalette) -> None:
+    def preview_theme(self, theme: ThemePalette, *, temporary=False) -> None:
         if theme == self._applied_theme:
+            if not temporary and self.theme_id != theme.id:
+                self.theme_id = theme.id
+                self.theme_changed.emit(theme.id)
             return
         self.application.styleHints().setColorScheme(
             Qt.ColorScheme.Dark if theme.dark else Qt.ColorScheme.Light
@@ -112,8 +116,9 @@ class ThemeManager(QObject):
         self.application.setPalette(palette)
         self.application.setStyleSheet(build_stylesheet(theme, translucent_workspace=self._translucent_workspace))
         self._applied_theme = theme
-        self.theme_id = theme.id
-        self.theme_changed.emit(theme.id)
+        if not temporary:
+            self.theme_id = theme.id
+        self.theme_changed.emit(self.theme_id)
 
     def set_translucent_workspace(self, enabled: bool) -> None:
         if enabled != self._translucent_workspace:
@@ -186,6 +191,32 @@ class ThemeManager(QObject):
         self._write_settings(settings)
         self.themes[theme.id] = theme
         self.apply_theme(theme.id)
+
+    @property
+    def current_palette(self):
+        return self._applied_theme
+
+    def save_palette_pair(self, theme, shell_id, shell):
+        """Persist both selections and any new custom palettes in a single write."""
+        settings = self._read_settings()
+        for key, identifier, palette, known in (
+            ("custom_themes", theme.id, theme, self.themes),
+            ("custom_shell_themes", shell_id, shell, self.shell_themes),
+        ):
+            if identifier in known:
+                if known[identifier] != palette:
+                    raise ValueError(tr("不支持的主题：{0}", identifier))
+                continue
+            if not identifier.startswith("custom-"):
+                raise ValueError(tr("不支持的主题：{0}", identifier))
+            entries = settings.get(key)
+            settings[key] = {**(entries if isinstance(entries, dict) else {}), identifier: asdict(palette)}
+        settings.update(theme=theme.id, shell_theme=shell_id)
+        self._write_settings(settings)
+        self.themes[theme.id] = theme
+        self.shell_themes[shell_id] = shell
+        self.apply_theme(theme.id)
+        self.apply_shell_theme(shell_id)
 
     def _write_settings(self, settings: dict[str, object]) -> None:
         write_text(self.settings_path, json.dumps(settings, ensure_ascii=False, indent=2) + "\n")
